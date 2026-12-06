@@ -15,13 +15,13 @@ PURPLE = "#C3A4FF"
 
 def style(figure: go.Figure, height: int = 400) -> go.Figure:
     figure.update_layout(
-        height=height, margin=dict(l=8, r=8, t=14, b=12),
+        height=height, margin=dict(l=64, r=14, t=36, b=36),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font_color="#C6D0E0",
         legend=dict(orientation="h", x=0, y=1.02, yanchor="bottom"),
     )
-    figure.update_xaxes(gridcolor="#253247", showspikes=True, spikecolor="#64748B")
-    figure.update_yaxes(gridcolor="#253247", zerolinecolor="#314258")
+    figure.update_xaxes(automargin=True, gridcolor="#253247", showspikes=True, spikecolor="#64748B")
+    figure.update_yaxes(automargin=True, gridcolor="#253247", zerolinecolor="#314258")
     return figure
 
 
