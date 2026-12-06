@@ -18,8 +18,9 @@ class Dataset:
     sha256: str
 
 
-def read_csv(contents: bytes, source: str) -> Dataset:
-    frame = pd.read_csv(BytesIO(contents), dtype={"symbol": "string"}, keep_default_na=False)
+def read_csv(contents: bytes, source: str, *, float_precision: str | None = None) -> Dataset:
+    frame = pd.read_csv(BytesIO(contents), dtype={"symbol": "string"}, keep_default_na=False,
+                        float_precision=float_precision)
     if missing := set(BAR_COLUMNS) - set(frame.columns):
         raise ValueError(f"Missing columns: {', '.join(sorted(missing))}.")
     bars = frame.loc[:, BAR_COLUMNS].copy()

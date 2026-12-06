@@ -4,19 +4,26 @@ from contextlib import closing, contextmanager
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from collections.abc import Iterator
+from hashlib import sha256
 from io import BytesIO, StringIO
 from pathlib import Path
 import gzip
 import json
+import platform
 import sqlite3
 from uuid import uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import numpy as np
 import pandas as pd
 
 from workbench.engine import ENGINE_VERSION, Result, Settings
 
 DATABASE = Path(__file__).resolve().parents[1] / ".workbench" / "history.sqlite3"
+
+
+def runtime_versions() -> dict[str, str]:
+    return {"python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__}
 
 
 @dataclass(frozen=True)
@@ -33,13 +40,15 @@ class Experiment:
     bars: pd.DataFrame
     result: Result
     engine_version: str
+    runtime: dict[str, str] | None = None
+    selection: dict | None = None
 
     @property
     def holdout_index(self) -> int:
         return len(self.bars) - self.settings.holdout_bars
 
     def manifest(self) -> dict:
-        return {
+        manifest = {
             "id": self.id,
             "created": self.created,
             "name": self.name,
@@ -50,6 +59,11 @@ class Experiment:
             "parameters": self.params,
             "settings": asdict(self.settings),
         }
+        if self.runtime is not None:
+            manifest["runtime"] = self.runtime
+        if self.selection is not None:
+            manifest["selection"] = self.selection
+        return manifest
 
     def tables(self) -> dict[str, pd.DataFrame]:
         return {
@@ -61,11 +75,12 @@ class Experiment:
 
 
 def experiment(name: str, source: str, data_hash: str, code: str, params: dict,
-               settings: Settings, bars: pd.DataFrame, result: Result) -> Experiment:
+               settings: Settings, bars: pd.DataFrame, result: Result, *,
+               selection: dict | None = None) -> Experiment:
     return Experiment(
         uuid4().hex, datetime.now(timezone.utc).isoformat(timespec="seconds"),
         name, str(bars["symbol"].iloc[0]), source, data_hash, code, params, settings,
-        bars, result, ENGINE_VERSION,
+        bars, result, ENGINE_VERSION, runtime_versions(), selection,
     )
 
 
@@ -127,15 +142,24 @@ def load(run_id: str, path: Path = DATABASE) -> Experiment:
         manifest["source"], manifest["data_hash"], payload["code"], manifest["parameters"],
         Settings(**manifest["settings"]), tables["bars"],
         Result(tables["equity"], tables["orders"], tables["signals"]),
-        manifest["engine_version"],
+        manifest["engine_version"], manifest.get("runtime"), manifest.get("selection"),
     )
 
 
+def bundle_members(run: Experiment) -> dict[str, bytes]:
+    return {
+        "strategy.py": run.code.encode("utf-8"),
+        **{f"{name}.csv": table.to_csv(index=False).encode("utf-8") for name, table in run.tables().items()},
+    }
+
+
 def export(run: Experiment) -> bytes:
+    members = bundle_members(run)
+    manifest = run.manifest()
+    manifest["sha256"] = {name: sha256(content).hexdigest() for name, content in members.items()}
     output = BytesIO()
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as bundle:
-        bundle.writestr("experiment.json", json.dumps(run.manifest(), indent=2))
-        bundle.writestr("strategy.py", run.code)
-        for name, table in run.tables().items():
-            bundle.writestr(f"{name}.csv", table.to_csv(index=False))
+        bundle.writestr("experiment.json", json.dumps(manifest, indent=2, allow_nan=False))
+        for name, content in members.items():
+            bundle.writestr(name, content)
     return output.getvalue()

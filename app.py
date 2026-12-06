@@ -11,8 +11,12 @@ import streamlit as st
 
 from workbench.charts import comparison_chart, compatible, equity_chart, price_chart, risk_chart
 from workbench.data import Dataset, read_csv, sample_data, weekday_gaps
-from workbench.engine import ENGINE_VERSION, Settings, performance, run_backtest
-from workbench.storage import Experiment, experiment, export, list_runs, load, save
+from workbench.engine import ENGINE_VERSION, Settings, performance
+from workbench.experiment import (
+    DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_HOLDOUT_SHARE, DEFAULT_SLIPPAGE_BPS,
+    execute,
+)
+from workbench.storage import Experiment, export, list_runs, load, save
 from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
 
 st.set_page_config(page_title="Quant Workbench", page_icon="📊", layout="wide")
@@ -32,14 +36,14 @@ def imported_data(contents: bytes, source: str) -> Dataset:
 
 
 def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,
-             params: dict, settings: Settings) -> Experiment:
+             params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:
     with warnings.catch_warnings(record=True) as caught:
-        result = run_backtest(bars, code, params, settings)
+        run = execute(name, dataset, bars, code, params, settings, selection=selection)
     if caught:
         with st.expander("Strategy warnings"):
             for warning in caught[:10]:
                 st.text(str(warning.message))
-    return experiment(name, dataset.source, dataset.sha256, code, params, settings, bars, result)
+    return run
 
 
 def format_metric(name: str, value: float) -> str:
@@ -89,14 +93,14 @@ def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | 
             st.error("Select a date range with 2 to 10,000 daily bars.")
             return dataset, None, None
 
-        holdout = st.slider("Holdout share", 10, 50, 25, step=5, format="%d%%")
+        holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
         holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
         holdout_start = bars["date"].iloc[-holdout_bars].date()
         st.caption(f"{len(bars):,} bars · Holdout starts {holdout_start:%d %b %Y}")
-        capital = st.number_input("Starting capital", min_value=1.0, value=100_000.0, step=1_000.0)
+        capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
         fee_column, slip_column = st.columns(2)
-        fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=2.0)
-        slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=5.0)
+        fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
+        slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
         gaps = weekday_gaps(bars)
         with st.expander("Data preview"):
             if len(gaps):
@@ -221,7 +225,8 @@ if "preview" not in st.session_state:
     demo = example_data()
     st.session_state.preview = make_run(
         "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
-        Settings(100_000, 2, 5, len(demo.bars) // 4),
+        Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
+                 math.ceil(len(demo.bars) * DEFAULT_HOLDOUT_SHARE / 100)),
     )
 
 with st.expander("Strategy editor"):
@@ -268,7 +273,8 @@ if run_id:
         try:
             with st.spinner("Rerunning saved experiment…"):
                 snapshot = Dataset(active.bars, active.source, active.data_hash)
-                repeated = make_run(active.name, snapshot, active.bars, active.code, active.params, active.settings)
+                repeated = make_run(active.name, snapshot, active.bars, active.code, active.params,
+                                    active.settings, selection=active.selection)
                 save(repeated)
             st.session_state.pending_run = repeated.id
             st.rerun()

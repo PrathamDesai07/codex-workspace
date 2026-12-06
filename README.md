@@ -39,6 +39,37 @@ date,symbol,open,high,low,close,volume
 
 Uploads are limited to 5 MB. Choose a window of 2 to 10,000 daily bars for each run. Use exchange session dates in `YYYY-MM-DD` and a consistent adjustment policy for all OHLC prices. The importer checks for duplicate rows, missing values, invalid OHLC values and suspect weekday gaps. Holidays may appear as gaps. The engine uses the supplied prices and omits separate dividend, split and financing cash flows.
 
+## Run and replay from the command line
+
+Use the same Python environment as the app. For the synthetic moving-average example, the CLI uses the same capital, fees, slippage and holdout share as Streamlit.
+
+```sh
+python -m workbench run --out demo.zip
+python -m workbench replay demo.zip
+```
+
+For your own bars, pass `--csv prices.csv` and add `--symbol ABC` when the CSV contains multiple symbols. Use `--start` and `--end` to select an inclusive date range. Use `--strategy strategy.py` for a local strategy and `--params parameters.json` for its JSON parameters. Run `python -m workbench run --help` for execution settings.
+
+Replay also accepts ZIPs downloaded from Streamlit. It reruns the bundled strategy on the bundled bars and compares the exported tables. New bundles include input and result checksums and Python, NumPy and pandas versions. Run and replay only strategy code and bundles you trust. Strategies using randomness or external state must control those dependencies for an exact replay.
+
+## Select on validation, then evaluate on test
+
+Save the following as `grid.json`. Each parameter maps to the list of values to try. The sweep uses every combination and merges it with the base strategy parameters.
+
+```json
+{"fast": [10, 20], "slow": [40, 60]}
+```
+
+```sh
+python -m workbench select --grid grid.json --train-end 2023-06-30 --validation-end 2024-06-28 --out selection.json
+python -m workbench evaluate selection.json --out test.zip
+python -m workbench replay test.zip
+```
+
+The boundary dates are inclusive. Selection gives strategy callbacks only the training and validation bars, scores candidates by validation net return after costs, and records every trial. Ties go to the first candidate in grid order. The final test starts on the first session after validation. Evaluation runs only the saved candidate and carries its prior cash and positions into the test window. For your own data, pass the CSV to both commands. Evaluation checks that the selected symbol, dates and bars match the saved selection.
+
+Keep the selection file as the record of the chosen strategy before opening test results. Use fresh test data for a new selection after inspecting a final test.
+
 ### Strategy interface
 
 `on_bar(history, params)` receives read-only NumPy arrays `history.date`, `history.open`, `history.high`, `history.low`, `history.close`, and `history.volume`. They begin at the selected run's first bar and end at the current close. `params` contains the submitted JSON values.

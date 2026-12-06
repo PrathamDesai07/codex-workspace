@@ -1,0 +1,44 @@
+"""Run a strategy and verify portable backtest exports."""
+
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+import pandas as pd
+
+from workbench.data import Dataset, read_csv
+from workbench.engine import Settings, run_backtest
+from workbench.storage import Experiment, bundle_members, experiment
+
+DEFAULT_CAPITAL = 100_000.0
+DEFAULT_FEE_BPS = 2.0
+DEFAULT_SLIPPAGE_BPS = 5.0
+DEFAULT_HOLDOUT_SHARE = 25
+BUNDLE_FILES = ("strategy.py", "bars.csv", "equity.csv", "orders.csv", "signals.csv")
+
+
+def execute(name: str, dataset: Dataset, bars: pd.DataFrame, code: str, params: dict,
+            settings: Settings, *, selection: dict | None = None) -> Experiment:
+    result = run_backtest(bars, code, params, settings)
+    return experiment(name, dataset.source, dataset.sha256, code, params, settings,
+                      bars, result, selection=selection)
+
+
+def replay(path: Path) -> tuple[Experiment, list[str]]:
+    with ZipFile(path) as bundle:
+        manifest = json.loads(bundle.read("experiment.json"))
+        saved = {name: bundle.read(name) for name in BUNDLE_FILES}
+    if "sha256" in manifest:
+        hashes = {name: sha256(content).hexdigest() for name, content in saved.items()}
+        if manifest["sha256"] != hashes:
+            raise ValueError("Bundle contents do not match the recorded checksums.")
+
+    loaded = read_csv(saved["bars.csv"], manifest["source"], float_precision="round_trip")
+    dataset = Dataset(loaded.bars, loaded.source, manifest["data_hash"])
+    run = execute(
+        manifest["name"], dataset, dataset.bars, saved["strategy.py"].decode("utf-8"),
+        manifest["parameters"], Settings(**manifest["settings"]), selection=manifest.get("selection"),
+    )
+    differences = [name for name, content in bundle_members(run).items() if content != saved[name]]
+    return run, differences
