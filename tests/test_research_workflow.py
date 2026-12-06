@@ -106,9 +106,12 @@ class ResearchWorkflowTest(unittest.TestCase):
         old_manifest = json.loads(members["experiment.json"])
         del old_manifest["sha256"]
         del old_manifest["runtime"]
+        old_manifest["engine_version"] = "1"
+        del old_manifest["settings"]["max_volume_share"]
         with ZipFile(old_bundle, "w") as legacy:
-            for name, contents in members.items():
-                legacy.writestr(name, json.dumps(old_manifest) if name == "experiment.json" else contents)
+            legacy.writestr("experiment.json", json.dumps(old_manifest))
+            for name in ("strategy.py", "bars.csv", "equity.csv", "orders.csv", "signals.csv"):
+                legacy.writestr(name, members[name])
         self.assertTrue(self.command("replay", old_bundle)["matches"])
 
         altered_bundle = self.root / "altered.zip"

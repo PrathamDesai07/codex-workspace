@@ -79,10 +79,12 @@ def price_chart(run: Experiment, overlays: list[str], lower_panel: str) -> go.Fi
         color = [BLUE, GOLD, PURPLE][index % 3]
         figure.add_scatter(x=signals["date"], y=signals[name], name=name,
                            mode="lines", line=dict(color=color, width=1.5), row=1, col=1)
+    fills = orders.loc[orders["fill_date"].notna()] if run.result.ledger is None else run.result.ledger.fills
+    order_id = "id" if run.result.ledger is None else "order_id"
     for side, symbol, color in [("Buy", "triangle-up", MINT), ("Sell", "triangle-down", CORAL)]:
-        fills = orders.loc[(orders["status"] == "Filled") & (orders["side"] == side)]
+        side_fills = fills.loc[fills["side"] == side]
         figure.add_scatter(
-            x=fills["fill_date"], y=fills["fill_price"], customdata=fills["id"].tolist(),
+            x=side_fills["fill_date"], y=side_fills["fill_price"], customdata=side_fills[order_id].tolist(),
             name=f"{side} fills", mode="markers",
             marker=dict(symbol=symbol, color=color, size=12, line=dict(color="#10151F", width=1)),
             hovertemplate=f"{side} #%{{customdata}}<br>Fill %{{y:,.2f}}<extra></extra>",

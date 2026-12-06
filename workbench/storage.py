@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from workbench.engine import ENGINE_VERSION, Result, Settings
+from workbench.ledger import LEDGER_TABLE_NAMES, LedgerTables
 
 DATABASE = Path(__file__).resolve().parents[1] / ".workbench" / "history.sqlite3"
 
@@ -66,12 +67,15 @@ class Experiment:
         return manifest
 
     def tables(self) -> dict[str, pd.DataFrame]:
-        return {
+        tables = {
             "bars": self.bars,
             "equity": self.result.equity,
             "orders": self.result.orders,
             "signals": self.result.signals,
         }
+        if self.result.ledger is not None:
+            tables.update({name: getattr(self.result.ledger, name) for name in LEDGER_TABLE_NAMES})
+        return tables
 
 
 def experiment(name: str, source: str, data_hash: str, code: str, params: dict,
@@ -129,19 +133,28 @@ def load(run_id: str, path: Path = DATABASE) -> Experiment:
     payload = json.loads(gzip.decompress(row[0]))
     manifest = payload["manifest"]
     tables = {}
+    date_columns = {
+        "orders": ("signal_date", "fill_date"), "order_ledger": ("signal_date", "execution_date"),
+        "fills": ("fill_date",),
+    }
+    column_types = {
+        name: {"symbol": str} for name in ("bars", "order_ledger", "fills", "positions")
+    }
+    column_types["cash"] = {"fill_id": "Int64"}
     for name, csv in payload["tables"].items():
-        dates = ["signal_date", "fill_date"] if name == "orders" else ["date"]
-        types = {"symbol": str} if name == "bars" else None
-        table = pd.read_csv(StringIO(csv), float_precision="round_trip", dtype=types,
+        table = pd.read_csv(StringIO(csv), float_precision="round_trip", dtype=column_types.get(name),
                             keep_default_na=False, na_values=[""])
-        for date in dates:
+        for date in date_columns.get(name, ("date",)):
             table[date] = pd.to_datetime(table[date])
         tables[name] = table
+    ledger = None
+    if "order_ledger" in tables:
+        ledger = LedgerTables(**{name: tables[name] for name in LEDGER_TABLE_NAMES})
     return Experiment(
         manifest["id"], manifest["created"], manifest["name"], manifest["symbol"],
         manifest["source"], manifest["data_hash"], payload["code"], manifest["parameters"],
         Settings(**manifest["settings"]), tables["bars"],
-        Result(tables["equity"], tables["orders"], tables["signals"]),
+        Result(tables["equity"], tables["orders"], tables["signals"], ledger),
         manifest["engine_version"], manifest.get("runtime"), manifest.get("selection"),
     )
 

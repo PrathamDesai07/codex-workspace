@@ -9,6 +9,7 @@ import pandas as pd
 
 from workbench.data import Dataset, read_csv
 from workbench.engine import Settings, run_backtest
+from workbench.ledger import LEDGER_TABLE_NAMES
 from workbench.storage import Experiment, bundle_members, experiment
 
 DEFAULT_CAPITAL = 100_000.0
@@ -16,6 +17,7 @@ DEFAULT_FEE_BPS = 2.0
 DEFAULT_SLIPPAGE_BPS = 5.0
 DEFAULT_HOLDOUT_SHARE = 25
 BUNDLE_FILES = ("strategy.py", "bars.csv", "equity.csv", "orders.csv", "signals.csv")
+LEDGER_FILES = tuple(f"{name}.csv" for name in LEDGER_TABLE_NAMES)
 
 
 def execute(name: str, dataset: Dataset, bars: pd.DataFrame, code: str, params: dict,
@@ -28,7 +30,11 @@ def execute(name: str, dataset: Dataset, bars: pd.DataFrame, code: str, params: 
 def replay(path: Path) -> tuple[Experiment, list[str]]:
     with ZipFile(path) as bundle:
         manifest = json.loads(bundle.read("experiment.json"))
-        saved = {name: bundle.read(name) for name in BUNDLE_FILES}
+        present = set(LEDGER_FILES).intersection(bundle.namelist())
+        if present and len(present) != len(LEDGER_FILES):
+            raise ValueError("The bundle has an incomplete execution ledger.")
+        filenames = (*BUNDLE_FILES, *LEDGER_FILES) if present else BUNDLE_FILES
+        saved = {name: bundle.read(name) for name in filenames}
     if "sha256" in manifest:
         hashes = {name: sha256(content).hexdigest() for name, content in saved.items()}
         if manifest["sha256"] != hashes:
@@ -40,5 +46,6 @@ def replay(path: Path) -> tuple[Experiment, list[str]]:
         manifest["name"], dataset, dataset.bars, saved["strategy.py"].decode("utf-8"),
         manifest["parameters"], Settings(**manifest["settings"]), selection=manifest.get("selection"),
     )
-    differences = [name for name, content in bundle_members(run).items() if content != saved[name]]
+    current = bundle_members(run)
+    differences = [name for name, content in saved.items() if current[name] != content]
     return run, differences

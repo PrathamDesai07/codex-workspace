@@ -52,6 +52,8 @@ For your own bars, pass `--csv prices.csv` and add `--symbol ABC` when the CSV c
 
 Replay also accepts ZIPs downloaded from Streamlit. It reruns the bundled strategy on the bundled bars and compares the exported tables. New bundles include input and result checksums and Python, NumPy and pandas versions. Run and replay only strategy code and bundles you trust. Strategies using randomness or external state must control those dependencies for an exact replay.
 
+Each new export includes the execution ledger. `order_ledger.csv` records the signal session, attempted execution session, requested quantity, unfilled quantity and status. `fills.csv` records executed quantities, prices and costs with the originating order ID. `cash.csv` records starting capital and cash changes linked to fill IDs. `positions.csv` records each close's marked position and unrealized P&L. The existing `orders.csv` is a summary for the daily model, which allows up to one fill per order.
+
 ## Select on validation, then evaluate on test
 
 Save the following as `grid.json`. Each parameter maps to the list of values to try. The sweep uses every combination and merges it with the base strategy parameters.
@@ -79,7 +81,8 @@ Return `(target_fraction, chart_series)`. Use a target between 0 (cash) and 1 (f
 ### Simulation assumptions
 
 - The portfolio starts in cash. A changed target at the close executes at the next available open using fractional shares. An unchanged target allows weights to drift. The final bar can leave a pending order unfilled.
-- Fills are modeled at the next open plus adverse slippage for buys or minus adverse slippage for sells. Fees are charged on fill notional. The engine assumes sufficient liquidity for a fill and marks open positions to the close. Realized P&L uses average entry cost including entry fees.
+- Fills are modeled at the next open plus adverse slippage for buys or minus adverse slippage for sells. Fees are charged on fill notional. The default model assumes sufficient liquidity and marks open positions to the close. Realized P&L uses average entry cost including entry fees.
+- To cap liquidity, set **Max fill (% of signal-day volume)** in Streamlit or pass `--max-volume-share 0.10` to `run` or `select` for a 10% cap. The model uses the known volume of the signal session as a proxy for next-open liquidity. A partial fill expires the remainder at that open. A zero cap rejects the order. A later attempt requires a newly changed target.
 - The benchmark buys the selected symbol at the first open without modeled costs. Sharpe uses daily returns, a zero risk-free rate, and 252 bars per year. Turnover is total fill notional divided by average marked equity in the reporting window.
 - The holdout follows the development period and inherits its cash and positions. Use it after choosing strategy parameters. Opening the holdout repeatedly to tune the strategy compromises its value as an unseen sample.
 

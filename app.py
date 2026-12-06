@@ -101,13 +101,18 @@ def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | 
         fee_column, slip_column = st.columns(2)
         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
+        volume_percent = st.number_input(
+            "Max fill (% of signal-day volume)", min_value=0.0, max_value=100.0, value=None,
+            help="Leave blank for unrestricted fills. The next open fills up to this fraction of the signal session's volume.",
+        )
+        volume_share = None if volume_percent is None else volume_percent / 100
         gaps = weekday_gaps(bars)
         with st.expander("Data preview"):
             if len(gaps):
                 example = ", ".join(gaps[:5].strftime("%Y-%m-%d"))
                 st.caption(f"{len(gaps):,} weekdays without bars, including possible holidays. Examples: {example}.")
             st.dataframe(bars.tail(10), hide_index=True)
-        return dataset, bars, Settings(capital, fee, slippage, holdout_bars)
+        return dataset, bars, Settings(capital, fee, slippage, holdout_bars, volume_share)
 
 
 def overview(run: Experiment) -> None:
@@ -156,7 +161,8 @@ def trade_inspector(run: Experiment) -> None:
     if orders.empty:
         st.info("This run did not generate any orders.")
         return
-    statuses = st.multiselect("Order status", ["Filled", "Unfilled"], default=["Filled", "Unfilled"],
+    order_statuses = ["Filled", "Partially filled", "Rejected", "Unfilled"]
+    statuses = st.multiselect("Order status", order_statuses, default=order_statuses,
                               key=f"order-status-{run.id}")
     visible = orders.loc[orders["status"].isin(statuses)]
     st.dataframe(visible, hide_index=True, column_config={
@@ -173,11 +179,19 @@ def trade_inspector(run: Experiment) -> None:
     )
     order = visible.loc[visible["id"] == chosen].iloc[0]
     date_value = pd.Timestamp(order["signal_date"])
-    if order["status"] == "Filled":
+    if pd.notna(order["fill_date"]):
         st.write(f"{order['side']} at {pd.Timestamp(order['fill_date']):%d %b %Y} open · "
                  f"Fill {order['fill_price']:,.4f} · Fee {order['fee']:,.2f} · Slippage {order['slippage']:,.2f}")
-    else:
+    if isinstance(order["reason"], str) and order["reason"]:
         st.write(order["reason"])
+    if run.result.ledger is not None:
+        recorded = run.result.ledger.order_ledger
+        detail = recorded.loc[recorded["id"] == chosen].iloc[0]
+        if pd.notna(detail["requested_quantity"]):
+            st.caption(f"Requested {detail['requested_quantity']:,.6g} shares · "
+                       f"Unfilled {detail['remaining_quantity']:,.6g}")
+        if order["status"] == "Rejected":
+            st.caption(f"Attempted {pd.Timestamp(detail['execution_date']):%d %b %Y} open")
     signal = run.result.signals.loc[run.result.signals["date"] == date_value]
     st.caption(f"Triggering signal · {date_value:%d %b %Y} close")
     st.dataframe(signal.drop(columns="date"), hide_index=True)

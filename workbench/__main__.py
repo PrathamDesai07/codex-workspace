@@ -74,7 +74,7 @@ def run_command(args: argparse.Namespace) -> int:
     if not 0 < args.holdout_share < 100:
         raise ValueError("Holdout share must be greater than 0 and less than 100.")
     holdout = min(len(bars) - 1, ceil(len(bars) * args.holdout_share / 100))
-    settings = Settings(args.capital, args.fee_bps, args.slippage_bps, holdout)
+    settings = Settings(args.capital, args.fee_bps, args.slippage_bps, holdout, args.max_volume_share)
     run = execute(args.name, dataset, bars, code, params, settings)
     write_output(args.out, export(run))
     print(json.dumps({
@@ -89,7 +89,8 @@ def run_command(args: argparse.Namespace) -> int:
 def select_command(args: argparse.Namespace) -> int:
     _, bars = bars_for(args.csv, args.symbol, args.start, args.end)
     code, params = strategy_for(args)
-    settings = Settings(args.capital, args.fee_bps, args.slippage_bps, holdout_bars=0)
+    settings = Settings(args.capital, args.fee_bps, args.slippage_bps, holdout_bars=0,
+                        max_volume_share=args.max_volume_share)
     selection = select_parameters(
         args.name, bars, code, params, read_object(args.grid), settings,
         args.train_end, args.validation_end,
@@ -146,6 +147,8 @@ def add_run_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--capital", type=float, default=DEFAULT_CAPITAL)
     parser.add_argument("--fee-bps", type=float, default=DEFAULT_FEE_BPS)
     parser.add_argument("--slippage-bps", type=float, default=DEFAULT_SLIPPAGE_BPS)
+    parser.add_argument("--max-volume-share", type=float,
+                        help="Cap each fill at this fraction (0 to 1) of the signal session's volume.")
     parser.add_argument("--out", type=Path, required=True, help="New output file to create.")
 
 
