@@ -10,11 +10,12 @@ from zipfile import BadZipFile
 
 import pandas as pd
 
+from workbench.comparison import ComparisonSettings, compare, export_comparison
 from workbench.data import Dataset, read_csv, sample_data
 from workbench.engine import Settings, performance
 from workbench.experiment import (
     DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_HOLDOUT_SHARE, DEFAULT_SLIPPAGE_BPS,
-    execute, replay,
+    execute, load_bundle, replay,
 )
 from workbench.storage import export
 from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
@@ -126,6 +127,17 @@ def replay_command(args: argparse.Namespace) -> int:
     return int(bool(differences))
 
 
+def compare_command(args: argparse.Namespace) -> int:
+    settings = ComparisonSettings(
+        window=args.window, block_size=args.block_size, resamples=args.resamples, seed=args.seed,
+        top_sessions=args.top_sessions, extra_fee_bps=args.extra_fee_bps,
+    )
+    report = compare(load_bundle(args.candidate), load_bundle(args.baseline), settings)
+    write_output(args.out, export_comparison(report))
+    print(json.dumps({"bundle": str(args.out), **report.summary}, indent=2, allow_nan=False))
+    return 0
+
+
 def iso_date(value: str) -> str:
     try:
         parsed = date.fromisoformat(value).isoformat()
@@ -178,6 +190,20 @@ def main(argv: list[str] | None = None) -> int:
     replay_parser = commands.add_parser("replay", help="Run a trusted ZIP again and compare its tables.")
     replay_parser.add_argument("bundle", type=Path)
     replay_parser.set_defaults(handler=replay_command)
+
+    compare_parser = commands.add_parser("compare", help="Match two saved runs and export a paired report.")
+    compare_parser.add_argument("candidate", type=Path, help="Candidate experiment ZIP.")
+    compare_parser.add_argument("baseline", type=Path, help="Baseline experiment ZIP.")
+    defaults = ComparisonSettings()
+    compare_parser.add_argument("--window", choices=("holdout", "full"), default=defaults.window)
+    compare_parser.add_argument("--block-size", type=int, default=defaults.block_size)
+    compare_parser.add_argument("--resamples", type=int, default=defaults.resamples)
+    compare_parser.add_argument("--seed", type=int, default=defaults.seed)
+    compare_parser.add_argument("--top-sessions", type=int, default=defaults.top_sessions)
+    compare_parser.add_argument("--extra-fee-bps", type=float, default=defaults.extra_fee_bps,
+                                help="Rerun both trusted strategies with this additional fee per fill.")
+    compare_parser.add_argument("--out", type=Path, required=True, help="New comparison ZIP to create.")
+    compare_parser.set_defaults(handler=compare_command)
 
     args = parser.parse_args(argv)
     try:

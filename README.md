@@ -72,6 +72,22 @@ The boundary dates are inclusive. Selection gives strategy callbacks only the tr
 
 Keep the selection file as the record of the chosen strategy before opening test results. Use fresh test data for a new selection after inspecting a final test.
 
+## Compare a candidate with a baseline
+
+In Streamlit, save both runs and open **Compare runs**. The CLI can compare two experiment ZIPs, including exports from Streamlit.
+
+```sh
+python -m workbench compare candidate.zip baseline.zip --out comparison.zip
+```
+
+The default window is the overlap of the two holdouts. Use `--window full` to compare the overlap of both complete runs. A comparison requires the same symbol and identical market bars on every session in the selected overlap. Different input histories, holdout boundaries, engine versions and execution settings are flagged. Starting positions carry into the comparison from each original run.
+
+Each daily difference is the candidate's net return minus the baseline's. The cumulative difference subtracts the two compounded returns over the matched period. The 95% percentile interval estimates the uncertainty of the **mean daily difference** using circular blocks of matched sessions. The report records the seed, resamples and effective block size. Short windows use at least two blocks when possible and a one-session window omits the interval. The concentration view sums the daily gaps after dropping the largest positive or least-negative sessions, so its total is additive.
+
+The cost table adds recorded fees and slippage back to net P&L to show P&L before those costs on the same fills. The break-even cost is the additional fee in basis points of filled notional that would exhaust positive net P&L, with zero headroom on losing runs. Use `--extra-fee-bps 5` to **rerun both trusted strategies** with five additional basis points per fill, including any effects on sizing and fills. A comparison without this option uses saved results and does not execute strategy code.
+
+The comparison ZIP contains `comparison.json` with the matching criteria, run IDs, input fingerprints, parameters for the bootstrap, and the results. It also includes `daily.csv` with daily returns, costs, and differences. Keep the two original run exports to reproduce the comparison.
+
 ### Strategy interface
 
 `on_bar(history, params)` receives read-only NumPy arrays `history.date`, `history.open`, `history.high`, `history.low`, `history.close`, and `history.volume`. They begin at the selected run's first bar and end at the current close. `params` contains the submitted JSON values.

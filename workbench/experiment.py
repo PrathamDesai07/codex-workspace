@@ -10,7 +10,7 @@ import pandas as pd
 from workbench.data import Dataset, read_csv
 from workbench.engine import Settings, run_backtest
 from workbench.ledger import LEDGER_TABLE_NAMES
-from workbench.storage import Experiment, bundle_members, experiment
+from workbench.storage import Experiment, bundle_members, experiment, restore_experiment
 
 DEFAULT_CAPITAL = 100_000.0
 DEFAULT_FEE_BPS = 2.0
@@ -27,7 +27,7 @@ def execute(name: str, dataset: Dataset, bars: pd.DataFrame, code: str, params: 
                       bars, result, selection=selection)
 
 
-def replay(path: Path) -> tuple[Experiment, list[str]]:
+def read_bundle(path: Path) -> tuple[dict, dict[str, bytes]]:
     with ZipFile(path) as bundle:
         manifest = json.loads(bundle.read("experiment.json"))
         present = set(LEDGER_FILES).intersection(bundle.namelist())
@@ -39,7 +39,18 @@ def replay(path: Path) -> tuple[Experiment, list[str]]:
         hashes = {name: sha256(content).hexdigest() for name, content in saved.items()}
         if manifest["sha256"] != hashes:
             raise ValueError("Bundle contents do not match the recorded checksums.")
+    return manifest, saved
 
+
+def load_bundle(path: Path) -> Experiment:
+    manifest, saved = read_bundle(path)
+    tables = {name.removesuffix(".csv"): content.decode("utf-8")
+              for name, content in saved.items() if name.endswith(".csv")}
+    return restore_experiment(manifest, saved["strategy.py"].decode("utf-8"), tables)
+
+
+def replay(path: Path) -> tuple[Experiment, list[str]]:
+    manifest, saved = read_bundle(path)
     loaded = read_csv(saved["bars.csv"], manifest["source"], float_precision="round_trip")
     dataset = Dataset(loaded.bars, loaded.source, manifest["data_hash"])
     run = execute(

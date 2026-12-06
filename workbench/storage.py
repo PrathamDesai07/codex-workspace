@@ -131,7 +131,10 @@ def load(run_id: str, path: Path = DATABASE) -> Experiment:
     if row is None:
         raise ValueError("The selected experiment no longer exists.")
     payload = json.loads(gzip.decompress(row[0]))
-    manifest = payload["manifest"]
+    return restore_experiment(payload["manifest"], payload["code"], payload["tables"])
+
+
+def restore_experiment(manifest: dict, code: str, csv_tables: dict[str, str]) -> Experiment:
     tables = {}
     date_columns = {
         "orders": ("signal_date", "fill_date"), "order_ledger": ("signal_date", "execution_date"),
@@ -141,7 +144,7 @@ def load(run_id: str, path: Path = DATABASE) -> Experiment:
         name: {"symbol": str} for name in ("bars", "order_ledger", "fills", "positions")
     }
     column_types["cash"] = {"fill_id": "Int64"}
-    for name, csv in payload["tables"].items():
+    for name, csv in csv_tables.items():
         table = pd.read_csv(StringIO(csv), float_precision="round_trip", dtype=column_types.get(name),
                             keep_default_na=False, na_values=[""])
         for date in date_columns.get(name, ("date",)):
@@ -152,7 +155,7 @@ def load(run_id: str, path: Path = DATABASE) -> Experiment:
         ledger = LedgerTables(**{name: tables[name] for name in LEDGER_TABLE_NAMES})
     return Experiment(
         manifest["id"], manifest["created"], manifest["name"], manifest["symbol"],
-        manifest["source"], manifest["data_hash"], payload["code"], manifest["parameters"],
+        manifest["source"], manifest["data_hash"], code, manifest["parameters"],
         Settings(**manifest["settings"]), tables["bars"],
         Result(tables["equity"], tables["orders"], tables["signals"], ledger),
         manifest["engine_version"], manifest.get("runtime"), manifest.get("selection"),

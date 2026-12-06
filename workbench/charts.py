@@ -125,3 +125,22 @@ def comparison_chart(left: Experiment, right: Experiment) -> go.Figure:
         shade_holdout(figure, left)
     figure.update_layout(hovermode="x unified", yaxis_tickformat=".1%")
     return style(figure, 365)
+
+
+def paired_return_chart(daily: pd.DataFrame) -> go.Figure:
+    figure = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.7, 0.3],
+                           vertical_spacing=0.09)
+    for field, name, color in [
+        ("candidate_cumulative_return", "Candidate", MINT),
+        ("baseline_cumulative_return", "Baseline", BLUE),
+        ("cumulative_return_difference", "Difference", GOLD),
+    ]:
+        figure.add_scatter(x=daily["date"], y=daily[field], name=name, mode="lines",
+                           line=dict(color=color), row=1, col=1)
+    colors = [MINT if gap >= 0 else CORAL for gap in daily["return_difference"]]
+    figure.add_bar(x=daily["date"], y=daily["return_difference"], name="Daily difference",
+                   marker_color=colors, row=2, col=1)
+    figure.update_yaxes(title_text="Cumulative return", tickformat=".1%", row=1, col=1)
+    figure.update_yaxes(title_text="Daily gap", tickformat=".1%", row=2, col=1)
+    figure.update_layout(hovermode="x unified")
+    return style(figure, 460)

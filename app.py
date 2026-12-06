@@ -9,7 +9,8 @@ import warnings
 import pandas as pd
 import streamlit as st
 
-from workbench.charts import comparison_chart, compatible, equity_chart, price_chart, risk_chart
+from workbench.charts import equity_chart, paired_return_chart, price_chart, risk_chart
+from workbench.comparison import ComparisonSettings, compare, export_comparison
 from workbench.data import Dataset, read_csv, sample_data, weekday_gaps
 from workbench.engine import ENGINE_VERSION, Settings, performance
 from workbench.experiment import (
@@ -203,31 +204,75 @@ def compare_runs(saved: dict[str, str]) -> None:
         return
     left, right = st.columns(2)
     ids = list(saved)
-    left_id = left.selectbox("Run A", ids, format_func=saved.__getitem__)
-    right_id = right.selectbox("Run B", ids, index=1, format_func=saved.__getitem__)
+    left_id = left.selectbox("Candidate", ids, format_func=saved.__getitem__)
+    right_id = right.selectbox("Baseline", ids, index=1, format_func=saved.__getitem__)
     if left_id == right_id:
         st.info("Choose two different runs.")
         return
-    a, b = load(left_id), load(right_id)
-    if compatible(a, b):
-        st.plotly_chart(comparison_chart(a, b), theme=None, config=PLOT_CONFIG, key=f"compare-{a.id}-{b.id}")
-    else:
-        st.info("The symbols, date ranges, or bar values differ. Choose identical bars to overlay the equity curves.")
-    st.dataframe(metric_table({
-        "A · Full run": performance(a.result, a.settings),
-        "B · Full run": performance(b.result, b.settings),
-        "A · Holdout": performance(a.result, a.settings, start=a.holdout_index),
-        "B · Holdout": performance(b.result, b.settings, start=b.holdout_index),
-    }))
-    for column, label, run in [(left, "A", a), (right, "B", b)]:
-        with column:
-            with st.expander(f"{label} · Parameters & assumptions"):
-                st.json({
-                    "dates": f"{run.bars['date'].iloc[0]:%Y-%m-%d} to {run.bars['date'].iloc[-1]:%Y-%m-%d}",
-                    "holdout_start": f"{run.bars['date'].iloc[run.holdout_index]:%Y-%m-%d}",
-                    "parameters": run.params,
-                    "settings": run.manifest()["settings"],
-                })
+    candidate, baseline = load(left_id), load(right_id)
+    runs = {"Candidate": candidate, "Baseline": baseline}
+    with st.expander("Run assumptions"):
+        st.dataframe(pd.DataFrame({role: {
+            "Symbol": run.symbol,
+            "Data fingerprint": run.data_hash,
+            "First session": run.bars["date"].iloc[0].date().isoformat(),
+            "Last session": run.bars["date"].iloc[-1].date().isoformat(),
+            "Holdout starts": run.bars["date"].iloc[run.holdout_index].date().isoformat(),
+            "Starting capital": f"{run.settings.capital:,.2f}",
+            "Fee (bps)": str(run.settings.fee_bps),
+            "Slippage (bps)": str(run.settings.slippage_bps),
+            "Volume cap": "Unlimited" if run.settings.max_volume_share is None else f"{run.settings.max_volume_share:.2%}",
+            "Engine version": run.engine_version,
+        } for role, run in runs.items()}))
+        st.json({role: run.params for role, run in runs.items()})
+    with st.expander("Individual run metrics"):
+        full = {f"{role} · Full": performance(run.result, run.settings) for role, run in runs.items()}
+        holdouts = {f"{role} · Holdout": performance(run.result, run.settings, start=run.holdout_index)
+                    for role, run in runs.items()}
+        st.dataframe(metric_table({**full, **holdouts}))
+
+    window_column, block_column = st.columns(2)
+    window = window_column.selectbox("Evaluation window", ["holdout", "full"],
+                                     format_func=lambda value: "Common holdout" if value == "holdout" else "Full overlap")
+    block_size = block_column.number_input("Bootstrap block (sessions)", min_value=1, value=5, step=1)
+    try:
+        report = compare(candidate, baseline, ComparisonSettings(window=window, block_size=block_size))
+    except ValueError as error:
+        st.info(str(error))
+        return
+    for warning in report.summary["warnings"]:
+        st.warning(warning)
+    paired, period = report.summary["paired"], report.summary["window"]
+    st.caption(f"{period['sessions']:,} matched sessions · {period['first_session']} to {period['last_session']}")
+    first, second = st.columns(2)
+    first.metric("Cumulative return difference", f"{paired['cumulative_return_difference'] * 100:+.2f} pp")
+    second.metric("Mean daily return difference", f"{paired['mean_daily_return_difference'] * 10_000:+.2f} bps")
+    interval = paired["mean_daily_difference_95pct_interval"]
+    if interval is not None:
+        st.caption(f"95% block-bootstrap interval for the daily mean · {interval[0] * 10_000:+.2f} to "
+                   f"{interval[1] * 10_000:+.2f} bps · {paired['effective_block_size']} sessions per block")
+    st.plotly_chart(paired_return_chart(report.daily), theme=None, config=PLOT_CONFIG,
+                    key=f"paired-{left_id}-{right_id}")
+
+    st.subheader("Execution and costs")
+    fields = {
+        "pnl_before_recorded_costs": "P&L before recorded costs", "net_pnl": "Net P&L", "fees": "Fees",
+        "slippage": "Slippage", "filled_notional": "Filled notional",
+        "fixed_fill_extra_break_even_bps": "Additional cost to break even (bps, fixed fills)",
+        "fills": "Fills", "partial_orders": "Partial orders", "rejected_orders": "Rejected orders",
+        "unfilled_orders": "Unfilled orders",
+    }
+    st.dataframe(pd.DataFrame(report.summary["execution"]).rename(index=fields, columns=str.title),
+                 column_config={role: st.column_config.NumberColumn(format="localized") for role in runs})
+    with st.expander("Largest daily advantages"):
+        strongest = pd.DataFrame(paired["top_sessions"])
+        strongest["difference_bps"] = strongest.pop("return_difference") * 10_000
+        st.dataframe(strongest, hide_index=True, column_config={"difference_bps": "Daily difference (bps)"})
+        residual = paired["daily_difference_sum_excluding_top_sessions"]
+        st.caption(f"Sum of daily differences after excluding these sessions · {residual:+.2%}")
+    st.download_button("Export comparison", lambda: export_comparison(report),
+                       file_name=f"comparison-{left_id[:8]}-{right_id[:8]}.zip",
+                       mime="application/zip", on_click="ignore")
 
 
 st.title("Quant Workbench")
