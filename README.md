@@ -37,7 +37,7 @@ date,symbol,open,high,low,close,volume
 2025-01-03,ABC,104,108,101,105,131000
 ```
 
-Use exchange session dates in `YYYY-MM-DD` and a consistent adjustment policy for all OHLC prices. The importer checks for duplicate rows, missing values, invalid OHLC values and suspect weekday gaps. Holidays may appear as gaps. The engine uses the supplied prices and omits separate dividend, split and financing cash flows.
+Uploads are limited to 5 MB. Choose a window of 2 to 10,000 daily bars for each run. Use exchange session dates in `YYYY-MM-DD` and a consistent adjustment policy for all OHLC prices. The importer checks for duplicate rows, missing values, invalid OHLC values and suspect weekday gaps. Holidays may appear as gaps. The engine uses the supplied prices and omits separate dividend, split and financing cash flows.
 
 ### Strategy interface
 

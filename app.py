@@ -26,7 +26,7 @@ def example_data() -> Dataset:
     return sample_data()
 
 
-@st.cache_data
+@st.cache_data(max_entries=1)
 def imported_data(contents: bytes, source: str) -> Dataset:
     return read_csv(contents, source)
 
@@ -85,8 +85,8 @@ def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | 
         bars = available.loc[
             available["date"].between(pd.Timestamp(start), pd.Timestamp(end))
         ].reset_index(drop=True)
-        if len(bars) < 2:
-            st.error("Select at least two daily bars.")
+        if not 2 <= len(bars) <= 10_000:
+            st.error("Select a date range with 2 to 10,000 daily bars.")
             return dataset, None, None
 
         holdout = st.slider("Holdout share", 10, 50, 25, step=5, format="%d%%")
@@ -262,7 +262,7 @@ st.caption(f"{active.symbol} · {date_start:%d %b %Y} – {date_end:%d %b %Y} ·
 
 if run_id:
     download, rerun, _ = st.columns([1, 1, 3])
-    download.download_button("Export experiment", export(active), file_name=f"backtest-{active.id[:8]}.zip",
+    download.download_button("Export experiment", lambda: export(active), file_name=f"backtest-{active.id[:8]}.zip",
                              mime="application/zip", on_click="ignore")
     if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):
         try:
@@ -275,10 +275,15 @@ if run_id:
         except (Exception, SystemExit) as error:
             st.error(f"Rerun failed. {error}")
 
-summary_tab, trades_tab, comparison_tab = st.tabs(["Overview", "Chart & trades", "Compare runs"])
-with summary_tab:
-    overview(active)
-with trades_tab:
-    trade_inspector(active)
-with comparison_tab:
-    compare_runs(saved_runs)
+summary_tab, trades_tab, comparison_tab = st.tabs(
+    ["Overview", "Chart & trades", "Compare runs"], key="results_tab", on_change="rerun",
+)
+if summary_tab.open:
+    with summary_tab:
+        overview(active)
+if trades_tab.open:
+    with trades_tab:
+        trade_inspector(active)
+if comparison_tab.open:
+    with comparison_tab:
+        compare_runs(saved_runs)
