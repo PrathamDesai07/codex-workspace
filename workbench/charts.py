@@ -144,3 +144,50 @@ def paired_return_chart(daily: pd.DataFrame) -> go.Figure:
     figure.update_yaxes(title_text="Daily gap", tickformat=".1%", row=2, col=1)
     figure.update_layout(hovermode="x unified")
     return style(figure, 460)
+
+
+def excursion_chart(episodes: pd.DataFrame, *, normalized: bool) -> go.Figure:
+    suffix = "_bps" if normalized else ""
+    unit = "bps of entry notional" if normalized else "account currency"
+    figure = go.Figure()
+    for status, marker in [("Closed", "circle"), ("Open", "diamond")]:
+        rows = episodes.loc[episodes["status"] == status]
+        if rows.empty:
+            continue
+        hover = rows.assign(entry=rows["entry_date"].dt.strftime("%Y-%m-%d"))
+        figure.add_scatter(
+            x=rows[f"mae{suffix}"], y=rows[f"mfe{suffix}"], mode="markers", name=status,
+            customdata=hover[["episode_id", "entry", f"net_pnl{suffix}"]].to_numpy(),
+            marker=dict(symbol=marker, size=10, color=rows[f"net_pnl{suffix}"], coloraxis="coloraxis"),
+            hovertemplate=("Episode %{customdata[0]} · " + status + "<br>Entry %{customdata[1]}"
+                           "<br>MAE %{x:,.2f}<br>MFE %{y:,.2f}<br>Net P&L %{customdata[2]:+,.2f}<extra></extra>"),
+        )
+    figure.update_layout(coloraxis=dict(colorscale=[(0, CORAL), (0.5, "#999DA8"), (1, MINT)],
+                                        cmid=0, colorbar=dict(title="Net P&L")))
+    figure.update_xaxes(title_text=f"Maximum adverse excursion ({unit})", rangemode="tozero")
+    figure.update_yaxes(title_text=f"Maximum favorable excursion ({unit})", rangemode="tozero")
+    return style(figure, 410)
+
+
+def episode_chart(bars: pd.DataFrame, path: pd.DataFrame, *, normalized: bool) -> go.Figure:
+    pnl = "net_pnl_bps" if normalized else "net_pnl"
+    figure = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.6, 0.4],
+                           vertical_spacing=0.09)
+    visible = bars.loc[bars["date"].isin(path.loc[path["event"] == "Close mark", "date"])]
+    figure.add_trace(go.Candlestick(
+        x=visible["date"], open=visible["open"], high=visible["high"],
+        low=visible["low"], close=visible["close"], name="Price",
+        increasing_line_color=MINT, decreasing_line_color=CORAL,
+    ), row=1, col=1)
+    for event, color, symbol in [("Buy fill", MINT, "triangle-up"), ("Sell fill", CORAL, "triangle-down")]:
+        fills = path.loc[path["event"] == event]
+        figure.add_scatter(x=fills["date"], y=fills["price"], mode="markers", name=event,
+                           marker=dict(color=color, symbol=symbol, size=11), row=1, col=1)
+    figure.add_scatter(x=path["date"], y=path[pnl], mode="lines+markers", name="Net P&L",
+                       text=path["event"], line=dict(color=GOLD),
+                       hovertemplate="%{text}<br>%{x|%Y-%m-%d}<br>Net P&L %{y:+,.2f}<extra></extra>",
+                       row=2, col=1)
+    figure.update_xaxes(rangeslider_visible=False)
+    figure.update_yaxes(title_text="Price", row=1, col=1)
+    figure.update_yaxes(title_text="Net P&L (bps)" if normalized else "Net P&L", row=2, col=1)
+    return style(figure, 450)

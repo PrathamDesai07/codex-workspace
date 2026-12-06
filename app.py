@@ -9,9 +9,12 @@ import warnings
 import pandas as pd
 import streamlit as st
 
-from workbench.charts import equity_chart, paired_return_chart, price_chart, risk_chart
+from workbench.charts import (
+    episode_chart, equity_chart, excursion_chart, paired_return_chart, price_chart, risk_chart,
+)
 from workbench.comparison import ComparisonSettings, compare, export_comparison
 from workbench.data import Dataset, read_csv, sample_data, weekday_gaps
+from workbench.diagnostics import export_trade_diagnostics, trade_diagnostics
 from workbench.engine import ENGINE_VERSION, Settings, performance
 from workbench.experiment import (
     DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_HOLDOUT_SHARE, DEFAULT_SLIPPAGE_BPS,
@@ -198,6 +201,61 @@ def trade_inspector(run: Experiment) -> None:
     st.dataframe(signal.drop(columns="date"), hide_index=True)
 
 
+def show_trade_diagnostics(run: Experiment) -> None:
+    try:
+        report = trade_diagnostics(run)
+    except ValueError as error:
+        st.info(str(error))
+        return
+    if report.episodes.empty:
+        st.info("This run never opened a position.")
+        return
+
+    status_column, unit_column = st.columns(2)
+    status = status_column.selectbox("Position status", ["All", "Closed", "Open"], key=f"episode-status-{run.id}")
+    unit = unit_column.selectbox("Excursion units", ["Account currency", "Basis points of first entry"],
+                                 key=f"episode-unit-{run.id}")
+    normalized = unit != "Account currency"
+    visible = report.episodes if status == "All" else report.episodes.loc[report.episodes["status"] == status]
+    if visible.empty:
+        st.info("No position episodes match this filter.")
+        return
+
+    chart = st.plotly_chart(excursion_chart(visible, normalized=normalized), theme=None, config=PLOT_CONFIG,
+                            selection_mode="points", on_select="rerun", key=f"excursions-{run.id}-{status}-{unit}")
+    st.caption("Select a point to inspect its fills and P&L path. Open episodes use their last close mark.")
+    selected = chart.selection.points
+    point_data = selected[-1].get("customdata") if selected else None
+    point_id = point_data[0] if point_data else None
+    ids = visible["episode_id"].tolist()
+    suffix = "_bps" if normalized else ""
+    columns = {
+        "episode_id": "Episode", "status": "Status", "entry_date": "Entry", "exit_date": "Exit",
+        "sessions": "Sessions", f"net_pnl{suffix}": "Net P&L", f"mae{suffix}": "MAE", f"mfe{suffix}": "MFE",
+    }
+    st.dataframe(visible[list(columns)].rename(columns=columns), hide_index=True, column_config={
+        **{date: st.column_config.DateColumn(format="YYYY-MM-DD") for date in ("Entry", "Exit")},
+        **{label: st.column_config.NumberColumn(format="%.2f") for label in ("Net P&L", "MAE", "MFE")},
+    })
+    st.download_button("Export filtered episodes", lambda: export_trade_diagnostics(run, report, ids),
+                       file_name=f"trade-diagnostics-{run.id[:8]}.zip", mime="application/zip", on_click="ignore")
+
+    episode_id = st.selectbox("Inspect episode", ids, index=ids.index(point_id) if point_id in ids else 0,
+                              format_func=lambda value: f"Episode #{value}",
+                              key=f"episode-details-{run.id}-{status}-{point_id}")
+    path = report.path.loc[report.path["episode_id"] == episode_id]
+    st.plotly_chart(episode_chart(run.bars, path, normalized=normalized), theme=None, config=PLOT_CONFIG,
+                    key=f"episode-chart-{run.id}-{episode_id}")
+    st.subheader("Episode fills")
+    fills = report.fills.loc[report.fills["episode_id"] == episode_id].drop(columns="episode_id")
+    st.dataframe(fills, hide_index=True, column_config={
+        "id": "Fill", "order_id": "Order", "fill_date": st.column_config.DateColumn("Session", format="YYYY-MM-DD"),
+        "fill_price": st.column_config.NumberColumn(format="%.4f"),
+        "quantity": st.column_config.NumberColumn(format="%.5f"),
+        "realized_pnl": st.column_config.NumberColumn("Net realized P&L", format="%.2f"),
+    })
+
+
 def compare_runs(saved: dict[str, str]) -> None:
     if len(saved) < 2:
         st.info("Save two backtests to compare results.")
@@ -340,8 +398,8 @@ if run_id:
         except (Exception, SystemExit) as error:
             st.error(f"Rerun failed. {error}")
 
-summary_tab, trades_tab, comparison_tab = st.tabs(
-    ["Overview", "Chart & trades", "Compare runs"], key="results_tab", on_change="rerun",
+summary_tab, trades_tab, diagnostics_tab, comparison_tab = st.tabs(
+    ["Overview", "Chart & trades", "Trade Diagnostics", "Compare runs"], key="results_tab", on_change="rerun",
 )
 if summary_tab.open:
     with summary_tab:
@@ -349,6 +407,9 @@ if summary_tab.open:
 if trades_tab.open:
     with trades_tab:
         trade_inspector(active)
+if diagnostics_tab.open:
+    with diagnostics_tab:
+        show_trade_diagnostics(active)
 if comparison_tab.open:
     with comparison_tab:
         compare_runs(saved_runs)

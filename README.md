@@ -39,6 +39,14 @@ date,symbol,open,high,low,close,volume
 
 Uploads are limited to 5 MB. Choose a window of 2 to 10,000 daily bars for each run. Use exchange session dates in `YYYY-MM-DD` and a consistent adjustment policy for all OHLC prices. The importer checks for duplicate rows, missing values, invalid OHLC values and suspect weekday gaps. Holidays may appear as gaps. The engine uses the supplied prices and omits separate dividend, split and financing cash flows.
 
+## Inspect position episodes
+
+Open **Trade Diagnostics** to see maximum adverse excursion (MAE), maximum favorable excursion (MFE) and net P&L for each position episode. An episode starts when the position moves from cash into shares and closes when the last shares are sold. Changes in size and partial exits belong to the same episode. An open episode ends at its latest recorded close and shows marked P&L.
+
+The P&L path uses recorded cash, shares, fill prices and closes while invested. MAE is the largest marked loss and MFE is the largest marked gain, each floored at zero. A position closed at the open uses the exit fill and excludes that session's later prices. The chart supports account currency and basis points of the first entry fill's notional. That denominator stays fixed when a position scales in or out.
+
+Select an excursion point or choose an episode from the list to inspect its price, fills and net P&L path. **Export filtered episodes** downloads the visible summary, observed path points and linked fills as CSVs with a run manifest. Diagnostics read saved results, including older snapshots that store fills in the order summary.
+
 ## Run and replay from the command line
 
 Use the same Python environment as the app. For the synthetic moving-average example, the CLI uses the same capital, fees, slippage and holdout share as Streamlit.
