@@ -1,0 +1,31 @@
+{
+  "orders": [
+    [
+      "open-us",
+      "fill"
+    ],
+    [
+      "early-tokyo",
+      "rejected"
+    ],
+    [
+      "sell-us",
+      "fill"
+    ],
+    [
+      "before-settlement",
+      "rejected"
+    ],
+    [
+      "after-settlement",
+      "fill"
+    ]
+  ],
+  "settled_at": "2025-01-07T13:00:00+00:00",
+  "converted_usd": 990,
+  "received_jpy": 150000,
+  "ending_usd_cash": 60,
+  "ending_shares": 10,
+  "ending_equity": 1034.35,
+  "joint_shock_pnl": -141.28075
+}

@@ -1,0 +1,8 @@
+{
+  "hypothesis": "The moving-average filter improves net return over the reference strategy.",
+  "baseline": "Buy and hold on the same symbol and dates",
+  "primary_metric": "Net return",
+  "selection_rule": "highest validation net return",
+  "train_end": "2023-06-30",
+  "validation_end": "2024-06-28"
+}

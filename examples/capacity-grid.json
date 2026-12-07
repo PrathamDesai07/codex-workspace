@@ -1,0 +1,18 @@
+{
+  "capital": [
+    100,
+    200,
+    500
+  ],
+  "max_volume_share": [
+    null,
+    0.5
+  ],
+  "fee_bps": [
+    2
+  ],
+  "execution_delay_sessions": [
+    1,
+    2
+  ]
+}

@@ -1,17 +1,15 @@
-"""Next-open execution and mark-to-market accounting for a single daily series."""
+"""Scheduled open execution and mark-to-market accounting for a single daily series."""
 
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 
+from workbench.ledger import ORDER_COLUMNS as ORDER_COLUMNS
+from workbench.ledger import DailyLedger, LedgerTables
 from workbench.strategy import compile_strategy, evaluate_signals
 
-ENGINE_VERSION = "1"
-ORDER_COLUMNS = [
-    "id", "signal_date", "fill_date", "status", "side", "target", "quantity",
-    "reference_price", "fill_price", "fee", "slippage", "realized_pnl", "reason",
-]
+ENGINE_VERSION = "3"
 
 
 @dataclass(frozen=True)
@@ -20,6 +18,8 @@ class Settings:
     fee_bps: float
     slippage_bps: float
     holdout_bars: int
+    max_volume_share: float | None = None
+    execution_delay_sessions: int = 1
 
 
 @dataclass(frozen=True)
@@ -27,9 +27,11 @@ class Result:
     equity: pd.DataFrame
     orders: pd.DataFrame
     signals: pd.DataFrame
+    ledger: LedgerTables | None = None
 
 
-def run_backtest(bars: pd.DataFrame, code: str, params: dict, settings: Settings) -> Result:
+def run_backtest(bars: pd.DataFrame, code: str, params: dict, settings: Settings,
+                 *, signal_table: pd.DataFrame | None = None) -> Result:
     if len(bars) < 2 or not 1 <= settings.holdout_bars < len(bars):
         raise ValueError("The development and holdout windows each need at least one bar.")
     if bars["symbol"].nunique() != 1 or not bars["date"].is_monotonic_increasing:
@@ -39,75 +41,55 @@ def run_backtest(bars: pd.DataFrame, code: str, params: dict, settings: Settings
     fee, slippage = settings.fee_bps / 10_000, settings.slippage_bps / 10_000
     if not (0 <= fee <= 0.1 and 0 <= slippage <= 0.1):
         raise ValueError("Fee and slippage must each be between 0 and 1,000 bps.")
+    delay = settings.execution_delay_sessions
+    if type(delay) is not int or delay < 1:
+        raise ValueError("Execution delay must be a positive whole number of sessions.")
+    limit_share = settings.max_volume_share
+    volumes = None
+    if limit_share is not None:
+        if not 0 <= limit_share <= 1:
+            raise ValueError("Maximum volume share must be between 0 and 1.")
+        volumes = bars["volume"].to_numpy(dtype=float)
+        if not np.isfinite(volumes).all() or (volumes < 0).any():
+            raise ValueError("A volume limit requires finite, nonnegative daily volume.")
 
-    signals = evaluate_signals(bars, compile_strategy(code), params)
+    if signal_table is None:
+        signals = evaluate_signals(bars, compile_strategy(code), params)
+    else:
+        if not signal_table["date"].reset_index(drop=True).equals(bars["date"].reset_index(drop=True)):
+            raise ValueError("Reused signals must match the backtest sessions.")
+        signals = signal_table
     targets = signals["target"].to_numpy()
-    cash, shares, avg_cost, last_target = settings.capital, 0.0, 0.0, 0.0
+    dates = bars["date"]
+    ledger = DailyLedger(settings.capital, str(bars["symbol"].iloc[0]), dates.iloc[0], fee, slippage)
+    target_changes = np.flatnonzero(targets != np.r_[0.0, targets[:-1]]).tolist()
+    scheduled = {index + delay: index for index in target_changes}
     benchmark_shares = settings.capital / float(bars["open"].iloc[0])
-    equity, orders = [], []
+    equity = []
     for i, bar in enumerate(bars.itertuples(index=False)):
-        if i and targets[i - 1] != last_target:
-            target = targets[i - 1]
-            open_equity = cash + shares * bar.open
-            gap = target * open_equity - shares * bar.open
-            if abs(gap) > 1e-10:
-                direction = 1 if gap > 0 else -1
-                fill_price = bar.open * (1 + direction * slippage)
-                unit_cost = abs(fill_price - bar.open) + fill_price * fee
-                change = gap / (bar.open + direction * target * unit_cost)
-                change = min(change, cash / (fill_price * (1 + fee))) if direction > 0 else max(change, -shares)
-                quantity = abs(change)
-                commission = quantity * fill_price * fee
-                realized = None
-                if direction > 0:
-                    avg_cost = (avg_cost * shares + quantity * fill_price + commission) / (shares + quantity)
-                else:
-                    realized = quantity * (fill_price - avg_cost) - commission
-                cash = max(0.0, cash - change * fill_price - commission)
-                shares = max(0.0, shares + change)
-                if shares == 0:
-                    avg_cost = 0.0
-                orders.append({
-                    "id": len(orders) + 1,
-                    "signal_date": bars["date"].iloc[i - 1],
-                    "fill_date": bar.date,
-                    "status": "Filled",
-                    "side": "Buy" if direction > 0 else "Sell",
-                    "target": target,
-                    "quantity": quantity,
-                    "reference_price": bar.open,
-                    "fill_price": fill_price,
-                    "fee": commission,
-                    "slippage": quantity * abs(fill_price - bar.open),
-                    "realized_pnl": realized,
-                    "reason": "",
-                })
-            last_target = target
+        if i in scheduled:
+            signal_index = scheduled[i]
+            limit = None if volumes is None else limit_share * volumes[signal_index]
+            ledger.rebalance(dates.iloc[signal_index], bar.date, targets[signal_index], bar.open, limit)
 
-        position = shares * bar.close
-        nav = cash + position
+        position = ledger.mark(bar.date, bar.close)
+        nav = ledger.cash + position
         equity.append({
             "date": bar.date,
             "equity": nav,
             "benchmark": benchmark_shares * bar.close,
-            "cash": cash,
-            "shares": shares,
+            "cash": ledger.cash,
+            "shares": ledger.quantity,
             "exposure": position / nav,
         })
 
-    if targets[-1] != last_target:
-        orders.append({
-            "id": len(orders) + 1,
-            "signal_date": bars["date"].iloc[-1],
-            "status": "Unfilled",
-            "target": targets[-1],
-            "reason": "No next bar to execute the signal",
-        })
-    orders = pd.DataFrame.from_records(orders, columns=ORDER_COLUMNS)
+    for signal_index in target_changes:
+        if signal_index + delay >= len(bars):
+            ledger.record_unfilled(dates.iloc[signal_index], targets[signal_index], delay)
     curve = pd.DataFrame.from_records(equity)
     curve["drawdown"] = drawdown(curve["equity"], settings.capital)
     curve["return"] = daily_returns(curve["equity"], settings.capital)
-    return Result(curve, orders, signals)
+    return Result(curve, ledger.order_summary(), signals, ledger.tables())
 
 
 def daily_returns(equity: pd.Series, starting_value: float) -> pd.Series:
@@ -126,9 +108,10 @@ def performance(result: Result, settings: Settings, start: int = 0, stop: int | 
     returns = daily_returns(window["equity"], baseline)
     standard_deviation = returns.std(ddof=1)
     net = window["equity"].iloc[-1] / baseline - 1
-    fill_dates = pd.to_datetime(result.orders["fill_date"])
-    orders = result.orders.loc[fill_dates.between(window["date"].iloc[0], window["date"].iloc[-1])]
-    turnover = (orders["quantity"] * orders["fill_price"]).sum() / window["equity"].mean()
+    fills = result.orders if result.ledger is None else result.ledger.fills
+    fill_dates = pd.to_datetime(fills["fill_date"])
+    fills = fills.loc[fill_dates.between(window["date"].iloc[0], window["date"].iloc[-1])]
+    turnover = (fills["quantity"] * fills["fill_price"]).sum() / window["equity"].mean()
     return {
         "Net return": net,
         "Benchmark return": window["benchmark"].iloc[-1] / benchmark_baseline - 1,
@@ -137,7 +120,7 @@ def performance(result: Result, settings: Settings, start: int = 0, stop: int | 
         "Sharpe ratio": returns.mean() / standard_deviation * np.sqrt(252) if standard_deviation > 0 else np.nan,
         "Max drawdown": drawdown(window["equity"], baseline).min(),
         "Turnover": turnover,
-        "Trading costs": orders["fee"].sum() + orders["slippage"].sum(),
-        "Net realized P&L": orders["realized_pnl"].sum(),
-        "Fills": len(orders),
+        "Trading costs": fills["fee"].sum() + fills["slippage"].sum(),
+        "Net realized P&L": fills["realized_pnl"].sum(),
+        "Fills": len(fills),
     }

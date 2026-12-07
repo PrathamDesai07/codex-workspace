@@ -34,14 +34,23 @@ class History:
     volume: np.ndarray
 
 
-def compile_strategy(source: str) -> Callable:
+def compile_strategy(source: str, *, entrypoint: str = "on_bar") -> Callable:
     # The local workstation user owns this code. Python has no in-process sandbox.
     namespace = {"np": np, "pd": pd, "__name__": "user_strategy"}
     exec(compile(source, "<strategy>", "exec"), namespace)
-    callback = namespace.get("on_bar")
+    callback = namespace.get(entrypoint)
     if not callable(callback):
-        raise ValueError("Define on_bar(history, params) in the Python editor.")
+        if entrypoint == "on_bar":
+            raise ValueError("Define on_bar(history, params) in the Python editor.")
+        raise ValueError(f"Define {entrypoint}(history, params) in the Python strategy.")
     return callback
+
+
+def history_prefix(arrays: list[np.ndarray], size: int) -> History:
+    prefix = [array[:size].copy() for array in arrays]
+    for column in prefix:
+        column.flags.writeable = False
+    return History(*prefix)
 
 
 def evaluate_signals(
@@ -52,10 +61,7 @@ def evaluate_signals(
     records = []
     for index, date in enumerate(bars["date"]):
         try:
-            prefix = [array[: index + 1].copy() for array in arrays]
-            for column in prefix:
-                column.flags.writeable = False
-            history = History(*prefix)
+            history = history_prefix(arrays, index + 1)
             target, indicators = callback(history, params)
             target = float(target)
             if not np.isfinite(target) or not 0 <= target <= 1:
