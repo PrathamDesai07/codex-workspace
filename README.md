@@ -1,6 +1,6 @@
 # Quant Workbench
 
-Quant Workbench is a local Python workbench for daily-bar backtesting. Test a single-instrument strategy against a chronological holdout, simulate a portfolio with shared cash, or trace how two runs diverge from the first order through final equity.
+Quant Workbench is a local Python workbench for daily-bar backtesting and timestamped order replay. Test a strategy against a chronological holdout, simulate a portfolio with shared cash, or follow an order across venue quotes, FX conversion and cash settlement.
 
 ## Quick start
 
@@ -35,6 +35,8 @@ python -m workbench --help
 | Simulate several instruments against one cash balance | [Multi-instrument portfolios](docs/portfolios.md) |
 | Replay an experiment, select on validation, or stress execution assumptions | [Experiment workflows](docs/experiments.md) |
 | Debug a portfolio, examine forecasts, reconcile paper fills, or register a study | [Portfolio research tools](docs/portfolio-research.md) |
+| Change one decision and measure its effect on the book | [Decision replay](docs/portfolio-research.md#replay-one-decision) |
+| Replay Tokyo and New York orders with native cash, settlement, and FX shocks | [Timestamped venue replay](docs/venue-replay.md) |
 
 ## Repository layout
 

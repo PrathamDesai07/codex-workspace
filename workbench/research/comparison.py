@@ -176,8 +176,24 @@ def compare(candidate: Experiment, baseline: Experiment,
     gaps = daily["return_difference"]
     strongest = gaps.nlargest(settings.top_sessions)
     block_size, interval = bootstrap_mean(gaps.to_numpy(), settings)
+    selection = candidate.selection or {}
+    trials = selection.get("trials")
+    evidence = {
+        "candidate": candidate.name, "baseline": baseline.name, "window": settings.window,
+        "parameters": candidate.params, "frozen_selection_sha256": selection.get("sha256"),
+        "selection_objective": selection.get("objective"), "selection_windows": selection.get("windows"),
+        "selected_trial": selection.get("selected_trial"),
+        "recorded_trials": len(trials) if trials is not None else None,
+        "failed_trials": sum("error" in trial for trial in trials) if trials is not None else None,
+        "matched_sessions": len(dates), "candidate_net_pnl": windows["candidate"][1]["net_pnl"],
+        "baseline_net_pnl": windows["baseline"][1]["net_pnl"],
+        "mean_daily_excess_return_interval": interval,
+        "largest_sessions_removed": len(strongest),
+        "sum_daily_excess_returns_excluding_largest": float(gaps.drop(strongest.index).sum()),
+    }
     summary = {
         "comparison_version": 1,
+        "evidence": evidence,
         "runtime": runtime_versions(),
         "inputs": descriptions,
         "settings": asdict(settings),

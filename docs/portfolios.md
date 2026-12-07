@@ -24,3 +24,5 @@ The daily model values the portfolio at available opens and uses the latest clos
 Portfolio bundles record the strategy, settings, parameters, bars, equity, order attempts, fills, and position marks. Replay checks the file hashes and recomputes the tables from the embedded inputs. Use deterministic strategies and a compatible runtime for byte-for-byte replay. The portfolio model uses date-level execution batches, cash settlement at the modeled open, and fractional units. Intraday venue ordering, FX conversion, margin, short positions, and derivatives require additional execution models.
 
 See [portfolio research tools](portfolio-research.md) to inspect signals, executions, and portfolio capacity.
+
+For fixed-quantity orders with explicit quotes, timestamps, FX and settlement, use the [venue replay](venue-replay.md). The daily strategy runner accepts target weights. The timestamped runner accepts an order tape.

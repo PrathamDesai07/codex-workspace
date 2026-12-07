@@ -98,6 +98,10 @@ def load_portfolio(source) -> PortfolioBundle:
 
 def replay_portfolio(path: Path) -> list[str]:
     bundle = load_portfolio(path)
+    return replay_differences(bundle)
+
+
+def replay_differences(bundle: PortfolioBundle) -> list[str]:
     if bundle.manifest.get("engine_version") not in ("1", PORTFOLIO_ENGINE_VERSION):
         raise ValueError("Replay needs a compatible portfolio engine.")
     files = bundle.files

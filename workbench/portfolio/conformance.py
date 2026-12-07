@@ -9,6 +9,7 @@ import pandas as pd
 from workbench.data import read_csv
 from workbench.portfolio.bundles import export_portfolio
 from workbench.portfolio.engine import PortfolioSettings, run_portfolio
+from workbench.portfolio.venue import venue_report
 
 CASES = Path(__file__).resolve().parents[2] / "conformance"
 
@@ -33,6 +34,28 @@ def run_case(name):
     mismatches = {field: {"expected": case[field], "actual": value} for field, value in actual.items()
                   if not _matches(case[field], value)}
     return mismatches, export_portfolio(bars, code, params, settings, result)
+
+
+def run_venue_case():
+    plan = json.loads((CASES.parent / "examples" / "tokyo-new-york.json").read_text())
+    expected = json.loads((CASES / "tokyo-new-york-expected.json").read_text())
+    report = venue_report(plan)
+    events = report["timeline"]
+    conversions = [row for row in events if row["event"] == "conversion"]
+    settlements = [row for row in events if row["event"] == "settlement"]
+    last = report["accounts"][-1]
+    actual = {
+        "orders": [[r["order_id"], r["event"]] for r in events if r["event"] in {"fill", "rejected"}],
+        "settled_at": settlements[0]["at"] if len(settlements) == 1 else None,
+        "converted_usd": float(conversions[0]["paid"]) if len(conversions) == 1 else None,
+        "received_jpy": float(conversions[0]["received"]) if len(conversions) == 1 else None,
+        "ending_usd_cash": float(last["settled_cash"]["USD"]),
+        "ending_shares": float(last["positions"].get("XTKS:B", {}).get("quantity", 0)),
+        "ending_equity": float(last["equity"]) if last["equity"] is not None else None,
+        "joint_shock_pnl": float(report["stress"]["pnl"]),
+    }
+    return {key: {"expected": value, "actual": actual[key]} for key, value in expected.items()
+            if actual[key] is None or not _matches(value, actual[key])}
 
 
 def _matches(expected, actual):

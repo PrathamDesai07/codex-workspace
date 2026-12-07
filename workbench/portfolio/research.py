@@ -61,11 +61,22 @@ def forecast_outcomes(bundle: PortfolioBundle, horizon: int, cutoffs: list[float
     return pd.DataFrame(rows).sort_values(["date", "symbol"]).reset_index(drop=True)
 
 
-def forecast_summary(outcomes):
-    return outcomes.groupby("bucket").agg(opportunities=("score", "size"), matured=("outcome_date", "count"),
+def forecast_summary(outcomes, target=None):
+    summary = outcomes.groupby("bucket").agg(opportunities=("score", "size"), matured=("outcome_date", "count"),
         mean_score=("score", "mean"), mean_forward_return=("forward_return", "mean"),
         mean_realized_variance=("realized_variance", "mean"), mean_gross_pnl=("gross_pnl", "mean"),
-        mean_costs=("costs", "mean"), mean_net_pnl=("net_pnl", "mean")).reset_index()
+        mean_costs=("costs", "mean"), mean_net_pnl=("net_pnl", "mean"))
+    if target is not None:
+        if target not in {"forward_return", "realized_variance"}:
+            raise ValueError("Calibration requires return or realized variance forecasts in matching units.")
+        matured = outcomes.dropna(subset=[target])
+        error = matured.score - matured[target]
+        measured = matured.assign(error=error, abs_error=error.abs(), squared_error=error**2)
+        calibration = measured.groupby("bucket").agg(mean_matured_forecast=("score", "mean"),
+            forecast_bias=("error", "mean"), mae=("abs_error", "mean"), mse=("squared_error", "mean"))
+        calibration["rmse"] = np.sqrt(calibration.pop("mse"))
+        summary = summary.join(calibration)
+    return summary.reset_index()
 
 
 def capacity_sweep(bundle: PortfolioBundle, grid: dict) -> pd.DataFrame:
@@ -87,7 +98,12 @@ def capacity_sweep(bundle: PortfolioBundle, grid: dict) -> pd.DataFrame:
         requested = float(np.dot(traded.requested_quantity.to_numpy(dtype=float), prices))
         filled = float(np.dot(traded.filled_quantity.to_numpy(dtype=float), prices))
         limited = traded[traded.status.isin(["Rejected", "Partially filled"])]
+        first = limited.sort_values(["execution_date", "symbol"]).head(1)
         rows.append({**asdict(settings), "net_return": run.equity.equity.iloc[-1] / settings.capital - 1,
+                     "net_pnl": run.equity.equity.iloc[-1] - settings.capital,
+                     "first_limited_date": "" if first.empty else first.iloc[0].execution_date.date().isoformat(),
+                     "first_limited_symbol": "" if first.empty else first.iloc[0].symbol,
+                     "first_limit_reason": "" if first.empty else first.iloc[0].reason,
                      "drawdown": run.equity.drawdown.min(), "requested_notional": requested,
                      "filled_notional": filled, "fill_rate": filled / requested if requested else np.nan,
                      "fees": run.fills.fee.sum(), "slippage": run.fills.slippage.sum(),

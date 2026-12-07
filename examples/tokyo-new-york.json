@@ -1,0 +1,107 @@
+{
+  "base_currency": "USD",
+  "cash": {
+    "USD": "1000"
+  },
+  "instruments": {
+    "XNYS:A": "USD",
+    "XTKS:B": "JPY"
+  },
+  "max_age_seconds": 3600,
+  "fee_bps": 0,
+  "stress": {
+    "at": "2025-01-08T09:00:00+09:00",
+    "spot": {"XTKS:B": -0.10},
+    "fx": {"JPY": -0.05}
+  },
+  "orders": [
+    {
+      "id": "open-us",
+      "at": "2025-01-03T09:00:00-05:00",
+      "symbol": "XNYS:A",
+      "side": "buy",
+      "quantity": 10
+    },
+    {
+      "id": "early-tokyo",
+      "at": "2025-01-05T21:00:00+09:00",
+      "symbol": "XTKS:B",
+      "side": "buy",
+      "quantity": 10
+    },
+    {
+      "id": "sell-us",
+      "at": "2025-01-06T09:00:00-05:00",
+      "symbol": "XNYS:A",
+      "side": "sell",
+      "quantity": 10
+    },
+    {
+      "id": "before-settlement",
+      "at": "2025-01-06T21:00:00+09:00",
+      "symbol": "XTKS:B",
+      "side": "buy",
+      "quantity": 10
+    },
+    {
+      "id": "after-settlement",
+      "at": "2025-01-07T21:00:00+09:00",
+      "symbol": "XTKS:B",
+      "side": "buy",
+      "quantity": 10
+    }
+  ],
+  "quotes": [
+    {
+      "at": "2025-01-03T09:30:00-05:00",
+      "symbol": "XNYS:A",
+      "bid": 100,
+      "ask": 100
+    },
+    {
+      "at": "2025-01-06T09:30:00-05:00",
+      "symbol": "XNYS:A",
+      "bid": 105,
+      "ask": 106,
+      "settles_at": "2025-01-07T08:00:00-05:00"
+    },
+    {
+      "at": "2025-01-06T09:00:00+09:00",
+      "symbol": "XTKS:B",
+      "bid": 14990,
+      "ask": 15000
+    },
+    {
+      "at": "2025-01-07T09:00:00+09:00",
+      "symbol": "XTKS:B",
+      "bid": 14990,
+      "ask": 15000
+    },
+    {
+      "at": "2025-01-08T09:00:00+09:00",
+      "symbol": "XTKS:B",
+      "bid": 14990,
+      "ask": 15000
+    }
+  ],
+  "fx": [
+    {
+      "at": "2025-01-06T08:59:00+09:00",
+      "currency": "JPY",
+      "bid": "0.0065",
+      "ask": "0.0066"
+    },
+    {
+      "at": "2025-01-07T08:59:00+09:00",
+      "currency": "JPY",
+      "bid": "0.0065",
+      "ask": "0.0066"
+    },
+    {
+      "at": "2025-01-08T08:59:00+09:00",
+      "currency": "JPY",
+      "bid": "0.0065",
+      "ask": "0.0066"
+    }
+  ]
+}

@@ -74,6 +74,28 @@ class AccountSnapshot:
     quantities: Mapping[str, float]
 
 
+@dataclass(frozen=True)
+class DecisionEdit:
+    """Change one submitted target instruction. Later strategy calls run normally."""
+    date: pd.Timestamp
+    symbol: str
+    action: str
+    target: float | None = None
+    extra_sessions: int = 1
+
+    def __post_init__(self):
+        if self.action not in {"skip", "resize", "delay"}:
+            raise ValueError("Choose skip, resize or delay.")
+        if self.target is not None and self.action != "resize":
+            raise ValueError("A replacement target applies only to a resize.")
+        if self.extra_sessions != 1 and self.action != "delay":
+            raise ValueError("Additional sessions apply only to a delay.")
+        if self.action == "resize" and (self.target is None or not 0 <= self.target <= 1):
+            raise ValueError("Supply a replacement target weight between 0 and 1.")
+        if self.action == "delay" and (type(self.extra_sessions) is not int or self.extra_sessions < 1):
+            raise ValueError("Additional delay must be a positive whole number of instrument sessions.")
+
+
 @dataclass
 class OpenOrder:
     record: dict
@@ -96,10 +118,12 @@ class PortfolioAccount:
         self.fills: list[dict] = []
         self.pending: dict[str, dict] = {}
 
-    def queue_target(self, symbol: str, date: pd.Timestamp, target: float, volume: float) -> None:
+    def queue_target(self, symbol: str, date: pd.Timestamp, target: float, volume: float,
+                     extra_sessions: int = 0) -> None:
         if symbol in self.pending:
             self.pending[symbol].update(status="Superseded", reason="Target changed before the next available open")
         order = {
+            "_opens": -extra_sessions,
             "id": len(self.orders) + 1, "symbol": symbol, "signal_date": date, "target": target,
             "known_volume": volume, "status": "Unfilled", "reason": "No later bar for this instrument",
         }
@@ -197,7 +221,8 @@ def session_decision(callback, histories: dict[str, History], params: Mapping, d
         raise ValueError(f"Strategy on {date:%Y-%m-%d}: {error}") from error
 
 
-def run_portfolio(bars: pd.DataFrame, code: str, params: dict, settings: PortfolioSettings) -> PortfolioResult:
+def run_portfolio(bars: pd.DataFrame, code: str, params: dict, settings: PortfolioSettings,
+                  *, edit: DecisionEdit | None = None) -> PortfolioResult:
     if bars["date"].nunique() < 2 or not bars["date"].is_monotonic_increasing:
         raise ValueError("Portfolio backtests require at least two sessions sorted by date.")
     if bars.duplicated(["date", "symbol"]).any():
@@ -212,6 +237,7 @@ def run_portfolio(bars: pd.DataFrame, code: str, params: dict, settings: Portfol
     last_close, last_volume, last_date, targets = {}, {}, {}, {}
     account = PortfolioAccount(settings)
     equity, positions, forecasts = [], [], []
+    edited = False
     for date, session in bars.groupby("date", sort=False):
         account.fill_open(date, dict(zip(session["symbol"], session["open"], strict=True)), last_close)
         for bar in session.itertuples(index=False):
@@ -236,9 +262,20 @@ def run_portfolio(bars: pd.DataFrame, code: str, params: dict, settings: Portfol
         for symbol in histories:
             target = weights.get(symbol, 0.0)
             if target != targets.get(symbol, 0.0):
-                account.queue_target(symbol, date, target, last_volume[symbol])
+                extra_sessions = 0
+                if edit and (date, symbol) == (edit.date, edit.symbol):
+                    edited = True
+                    if edit.action == "skip":
+                        continue
+                    if edit.action == "resize":
+                        target = edit.target
+                    elif edit.action == "delay":
+                        extra_sessions = edit.extra_sessions
+                account.queue_target(symbol, date, target, last_volume[symbol], extra_sessions)
         targets = weights
 
+    if edit and not edited:
+        raise ValueError("The selected session and symbol have no changed target to edit.")
     curve = pd.DataFrame(equity)
     curve["return"] = daily_returns(curve["equity"], settings.capital)
     curve["drawdown"] = drawdown(curve["equity"], settings.capital)

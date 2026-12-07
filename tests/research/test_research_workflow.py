@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 from workbench.cli import main
 from workbench.experiment import replay
+from workbench.research.comparison import compare
 
 BARS = """date,symbol,open,high,low,close,volume
 2025-01-02,ABC,100,100,100,100,1000
@@ -69,6 +70,11 @@ class ResearchWorkflowTest(unittest.TestCase):
         self.assertEqual(differences, [])
         self.assertEqual(run.params, {"allocation": 1})
         self.assertEqual(run.selection["selected_trial"], 2)
+        evidence = compare(run, run).summary["evidence"]
+        self.assertEqual(evidence["recorded_trials"], 2)
+        self.assertEqual(evidence["failed_trials"], 0)
+        self.assertEqual(evidence["frozen_selection_sha256"], frozen["sha256"])
+        self.assertEqual(evidence["selection_windows"], frozen["windows"])
 
     def test_evaluation_rejects_changed_bars(self):
         selection, _ = self.select()

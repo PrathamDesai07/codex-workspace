@@ -47,6 +47,8 @@ The cost table adds recorded fees and slippage back to net P&L to show P&L befor
 
 The comparison ZIP contains `comparison.json` with the matching criteria, run IDs, input fingerprints, parameters for the bootstrap, and the results. It also includes `daily.csv` with daily returns, costs, and differences. Keep the two original run exports to reproduce the comparison.
 
+The comparison ZIP and the dashboard's **Research evidence** panel include the candidate's selected parameters, recorded selection fingerprint, objective, split dates, count of attempted and failed grid trials, matched-window P&L for both strategies, the interval for their mean daily return difference, and the sum of daily return differences after removing the strongest sessions. Missing trial counts indicate that the candidate has no recorded selection grid. The chosen comparison window is recorded alongside these fields.
+
 ## Stress execution assumptions
 
 Open **Compare runs → Matched execution scenarios** or use the CLI with two trusted experiment bundles.

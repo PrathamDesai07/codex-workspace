@@ -11,9 +11,12 @@ import streamlit as st
 from workbench.portfolio.bundles import load_portfolio
 from workbench.portfolio.conformance import CASES, run_case
 from workbench.portfolio.debugger import compare_portfolios
-from workbench.portfolio.engine import PortfolioSettings, run_portfolio
+from workbench.portfolio.decision import decision_replay
+from workbench.portfolio.engine import DecisionEdit, PortfolioSettings, run_portfolio
 from workbench.portfolio.paper import reconcile
+from workbench.portfolio.paper_pnl import paper_pnl_bridge
 from workbench.portfolio.research import capacity_sweep, forecast_outcomes, forecast_summary
+from workbench.portfolio.venue import stress_snapshot, venue_report
 from workbench.research.observations import as_of
 
 
@@ -78,10 +81,69 @@ def forecasts():
     horizon = st.number_input("Horizon in instrument sessions", min_value=1, value=1)
     cuts = st.text_input("Fixed score cutoffs (comma-separated)", "0.05")
     rows = forecast_outcomes(run, horizon, [float(v) for v in cuts.split(",") if v.strip()])
-    st.dataframe(forecast_summary(rows), hide_index=True)
+    target = st.selectbox("Recorded score units", [None, "forward_return", "realized_variance"],
+                          format_func=lambda key: {None: "Rank or unspecified", "forward_return": "Decimal forward return",
+                                                   "realized_variance": "Sum of squared log returns"}[key])
+    st.dataframe(forecast_summary(rows, target), hide_index=True)
     st.caption("P&L measures the instrument's actual contribution over the forward window. Overlapping windows share P&L.")
     st.dataframe(rows, hide_index=True)
     download(rows, "Export opportunities", "forecasts.csv")
+
+
+def decisions():
+    run = bundle_input("Portfolio ZIP for decision replay", "rotation")
+    if run.result.orders.empty:
+        st.info("The strategy submitted no target changes.")
+        return
+    order = st.selectbox("Target instruction", list(run.result.orders.itertuples(index=False)),
+                         format_func=lambda r: f"{r.signal_date:%Y-%m-%d} · {r.symbol} · {r.target:.1%}")
+    action = st.radio("Change", ["skip", "delay", "resize"], horizontal=True)
+    target = st.number_input("Replacement target weight", 0., 1., float(order.target)) if action == "resize" else None
+    extra = st.number_input("Additional instrument sessions", 1, value=1) if action == "delay" else 1
+    edit = DecisionEdit(order.signal_date, order.symbol, action, target, extra)
+    key = (run.manifest["sha256"], edit)
+    st.caption("Replays the Python strategy in the selected ZIP. Other instructions use the original execution rules.")
+    if st.button("Replay decision"):
+        st.session_state.pop("decision_report", None)
+        st.session_state.decision_report = (key, decision_replay(run, edit))
+    saved = st.session_state.get("decision_report")
+    if not saved or saved[0] != key:
+        return
+    report = saved[1]
+    for col, field, title in zip(st.columns(3), ("baseline_net_pnl", "edited_net_pnl", "decision_value"),
+                                 ("Original net P&L", "Edited net P&L", "Original minus edited"), strict=True):
+        col.metric(title, f"{report[field]:,.2f} {run.settings.currency}")
+    st.caption(f"Maximum drawdown · original {report['baseline_max_drawdown']:.2%}, edited {report['edited_max_drawdown']:.2%}")
+    st.line_chart(pd.DataFrame(report["equity"]).set_index("date"))
+    st.dataframe(pd.DataFrame(report["symbol_pnl"]), hide_index=True)
+    if report["first_downstream_order"]:
+        st.subheader("First other order affected")
+        st.json(report["first_downstream_order"])
+    st.download_button("Export decision replay", json.dumps(report, indent=2), "decision.json", "application/json")
+
+
+def venues():
+    upload = st.file_uploader("Venue replay JSON", type="json")
+    path = CASES.parent / "examples" / "tokyo-new-york.json"
+    plan = json.loads(upload.getvalue() if upload else path.read_bytes())
+    report = venue_report(plan)
+    st.caption("Orders attempt the first fresh quote observed after submission. The example uses synthetic Tokyo and New York quotes.")
+    st.dataframe(pd.DataFrame(report["timeline"]), hide_index=True)
+    snapshots = report["accounts"]
+    index = st.selectbox("Account timestamp (UTC)", range(len(snapshots)), index=len(snapshots)-1,
+                         format_func=lambda i: snapshots[i]["at"])
+    snap = snapshots[index]
+    st.json(snap)
+    if report["pending_order_ids"]:
+        st.write("Pending orders", report["pending_order_ids"])
+    with st.expander("Stress the selected account"):
+        spot = st.text_input("Instrument shocks (relative changes, JSON)", "{}")
+        fx = st.text_input("Currency shocks (base per native, JSON)", "{}")
+        if st.button("Revalue positions and cash"):
+            stress = stress_snapshot(snap, report["base_currency"], json.loads(spot), json.loads(fx))
+            st.metric("Scenario P&L", f"{float(stress['pnl']):,.2f} {report['base_currency']}")
+            st.dataframe(pd.DataFrame(stress["components"]), hide_index=True)
+    st.download_button("Export venue replay", json.dumps(report, indent=2), "venue-replay.json", "application/json")
 
 
 def capacity():
@@ -151,11 +213,13 @@ def paper():
     run = bundle_input("Simulated portfolio ZIP", "rotation")
     fills = run.result.fills.set_index("order_id")
     cols = ["signal_date", "symbol", "target", "status", "execution_date", "side", "filled_quantity"]
-    template = run.result.orders[cols].assign(fill_price=run.result.orders.id.map(fills.price))
+    template = run.result.orders[cols].assign(fill_price=run.result.orders.id.map(fills.price),
+                                               fee=run.result.orders.id.map(fills.fee).fillna(0))
     download(template, "Download simulation in paper CSV format", "simulated-orders.csv")
     upload = st.file_uploader("Normalized paper orders CSV", type="csv")
     if upload:
-        table = reconcile(run.result, pd.read_csv(upload, dtype=str, keep_default_na=False))
+        records = pd.read_csv(upload, dtype=str, keep_default_na=False)
+        table = reconcile(run.result, records)
         mismatches = table[table.difference != "Match"]
         st.metric("Mismatched decisions", len(mismatches))
         if not mismatches.empty:
@@ -163,10 +227,20 @@ def paper():
             st.write(f"Earliest differing signal: {first.signal_date:%Y-%m-%d} · {first.symbol} · {first.difference}")
         st.dataframe(table, hide_index=True)
         download(table, "Export reconciliation", "reconciliation.csv")
+        equity = st.number_input("Paper ending equity (optional)", value=None)
+        bridge = paper_pnl_bridge(run, records, equity)
+        st.subheader("Paper minus simulated P&L")
+        st.dataframe(pd.Series(bridge["components"], name=run.settings.currency))
+        if bridge["unexplained"] is not None:
+            st.metric("Unexplained equity difference", f"{bridge['unexplained']:,.2f} {run.settings.currency}")
+        if bridge["missing_inputs"]:
+            st.write("Incomplete attribution", bridge["missing_inputs"])
+        st.download_button("Export paper P&L attribution", json.dumps(bridge, indent=2), "paper-pnl.json", "application/json")
 
 
 def research_tools():
-    views = {"Backtest debugger": debugger, "Forecasts and P&L": forecasts, "Capacity": capacity,
+    views = {"Backtest debugger": debugger, "Decision replay": decisions, "Venue replay": venues,
+             "Forecasts and P&L": forecasts, "Capacity": capacity,
              "Point-in-time data": observations, "Paper reconciliation": paper}
     selected = st.sidebar.selectbox("Research tool", views.keys())
     st.header(selected)

@@ -16,7 +16,9 @@ def _events(bundle: PortfolioBundle) -> dict:
     events = {}
 
     def add(date, phase, symbol, **record):
-        events[(date.date().isoformat(), PHASES.index(phase), symbol)] = record
+        events[(date.date().isoformat(), PHASES.index(phase), symbol)] = {
+            field: None if pd.isna(value) or value == "" else value for field, value in record.items()
+        }
 
     for bar in bundle.bars.itertuples(index=False):
         add(bar.date, "Open price", bar.symbol, open=bar.open)

@@ -143,6 +143,20 @@ def compare_runs(saved: dict[str, str]) -> None:
     for warning in report.summary["warnings"]:
         st.warning(warning)
     paired, period = report.summary["paired"], report.summary["window"]
+    with st.expander("Research evidence"):
+        evidence = report.summary["evidence"]
+        if evidence["recorded_trials"] is not None:
+            st.write(f"Selected trial {evidence['selected_trial']} of {evidence['recorded_trials']} · "
+                     f"{evidence['failed_trials']} failed · objective: {evidence['selection_objective']}")
+        else:
+            st.caption("This candidate has no saved selection grid.")
+        st.write("Candidate parameters", evidence["parameters"])
+        if evidence["selection_windows"]:
+            st.write("Selection dates", evidence["selection_windows"])
+        st.write(f"Matched net P&L · candidate {evidence['candidate_net_pnl']:,.2f} · "
+                 f"baseline {evidence['baseline_net_pnl']:,.2f}")
+        st.write(f"Sum of paired daily excess returns after dropping the strongest "
+                 f"{evidence['largest_sessions_removed']} sessions: {evidence['sum_daily_excess_returns_excluding_largest']:+.2%}")
     st.caption(f"{period['sessions']:,} matched sessions · {period['first_session']} to {period['last_session']}")
     first, second = st.columns(2)
     first.metric("Cumulative return difference", f"{paired['cumulative_return_difference'] * 100:+.2f} pp")
