@@ -1,6 +1,6 @@
 # Quant Workbench
 
-A local Python workbench for testing a long-only strategy on one symbol of daily bars. The app opens with a synthetic moving-average example.
+A local Python workbench for daily strategy research. Run single-instrument experiments with matched comparisons, or simulate a long-only portfolio with shared cash across instruments.
 
 ## Run locally
 
@@ -28,6 +28,31 @@ On macOS or Linux, use `.venv/bin/python` in place of the Windows executable. St
 4. Review equity, exposure and drawdown in **Overview**. Open **Chart & trades** to build a chart with signal overlays, select a fill marker or order, and inspect the signal that generated it.
 5. Change a parameter, save another run, and open **Compare runs**. The chart overlays runs with identical bars and shows cumulative returns from their respective starting capital. The comparison table includes full-run and holdout metrics.
 6. Retrieve past runs from **Experiment history**, rerun their exact inputs using the installed engine, or export a ZIP with strategy code, settings, input bars, equity, orders and signals. Snapshots are stored locally in `.workbench/history.sqlite3`.
+
+## Run a multi-instrument portfolio
+
+In the dashboard choose **Backtest mode → Portfolio** and upload a daily bars CSV. From the CLI:
+
+```sh
+python -m workbench portfolio --csv instruments.csv --currency USD --out portfolio.zip
+python -m workbench portfolio-replay portfolio.zip
+```
+
+Use the daily bars schema below and give each instrument a unique identifier, such as `XNYS:SPY` or `XTKS:1306`. The engine accepts distinct calendars by using the union of supplied session dates. Use an account currency for the entire input. Convert instruments into that currency before import, with point-in-time conversion rates appropriate for each bar field. The currency setting labels the account and export.
+
+The default strategy targets equal weights across observed instruments when the set changes. Pass `--strategy strategy.py` to supply your own allocation rule and `--params params.json` for its parameters:
+
+```python
+def on_session(history, params):
+    target = params["weights"]
+    return {symbol: target[symbol] for symbol in history if symbol in target}
+```
+
+`history` maps each instrument that has started trading to read-only OHLCV arrays through its latest available close. Return nonnegative weights that sum to at most 1. Omitted instruments target zero. Unchanged weights drift with the market. A target change is eligible at that instrument's next available open. A newer target replaces a pending one before that open.
+
+The daily model values the portfolio at available opens and uses the latest close for instruments without a bar on that date. It sizes the orders from that common valuation, books sells before buys, and scales eligible buys proportionally if cash is limited. Fees and adverse slippage apply per fill. `--max-volume-share` caps each fill using the last volume observed for that instrument when its target was issued. Any remaining quantity expires after the attempt. Positions carry their last close between bars, with the price date recorded as `marked_on`.
+
+Portfolio bundles record the strategy, settings, parameters, bars, equity, order attempts, fills, and position marks. Replay checks the file hashes and recomputes the tables from the embedded inputs. Use deterministic strategies and a compatible runtime for byte-for-byte replay. The portfolio model uses date-level execution batches, cash settlement at the modeled open, and fractional units. Intraday venue ordering, FX conversion, margin, short positions, and derivatives require additional execution models.
 
 ### CSV format
 
