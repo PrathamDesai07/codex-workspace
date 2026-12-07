@@ -13,6 +13,7 @@ from workbench.data import Dataset, weekday_gaps
 from workbench.engine import ENGINE_VERSION, Settings, performance
 from workbench.experiment import DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_HOLDOUT_SHARE, DEFAULT_SLIPPAGE_BPS, execute
 from workbench.storage import Experiment, export, list_runs, load, save
+from workbench.research.controls import single_controls
 from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
 from workbench.ui.charts import equity_chart, risk_chart
 from workbench.ui.comparisons import compare_runs
@@ -100,6 +101,11 @@ def overview(run: Experiment) -> None:
         st.subheader("Drawdown & exposure")
         st.plotly_chart(risk_chart(run), theme=None, config=PLOT_CONFIG, key=f"risk-{run.id}")
     st.caption("Shading marks the chronological holdout. Benchmark is frictionless buy-and-hold from the first open.")
+
+    if st.checkbox("Compare with executable cash and buy-and-hold controls", key=f"controls-{run.id}"):
+        st.dataframe(single_controls(run).style.format({"net_return": "{:.2%}", "max_drawdown": "{:.2%}"}),
+                     hide_index=True)
+        st.caption("The controls share this run's capital, order delay, participation cap, fees and slippage. Holdout positions carry forward.")
 
     st.subheader("Performance by window")
     st.dataframe(metric_table({

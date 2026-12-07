@@ -102,7 +102,7 @@ def replay_portfolio(path: Path) -> list[str]:
 
 
 def replay_differences(bundle: PortfolioBundle) -> list[str]:
-    if bundle.manifest.get("engine_version") not in ("1", PORTFOLIO_ENGINE_VERSION):
+    if bundle.manifest.get("engine_version") not in ("1", "2", PORTFOLIO_ENGINE_VERSION):
         raise ValueError("Replay needs a compatible portfolio engine.")
     files = bundle.files
     result = run_portfolio(bundle.bars, files["strategy.py"].decode(), json.loads(files["parameters.json"]),

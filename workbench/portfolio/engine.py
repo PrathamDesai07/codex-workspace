@@ -14,7 +14,7 @@ from workbench.engine import daily_returns, drawdown
 from workbench.strategy import History, compile_strategy, history_prefix
 
 
-PORTFOLIO_ENGINE_VERSION = "2"
+PORTFOLIO_ENGINE_VERSION = "3"
 EQUAL_WEIGHT = """def on_session(history, params):
     weight = 1 / len(history)
     return {symbol: weight for symbol in history}
@@ -65,6 +65,12 @@ class PortfolioResult:
         if self.forecasts is not None:
             tables["forecasts"] = self.forecasts
         return tables
+
+
+@dataclass(frozen=True)
+class Rebalance:
+    """Reissue valid target weights even when their numeric values are unchanged."""
+    weights: Mapping[str, float]
 
 
 @dataclass(frozen=True)
@@ -198,12 +204,15 @@ class PortfolioAccount:
         self.cash = next_cash
 
 
-def session_decision(callback, histories: dict[str, History], params: Mapping, date: pd.Timestamp,
-                     account: AccountSnapshot | None) -> tuple[dict, dict]:
+def _session_instruction(callback, histories: dict[str, History], params: Mapping, date: pd.Timestamp,
+                         account: AccountSnapshot | None) -> tuple[dict, dict, bool]:
     try:
         kwargs = {"account": account} if account is not None else {}
         decision = callback(MappingProxyType(histories), params, **kwargs)
         weights, forecasts = decision if isinstance(decision, tuple) else (decision, {})
+        rebalance = isinstance(weights, Rebalance)
+        if rebalance:
+            weights = weights.weights
         if not isinstance(forecasts, Mapping) or set(forecasts) - histories.keys():
             raise ValueError("Forecasts must map observed symbols to numeric scores.")
         forecasts = {symbol: float(value) for symbol, value in forecasts.items()}
@@ -216,9 +225,14 @@ def session_decision(callback, histories: dict[str, History], params: Mapping, d
             raise ValueError("Each target weight must be between 0 and 1.")
         if fsum(weights.values()) > 1.0 + 1e-12:
             raise ValueError("Target weights must sum to at most 1.")
-        return weights, forecasts
+        return weights, forecasts, rebalance
     except Exception as error:
         raise ValueError(f"Strategy on {date:%Y-%m-%d}: {error}") from error
+
+
+def session_decision(callback, histories, params, date, account):
+    weights, forecasts, _ = _session_instruction(callback, histories, params, date, account)
+    return weights, forecasts
 
 
 def run_portfolio(bars: pd.DataFrame, code: str, params: dict, settings: PortfolioSettings,
@@ -257,11 +271,12 @@ def run_portfolio(bars: pd.DataFrame, code: str, params: dict, settings: Portfol
         histories = {symbol: history_prefix(arrays[symbol], length) for symbol, length in lengths.items() if length}
         snapshot = (AccountSnapshot(account.cash, equity[-1]["equity"], MappingProxyType(account.quantity.copy()))
                     if uses_account else None)
-        weights, scores = session_decision(callback, histories, parameters, date, snapshot)
+        weights, scores, rebalance = _session_instruction(callback, histories, parameters, date, snapshot)
         forecasts.extend({"date": date, "symbol": symbol, "score": score} for symbol, score in sorted(scores.items()))
         for symbol in histories:
             target = weights.get(symbol, 0.0)
-            if target != targets.get(symbol, 0.0):
+            refresh = rebalance and symbol not in account.pending and (target > 0 or symbol in account.quantity)
+            if refresh or target != targets.get(symbol, 0.0):
                 extra_sessions = 0
                 if edit and (date, symbol) == (edit.date, edit.symbol):
                     edited = True

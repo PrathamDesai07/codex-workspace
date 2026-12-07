@@ -4,7 +4,7 @@ import argparse
 import sqlite3
 from zipfile import BadZipFile
 
-from workbench.cli import experiments, portfolio, research
+from workbench.cli import baselines, experiments, portfolio, research
 from workbench.cli.common import write_output
 
 
@@ -14,6 +14,7 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     experiments.register(commands)
     portfolio.register(commands)
+    baselines.register(commands)
     research.commands(commands, write_output)
     args = parser.parse_args(argv)
     try:

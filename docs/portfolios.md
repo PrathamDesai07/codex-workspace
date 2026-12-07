@@ -25,4 +25,6 @@ Portfolio bundles record the strategy, settings, parameters, bars, equity, order
 
 See [portfolio research tools](portfolio-research.md) to inspect signals, executions, and portfolio capacity.
 
+Use [Compare against baselines](baselines.md) to run a signal and sizing rule through four matched portfolios plus cash and buy-and-hold controls.
+
 For fixed-quantity orders with explicit quotes, timestamps, FX and settlement, use the [venue replay](venue-replay.md). The daily strategy runner accepts target weights. The timestamped runner accepts an order tape.

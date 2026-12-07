@@ -12,7 +12,7 @@ PHASES = ("Open price", "Order attempt", "Fill", "Closed bar", "Position mark",
           "Account close", "Forecast", "Target change", "Superseded target", "Pending at end")
 
 
-def _events(bundle: PortfolioBundle) -> dict:
+def _events(result, bars=None) -> dict:
     events = {}
 
     def add(date, phase, symbol, **record):
@@ -20,13 +20,14 @@ def _events(bundle: PortfolioBundle) -> dict:
             field: None if pd.isna(value) or value == "" else value for field, value in record.items()
         }
 
-    for bar in bundle.bars.itertuples(index=False):
-        add(bar.date, "Open price", bar.symbol, open=bar.open)
-        add(bar.date, "Closed bar", bar.symbol, high=bar.high, low=bar.low, close=bar.close, volume=bar.volume)
-    orders = bundle.result.orders
+    if bars is not None:
+        for bar in bars.itertuples(index=False):
+            add(bar.date, "Open price", bar.symbol, open=bar.open)
+            add(bar.date, "Closed bar", bar.symbol, high=bar.high, low=bar.low, close=bar.close, volume=bar.volume)
+    orders = result.orders
     by_id = orders.set_index("id")["signal_date"].to_dict()
     next_signal = orders.groupby("symbol")["signal_date"].shift(-1)
-    end = bundle.result.equity.date.max()
+    end = result.equity.date.max()
     for row, replacement in zip(orders.itertuples(index=False), next_signal, strict=True):
         signal = row.signal_date.date().isoformat()
         add(row.signal_date, "Target change", row.symbol, target=row.target, known_volume=row.known_volume)
@@ -37,17 +38,19 @@ def _events(bundle: PortfolioBundle) -> dict:
             add(replacement, "Superseded target", row.symbol, signal_date=signal)
         else:
             add(end, "Pending at end", row.symbol, signal_date=signal, status=row.status)
-    for fill in bundle.result.fills.itertuples(index=False):
+    for fill in result.fills.itertuples(index=False):
         add(fill.execution_date, "Fill", fill.symbol, signal_date=by_id[fill.order_id].date().isoformat(),
             side=fill.side, quantity=fill.quantity, price=fill.price, fee=fill.fee, slippage=fill.slippage,
             cash_change=fill.cash_change, cash_after=fill.cash_after)
-    for pos in bundle.result.positions.itertuples(index=False):
+    if bars is None:
+        return events
+    for pos in result.positions.itertuples(index=False):
         add(pos.date, "Position mark", pos.symbol, quantity=pos.quantity, price=pos.price,
             marked_on=pos.marked_on.date().isoformat(), market_value=pos.market_value)
-    for row in bundle.result.equity.itertuples(index=False):
+    for row in result.equity.itertuples(index=False):
         add(row.date, "Account close", "", cash=row.cash, market_value=row.market_value, equity=row.equity)
-    if bundle.result.forecasts is not None:
-        for row in bundle.result.forecasts.itertuples(index=False):
+    if result.forecasts is not None:
+        for row in result.forecasts.itertuples(index=False):
             add(row.date, "Forecast", row.symbol, score=row.score)
     return events
 
@@ -58,6 +61,21 @@ def _same(left, right) -> bool:
     return left == right
 
 
+def _differences(left, right):
+    for key in sorted(left.keys() | right.keys()):
+        before, after = left.get(key), right.get(key)
+        fields = sorted(set(before or {}) | set(after or {}))
+        changed = [field for field in fields if not _same((before or {}).get(field), (after or {}).get(field))]
+        if changed:
+            date, phase, symbol = key
+            yield dict(date=date, event=PHASES[phase], symbol=symbol, changed=changed,
+                       baseline=before, candidate=after)
+
+
+def first_order_difference(baseline, candidate):
+    return next(_differences(_events(baseline), _events(candidate)), None)
+
+
 def compare_portfolios(baseline: PortfolioBundle, candidate: PortfolioBundle) -> dict:
     """Compare observed events. Settings and source changes are reported separately."""
     a, b = asdict(baseline.settings), asdict(candidate.settings)
@@ -65,15 +83,7 @@ def compare_portfolios(baseline: PortfolioBundle, candidate: PortfolioBundle) ->
     fingerprints = [run.manifest["sha256"] for run in (baseline, candidate)]
     inputs = [name for name in ("strategy.py", "parameters.json", "bars.csv")
               if fingerprints[0][name] != fingerprints[1][name]]
-    left, right = _events(baseline), _events(candidate)
-    differences = []
-    for key in sorted(left.keys() | right.keys()):
-        before, after = left.get(key), right.get(key)
-        fields = sorted(set(before or {}) | set(after or {}))
-        changed = [field for field in fields if not _same((before or {}).get(field), (after or {}).get(field))]
-        if changed:
-            date, phase, symbol = key
-            differences.append(dict(date=date, event=PHASES[phase], symbol=symbol, changed=changed,
-                                    baseline=before, candidate=after))
+    differences = list(_differences(_events(baseline.result, baseline.bars),
+                                    _events(candidate.result, candidate.bars)))
     return {"settings": settings, "changed_inputs": inputs, "first_difference": next(iter(differences), None),
             "differences": differences}

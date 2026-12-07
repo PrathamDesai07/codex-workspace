@@ -18,6 +18,7 @@ from workbench.portfolio.paper_pnl import paper_pnl_bridge
 from workbench.portfolio.research import capacity_sweep, forecast_outcomes, forecast_summary
 from workbench.portfolio.venue import stress_snapshot, venue_report
 from workbench.research.observations import as_of
+from workbench.ui.baselines import baseline_view
 
 
 @st.cache_data(max_entries=4)
@@ -239,7 +240,8 @@ def paper():
 
 
 def research_tools():
-    views = {"Backtest debugger": debugger, "Decision replay": decisions, "Venue replay": venues,
+    views = {"Backtest debugger": debugger, "Compare against baselines": baseline_view,
+             "Decision replay": decisions, "Venue replay": venues,
              "Forecasts and P&L": forecasts, "Capacity": capacity,
              "Point-in-time data": observations, "Paper reconciliation": paper}
     selected = st.sidebar.selectbox("Research tool", views.keys())
