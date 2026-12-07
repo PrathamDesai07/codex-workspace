@@ -22,6 +22,7 @@ from workbench.experiment import (
 )
 from workbench.portfolio import EQUAL_WEIGHT, PortfolioSettings, run_portfolio
 from workbench.portfolio_bundle import export_portfolio
+from workbench.research_ui import research_tools
 from workbench.scenarios import MAX_SCENARIOS, export_scenarios, run_scenarios
 from workbench.storage import Experiment, export, list_runs, load, save
 from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
@@ -482,7 +483,10 @@ def portfolio_workbench() -> None:
 
 
 st.title("Quant Workbench")
-mode = st.sidebar.radio("Backtest mode", ["Single instrument", "Portfolio"])
+mode = st.sidebar.radio("Backtest mode", ["Single instrument", "Portfolio", "Research tools"])
+if mode == "Research tools":
+    research_tools()
+    st.stop()
 if mode == "Portfolio":
     portfolio_workbench()
     st.stop()

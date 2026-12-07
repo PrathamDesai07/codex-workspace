@@ -35,7 +35,7 @@ def selection_fingerprint(selection: dict) -> str:
 
 
 def select_parameters(name: str, bars: pd.DataFrame, code: str, params: dict, grid: dict,
-                      settings: Settings, train_end: str, validation_end: str) -> dict:
+                      settings: Settings, train_end: str, validation_end: str, *, record_trial=None) -> dict:
     dates = bars["date"]
     train_stop = int(dates.searchsorted(pd.Timestamp(train_end), side="right"))
     validation_stop = int(dates.searchsorted(pd.Timestamp(validation_end), side="right"))
@@ -53,12 +53,14 @@ def select_parameters(name: str, bars: pd.DataFrame, code: str, params: dict, gr
             result = run_backtest(development_bars, code, candidate, validation_settings)
         except ValueError as error:
             trials.append({"parameters": candidate, "error": str(error)})
-            continue
-        metrics = metric_values(performance(result, validation_settings, start=train_stop))
-        if metrics[OBJECTIVE] is None:
-            trials.append({"parameters": candidate, "error": "Validation net return is not finite."})
         else:
-            trials.append({"parameters": candidate, "validation": metrics})
+            metrics = metric_values(performance(result, validation_settings, start=train_stop))
+            if metrics[OBJECTIVE] is None:
+                trials.append({"parameters": candidate, "error": "Validation net return is not finite."})
+            else:
+                trials.append({"parameters": candidate, "validation": metrics})
+        if record_trial is not None:
+            record_trial(len(trials), trials[-1])
 
     completed = [i for i, trial in enumerate(trials) if "validation" in trial]
     if not completed:
@@ -91,7 +93,7 @@ def select_parameters(name: str, bars: pd.DataFrame, code: str, params: dict, gr
     return selection
 
 
-def evaluate_selection(selection: dict, dataset: Dataset, bars: pd.DataFrame) -> Experiment:
+def evaluate_selection(selection: dict, dataset: Dataset, bars: pd.DataFrame, *, on_test_start=None) -> Experiment:
     if selection.get("version") != SELECTION_VERSION:
         raise ValueError("Unsupported selection file version.")
     if selection.get("sha256") != selection_fingerprint(selection):
@@ -119,5 +121,7 @@ def evaluate_selection(selection: dict, dataset: Dataset, bars: pd.DataFrame) ->
         field: selection[field]
         for field in ("dataset", "windows", "runtime", "objective", "selected_trial", "trials", "sha256")
     }
+    if on_test_start is not None:
+        on_test_start(selection["sha256"])
     return execute(selection["name"], dataset, bars, selection["strategy"], trial["parameters"],
                    settings, selection=metadata)

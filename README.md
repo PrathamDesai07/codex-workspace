@@ -2,6 +2,10 @@
 
 A local Python workbench for daily strategy research. Run single-instrument experiments with matched comparisons, or simulate a long-only portfolio with shared cash across instruments.
 
+## Investigate a backtest
+
+Open **Research tools → Backtest debugger** to inspect the preloaded volume-cap example or compare two portfolio ZIPs. The research tools also cover forecast outcomes, portfolio capacity, point-in-time observations, paper execution reconciliation, registered selection trials, and four portable engine conformance cases. [Examples and CLI reference](docs/portfolio-research.md)
+
 ## Run locally
 
 From the repository, run with uv (which can fetch Python 3.12):
@@ -48,7 +52,7 @@ def on_session(history, params):
     return {symbol: target[symbol] for symbol in history if symbol in target}
 ```
 
-`history` maps each instrument that has started trading to read-only OHLCV arrays through its latest available close. Return nonnegative weights that sum to at most 1. Omitted instruments target zero. Unchanged weights drift with the market. A target change is eligible at that instrument's next available open. A newer target replaces a pending one before that open.
+`history` maps each instrument that has started trading to read-only OHLCV arrays through its latest available close. Return nonnegative weights that sum to at most 1. Omitted instruments target zero. Unchanged weights drift with the market. By default, a target change is eligible at that instrument's next available open. The portfolio CLI supports longer delays with `--execution-delay-sessions`. A newer target replaces a pending one before that open.
 
 The daily model values the portfolio at available opens and uses the latest close for instruments without a bar on that date. It sizes the orders from that common valuation, books sells before buys, and scales eligible buys proportionally if cash is limited. Fees and adverse slippage apply per fill. `--max-volume-share` caps each fill using the last volume observed for that instrument when its target was issued. Any remaining quantity expires after the attempt. Positions carry their last close between bars, with the price date recorded as `marked_on`.
 

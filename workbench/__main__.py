@@ -1,15 +1,20 @@
 """Headless daily backtests. Run python -m workbench --help for usage."""
 
 import argparse
+from dataclasses import asdict
 from datetime import date
+from functools import partial
+from hashlib import sha256
 import json
 from math import ceil
 from pathlib import Path
+import sqlite3
 import sys
 from zipfile import BadZipFile
 
 import pandas as pd
 
+from workbench import registry, research_cli
 from workbench.comparison import ComparisonSettings, compare, export_comparison
 from workbench.data import Dataset, read_csv, sample_data
 from workbench.engine import Settings, performance
@@ -22,7 +27,7 @@ from workbench.portfolio_bundle import export_portfolio, replay_portfolio
 from workbench.scenarios import export_scenarios, run_scenarios
 from workbench.storage import export
 from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
-from workbench.study import evaluate_selection, metric_values, select_parameters
+from workbench.study import bars_fingerprint, evaluate_selection, metric_values, select_parameters
 
 
 def read_object(path: Path) -> dict:
@@ -97,11 +102,19 @@ def select_command(args: argparse.Namespace) -> int:
     settings = Settings(args.capital, args.fee_bps, args.slippage_bps, holdout_bars=0,
                         max_volume_share=args.max_volume_share,
                         execution_delay_sessions=args.execution_delay_sessions)
-    selection = select_parameters(
-        args.name, bars, code, params, read_object(args.grid), settings,
-        args.train_end, args.validation_end,
-    )
+    grid = read_object(args.grid)
+    record_trial = None
+    if args.registry:
+        sweep = registry.start_sweep(args.registry, args.train_end, args.validation_end, {
+            "grid": grid, "parameters": params, "strategy_sha256": sha256(code.encode()).hexdigest(),
+            "bars_sha256": bars_fingerprint(bars), "settings": asdict(settings),
+        })
+        record_trial = partial(registry.record_trial, args.registry, sweep)
+    selection = select_parameters(args.name, bars, code, params, grid, settings,
+                                  args.train_end, args.validation_end, record_trial=record_trial)
     write_output(args.out, json.dumps(selection, indent=2, allow_nan=False).encode("utf-8"))
+    if args.registry:
+        registry.freeze(args.registry, sweep, selection["sha256"])
     print(json.dumps({
         "selection": str(args.out),
         "selected_trial": selection["selected_trial"],
@@ -115,7 +128,11 @@ def evaluate_command(args: argparse.Namespace) -> int:
     selection = read_object(args.selection)
     market = selection["dataset"]
     dataset, bars = bars_for(args.csv, market["symbol"], market["start"], market["end"])
-    run = evaluate_selection(selection, dataset, bars)
+    on_test_start = partial(registry.open_holdout, args.registry) if args.registry else None
+    run = evaluate_selection(selection, dataset, bars, on_test_start=on_test_start)
+    if args.registry:
+        registry.append(args.registry, "test_result", {"sha256": selection["sha256"],
+                        "test": metric_values(performance(run.result, run.settings, start=run.holdout_index))})
     write_output(args.out, export(run))
     print(json.dumps({
         "bundle": str(args.out),
@@ -160,7 +177,8 @@ def portfolio_command(args: argparse.Namespace) -> int:
     bars = bars.loc[dates.between(first, last)].reset_index(drop=True)
     code = EQUAL_WEIGHT if args.strategy is None else args.strategy.read_text(encoding="utf-8")
     params = {} if args.params is None else read_object(args.params)
-    settings = PortfolioSettings(args.capital, args.currency, args.fee_bps, args.slippage_bps, args.max_volume_share)
+    settings = PortfolioSettings(args.capital, args.currency, args.fee_bps, args.slippage_bps,
+                                 args.max_volume_share, args.execution_delay_sessions)
     result = run_portfolio(bars, code, params, settings)
     write_output(args.out, export_portfolio(bars, code, params, settings, result))
     print(json.dumps({
@@ -275,10 +293,14 @@ def main(argv: list[str] | None = None) -> int:
     portfolio_replay_parser.add_argument("bundle", type=Path)
     portfolio_replay_parser.set_defaults(handler=portfolio_replay_command)
 
+    select_parser.add_argument("--registry", type=Path, help="Record trials in an existing study database.")
+    evaluate_parser.add_argument("--registry", type=Path, help="Record access to the registered holdout.")
+    portfolio_parser.add_argument("--execution-delay-sessions", type=int, default=1)
+    research_cli.commands(commands, write_output)
     args = parser.parse_args(argv)
     try:
         return args.handler(args)
-    except (OSError, ValueError, KeyError, TypeError, IndexError, BadZipFile, SyntaxError, SystemExit) as error:
+    except (sqlite3.Error, OSError, ValueError, KeyError, TypeError, IndexError, BadZipFile, SyntaxError, SystemExit) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
 
 

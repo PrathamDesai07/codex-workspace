@@ -1,6 +1,6 @@
 """Portable portfolios with checksummed inputs and replayable result tables."""
 
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -14,7 +14,7 @@ from workbench.portfolio import PORTFOLIO_ENGINE_VERSION, PortfolioResult, Portf
 from workbench.storage import runtime_versions
 
 
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 INPUT_FILES = ("bars.csv", "strategy.py", "settings.json", "parameters.json")
 OUTPUT_FILES = ("equity.csv", "orders.csv", "fills.csv", "positions.csv")
 
@@ -54,18 +54,55 @@ def export_portfolio(bars: pd.DataFrame, code: str, params: dict, settings: Port
     return output.getvalue()
 
 
-def replay_portfolio(path: Path) -> list[str]:
-    with ZipFile(path) as bundle:
-        manifest = json.loads(bundle.read("portfolio.json"))
-        if manifest.get("format_version") != FORMAT_VERSION:
+@dataclass
+class PortfolioBundle:
+    manifest: dict
+    files: dict[str, bytes]
+    bars: pd.DataFrame
+    settings: PortfolioSettings
+    result: PortfolioResult
+
+
+def load_portfolio(source) -> PortfolioBundle:
+    """Read and verify saved records without executing the strategy."""
+    with ZipFile(source) as archive:
+        names = archive.namelist()
+        manifest = json.loads(archive.read("portfolio.json"))
+        if not isinstance(manifest, dict):
+            raise ValueError("Invalid portfolio manifest.")
+        version = manifest.get("format_version")
+        if version not in (1, FORMAT_VERSION):
             raise ValueError("Unsupported portfolio bundle format.")
-        if manifest.get("engine_version") != PORTFOLIO_ENGINE_VERSION:
-            raise ValueError("Replay needs the portfolio engine version recorded in the bundle.")
-        files = {name: bundle.read(name) for name in (*INPUT_FILES, *OUTPUT_FILES)}
+        optional = ("forecasts.csv",) if version == 2 and "forecasts.csv" in names else ()
+        members = (*INPUT_FILES, *OUTPUT_FILES, *optional)
+        if len(names) != len(set(names)):
+            raise ValueError("Duplicate portfolio bundle member.")
+        files = {name: archive.read(name) for name in members}
     if manifest.get("sha256") != checksums(files):
         raise ValueError("Portfolio bundle contents do not match the recorded checksums.")
-    bars = read_csv(files["bars.csv"], path.name, float_precision="round_trip").bars
-    params = json.loads(files["parameters.json"])
+    bars = read_csv(files["bars.csv"], "portfolio bundle", float_precision="round_trip").bars
     settings = PortfolioSettings(**json.loads(files["settings.json"]))
-    result = run_portfolio(bars, files["strategy.py"].decode("utf-8"), params, settings)
-    return [name for name, content in result_files(result).items() if files[name] != content]
+    tables = {}
+    for name in (*OUTPUT_FILES, *optional):
+        table = pd.read_csv(BytesIO(files[name]), keep_default_na=False, dtype={"symbol": str},
+                            float_precision="round_trip")
+        for column in ("date", "execution_date", "signal_date", "marked_on"):
+            if column in table:
+                table[column] = pd.to_datetime(table[column])
+        for column in ("requested_quantity", "filled_quantity"):
+            if column in table:
+                table[column] = pd.to_numeric(table[column])
+        tables[name[:-4]] = table
+    return PortfolioBundle(manifest, files, bars, settings, PortfolioResult(**tables))
+
+
+def replay_portfolio(path: Path) -> list[str]:
+    bundle = load_portfolio(path)
+    if bundle.manifest.get("engine_version") not in ("1", PORTFOLIO_ENGINE_VERSION):
+        raise ValueError("Replay needs a compatible portfolio engine.")
+    files = bundle.files
+    result = run_portfolio(bundle.bars, files["strategy.py"].decode(), json.loads(files["parameters.json"]),
+                           bundle.settings)
+    expected = set(OUTPUT_FILES) | ({"forecasts.csv"} if "forecasts.csv" in files else set())
+    actual = result_files(result)
+    return sorted(name for name in expected | actual.keys() if files.get(name) != actual.get(name))
