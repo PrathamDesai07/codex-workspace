@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
-from workbench.__main__ import main
+from workbench.cli import main
 from workbench.experiment import replay
 
 BARS = """date,symbol,open,high,low,close,volume

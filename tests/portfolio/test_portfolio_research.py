@@ -9,15 +9,15 @@ from zipfile import ZipFile
 
 import pandas as pd
 
-from workbench import registry
-from workbench.__main__ import main
-from workbench.conformance import CASES, run_case
-from workbench.debugger import compare_portfolios
-from workbench.observations import as_of
-from workbench.paper import reconcile
-from workbench.portfolio import EQUAL_WEIGHT, run_portfolio
-from workbench.portfolio_bundle import checksums, export_portfolio, load_portfolio, replay_portfolio
-from workbench.portfolio_research import capacity_sweep, forecast_outcomes
+from workbench.research import registry
+from workbench.cli import main
+from workbench.portfolio.conformance import CASES, run_case
+from workbench.portfolio.debugger import compare_portfolios
+from workbench.research.observations import as_of
+from workbench.portfolio.paper import reconcile
+from workbench.portfolio.engine import EQUAL_WEIGHT, run_portfolio
+from workbench.portfolio.bundles import checksums, export_portfolio, load_portfolio, replay_portfolio
+from workbench.portfolio.research import capacity_sweep, forecast_outcomes
 
 
 def example(case):

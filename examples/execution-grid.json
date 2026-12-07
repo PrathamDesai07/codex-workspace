@@ -1,0 +1,6 @@
+{
+  "fee_bps": [2, 7],
+  "slippage_bps": [5, 10],
+  "max_volume_share": [null, 0.1],
+  "execution_delay_sessions": [1, 2]
+}

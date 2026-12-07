@@ -9,8 +9,8 @@ from zipfile import ZipFile
 
 import pandas as pd
 
-from workbench.__main__ import main
-from workbench.comparison import ComparisonSettings, compare
+from workbench.cli import main
+from workbench.research.comparison import ComparisonSettings, compare
 from workbench.data import read_csv
 from workbench.engine import Settings
 from workbench.experiment import execute

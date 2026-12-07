@@ -7,10 +7,10 @@ from zipfile import ZipFile
 
 import pandas as pd
 
-from workbench.__main__ import main
+from workbench.cli import main
 from workbench.data import read_csv
-from workbench.portfolio import EQUAL_WEIGHT, PortfolioSettings, run_portfolio
-from workbench.portfolio_bundle import replay_portfolio
+from workbench.portfolio.engine import EQUAL_WEIGHT, PortfolioSettings, run_portfolio
+from workbench.portfolio.bundles import replay_portfolio
 
 
 BARS = b"""date,symbol,open,high,low,close,volume

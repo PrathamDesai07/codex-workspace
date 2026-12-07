@@ -41,14 +41,10 @@ Forward return uses the last available close at the decision and the close at th
 
 ## Replay portfolio capacity
 
-Save a grid such as the following in `capacity.json`.
-
-```json
-{"capital":[100,200,500],"max_volume_share":[null,0.5],"fee_bps":[2],"execution_delay_sessions":[1,2]}
-```
+The [capacity grid](../examples/capacity-grid.json) varies starting capital, participation, fees, and execution delay.
 
 ```sh
-python -m workbench capacity examples-out/rotation.zip --grid capacity.json --out capacity.csv
+python -m workbench capacity examples-out/rotation.zip --grid examples/capacity-grid.json --out capacity.csv
 ```
 
 Each combination starts fresh from its own capital and calls the strategy at every close. The supported settings are capital, fee and slippage in bps, maximum share of signal-day volume, and execution delay in instrument sessions. Delay 1 uses the next available open. A new target for the same instrument supersedes a pending order. The sweep supports up to 64 combinations. A strategy can opt into a read-only closing account snapshot via `def on_session(history, params, *, account)`. It exposes `account.cash`, `account.equity`, and `account.quantities`.
@@ -75,24 +71,13 @@ The report pairs matching intents, retains paper-only and simulation-only record
 
 ## Register a research study
 
-The registry integrates with the single-instrument parameter selector and its frozen holdout evaluation. Save this plan in `plan.json`.
-
-```json
-{
-  "hypothesis":"The moving-average filter improves net return over the reference strategy.",
-  "baseline":"Buy and hold on the same symbol and dates",
-  "primary_metric":"Net return",
-  "selection_rule":"highest validation net return",
-  "train_end":"2023-06-30",
-  "validation_end":"2024-06-28"
-}
-```
+The registry integrates with the single-instrument parameter selector and its frozen holdout evaluation. The [example study plan](../examples/study-plan.json) specifies the hypothesis, baseline, and split dates.
 
 ```sh
-python -m workbench study-init study.sqlite --plan plan.json
-python -m workbench select --registry study.sqlite --grid grid.json --train-end 2023-06-30 --validation-end 2024-06-28 --out selection.json
+python -m workbench study-init study.sqlite --plan examples/study-plan.json
+python -m workbench select --registry study.sqlite --grid examples/selection-grid.json --train-end 2023-06-30 --validation-end 2024-06-28 --out selection.json
 python -m workbench evaluate selection.json --registry study.sqlite --out test.zip
 python -m workbench study-log study.sqlite
 ```
 
-For the example selector grid, use `{"fast":[10,20],"slow":[40,60]}`. One database stores one plan. Registered runs record the code and data fingerprints, settings, grid, every completed or failed trial, and the frozen selection. Evaluation logs holdout access before running the candidate, then records test metrics on success. The baseline field identifies the reference to use in a subsequent matched comparison. The log covers commands run with that registry. External data access falls outside its scope.
+One database stores one plan. Registered runs record the code and data fingerprints, settings, grid, every completed or failed trial, and the frozen selection. Evaluation logs holdout access before running the candidate, then records test metrics on success. The baseline field identifies the reference to use in a subsequent matched comparison. The log covers commands run with that registry. External data access falls outside its scope.

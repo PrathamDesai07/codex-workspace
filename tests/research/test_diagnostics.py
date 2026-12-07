@@ -7,7 +7,7 @@ from zipfile import ZipFile
 import pandas as pd
 
 from workbench.data import read_csv
-from workbench.diagnostics import export_trade_diagnostics, trade_diagnostics
+from workbench.research.diagnostics import export_trade_diagnostics, trade_diagnostics
 from workbench.engine import Settings
 from workbench.experiment import execute
 

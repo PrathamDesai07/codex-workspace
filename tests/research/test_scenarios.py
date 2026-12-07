@@ -9,12 +9,12 @@ from zipfile import ZipFile
 
 import pandas as pd
 
-from workbench.__main__ import main
-from workbench.comparison import ComparisonSettings, compare
+from workbench.cli import main
+from workbench.research.comparison import ComparisonSettings, compare
 from workbench.data import read_csv
 from workbench.engine import Settings, run_backtest
 from workbench.experiment import execute, replay
-from workbench.scenarios import export_scenarios, run_scenarios
+from workbench.research.scenarios import export_scenarios, run_scenarios
 from workbench.storage import export
 from workbench.strategy import evaluate_signals
 
