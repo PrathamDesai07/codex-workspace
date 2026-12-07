@@ -113,6 +113,27 @@ def compatible(left: Experiment, right: Experiment) -> bool:
     return left.symbol == right.symbol and left.bars.equals(right.bars)
 
 
+def scenario_heatmap(scenarios: pd.DataFrame) -> go.Figure:
+    values = scenarios.assign(
+        volume=scenarios["max_volume_share"].map(lambda value: "Unlimited" if pd.isna(value) else str(float(value))),
+        fee=scenarios["fee_bps"].map(lambda value: str(float(value))),
+        difference_pp=scenarios["cumulative_return_difference"] * 100,
+    )
+    values = values.pivot(index="volume", columns="fee", values="difference_pp").reindex(
+        index=values["volume"].unique(), columns=values["fee"].unique(),
+    )
+    scale = max(float(values.abs().max().max()), 0.01)
+    figure = go.Figure(go.Heatmap(
+        x=values.columns, y=values.index, z=values.to_numpy(),
+        zmin=-scale, zmax=scale, colorscale=[(0, "#9B3641"), (0.5, "#273244"), (1, "#167361")],
+        colorbar=dict(title="pp"), texttemplate="%{z:+.2f}",
+        hovertemplate="Fee %{x} bps<br>Volume fraction %{y}<br>Candidate − baseline %{z:+.2f} pp<extra></extra>",
+    ))
+    figure.update_xaxes(title="Fee (bps)", type="category")
+    figure.update_yaxes(title="Signal-session volume fraction", type="category")
+    return style(figure, 330)
+
+
 def comparison_chart(left: Experiment, right: Experiment) -> go.Figure:
     figure = go.Figure()
     for label, run, color in [("A", left, MINT), ("B", right, BLUE)]:

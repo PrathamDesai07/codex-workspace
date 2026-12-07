@@ -96,6 +96,29 @@ The cost table adds recorded fees and slippage back to net P&L to show P&L befor
 
 The comparison ZIP contains `comparison.json` with the matching criteria, run IDs, input fingerprints, parameters for the bootstrap, and the results. It also includes `daily.csv` with daily returns, costs, and differences. Keep the two original run exports to reproduce the comparison.
 
+## Stress execution assumptions
+
+Open **Compare runs → Matched execution scenarios** or use the CLI with two trusted experiment bundles.
+
+```sh
+python -m workbench scenarios candidate.zip baseline.zip --grid execution.json --out scenarios.zip
+```
+
+```json
+{
+  "fee_bps": [2, 7],
+  "slippage_bps": [5, 10],
+  "max_volume_share": [null, 0.1],
+  "execution_delay_sessions": [1, 2]
+}
+```
+
+The runner uses each combination of the supplied values, up to 32, as absolute settings for both strategies. It regenerates each strategy's signals once on its saved history, then replays those signals from the saved starting capital in each scenario. Results use identical market bars in the common holdout by default, or the full overlap with `--window full`. Compare the signed return gap, net P&L, drawdown, filled notional, and share fill rate. The fill rate divides filled shares by requested shares on attempted orders and excludes signals whose execution falls beyond the data. Save both source bundles to reproduce the replay. Exact reproduction requires deterministic strategies and a compatible runtime.
+
+A delay of 1 fills at the next open. A delay of 2 skips one open. Each changed target keeps its scheduled open even if a newer signal arrives, and pending targets beyond the data are recorded as unfilled. The optional volume cap uses the original signal session's volume. Set `--execution-delay-sessions` on `run` or `select` to use the same timing in a standalone experiment.
+
+The export includes the grid, matched-window fingerprint, source run fingerprints, and CSVs for scenario metrics, daily paired results and exposure, orders, and fills. Link orders and fills using scenario ID, role, and order ID.
+
 ### Strategy interface
 
 `on_bar(history, params)` receives read-only NumPy arrays `history.date`, `history.open`, `history.high`, `history.low`, `history.close`, and `history.volume`. They begin at the selected run's first bar and end at the current close. `params` contains the submitted JSON values.
@@ -104,9 +127,9 @@ Return `(target_fraction, chart_series)`. Use a target between 0 (cash) and 1 (f
 
 ### Simulation assumptions
 
-- The portfolio starts in cash. A changed target at the close executes at the next available open using fractional shares. An unchanged target allows weights to drift. The final bar can leave a pending order unfilled.
-- Fills are modeled at the next open plus adverse slippage for buys or minus adverse slippage for sells. Fees are charged on fill notional. The default model assumes sufficient liquidity and marks open positions to the close. Realized P&L uses average entry cost including entry fees.
-- To cap liquidity, set **Max fill (% of signal-day volume)** in Streamlit or pass `--max-volume-share 0.10` to `run` or `select` for a 10% cap. The model uses the known volume of the signal session as a proxy for next-open liquidity. A partial fill expires the remainder at that open. A zero cap rejects the order. A later attempt requires a newly changed target.
+- The portfolio starts in cash. A changed target at the close executes at the configured session's open using fractional shares. The default is the next available open. An unchanged target allows weights to drift. A signal can leave a pending order unfilled at the end of the data.
+- Fills are modeled at the execution open plus adverse slippage for buys or minus adverse slippage for sells. Fees are charged on fill notional. The default model assumes sufficient liquidity and marks open positions to the close. Realized P&L uses average entry cost including entry fees.
+- To cap liquidity, set **Max fill (% of signal-day volume)** in Streamlit or pass `--max-volume-share 0.10` to `run` or `select` for a 10% cap. The model uses the known volume of the signal session as a proxy for liquidity at the execution open. A partial fill expires the remainder at that open. A zero cap rejects the order. A later attempt requires a newly changed target.
 - The benchmark buys the selected symbol at the first open without modeled costs. Sharpe uses daily returns, a zero risk-free rate, and 252 bars per year. Turnover is total fill notional divided by average marked equity in the reporting window.
 - The holdout follows the development period and inherits its cash and positions. Use it after choosing strategy parameters. Opening the holdout repeatedly to tune the strategy compromises its value as an unseen sample.
 

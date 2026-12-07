@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from workbench.charts import (
-    episode_chart, equity_chart, excursion_chart, paired_return_chart, price_chart, risk_chart,
+    episode_chart, equity_chart, excursion_chart, paired_return_chart, price_chart, risk_chart, scenario_heatmap,
 )
 from workbench.comparison import ComparisonSettings, compare, export_comparison
 from workbench.data import Dataset, read_csv, sample_data, weekday_gaps
@@ -20,6 +20,7 @@ from workbench.experiment import (
     DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_HOLDOUT_SHARE, DEFAULT_SLIPPAGE_BPS,
     execute,
 )
+from workbench.scenarios import MAX_SCENARIOS, export_scenarios, run_scenarios
 from workbench.storage import Experiment, export, list_runs, load, save
 from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
 
@@ -107,8 +108,10 @@ def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | 
         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
         volume_percent = st.number_input(
             "Max fill (% of signal-day volume)", min_value=0.0, max_value=100.0, value=None,
-            help="Leave blank for unrestricted fills. The next open fills up to this fraction of the signal session's volume.",
+            help="Leave blank for unrestricted fills. The cap uses the volume of the signal session.",
         )
+        delay = st.number_input("Execution delay (sessions)", min_value=1, value=1, step=1,
+                                help="One session is the next open after the signal close.")
         volume_share = None if volume_percent is None else volume_percent / 100
         gaps = weekday_gaps(bars)
         with st.expander("Data preview"):
@@ -116,7 +119,7 @@ def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | 
                 example = ", ".join(gaps[:5].strftime("%Y-%m-%d"))
                 st.caption(f"{len(gaps):,} weekdays without bars, including possible holidays. Examples: {example}.")
             st.dataframe(bars.tail(10), hide_index=True)
-        return dataset, bars, Settings(capital, fee, slippage, holdout_bars, volume_share)
+        return dataset, bars, Settings(capital, fee, slippage, holdout_bars, volume_share, delay)
 
 
 def overview(run: Experiment) -> None:
@@ -256,6 +259,90 @@ def show_trade_diagnostics(run: Experiment) -> None:
     })
 
 
+def show_scenarios(candidate: Experiment, baseline: Experiment, window: str) -> None:
+    with st.expander("Matched execution scenarios"):
+        st.caption(
+            f"Replay both trusted strategies with each combination of assumptions, up to {MAX_SCENARIOS}. "
+            "Use comma-separated values. Use null for an unlimited volume cap."
+        )
+        with st.form("scenario-grid"):
+            left, right = st.columns(2)
+            fee = candidate.settings.fee_bps
+            fees = left.text_input("Fees (bps)", f"{fee}, {min(fee + 5, 1000)}" if fee < 1000 else str(fee))
+            slippage = right.text_input("Slippage (bps)", str(candidate.settings.slippage_bps))
+            caps = left.text_input("Volume caps (fractions)", "null, 0.1")
+            delays = right.text_input("Execution delays (sessions)", "1, 2")
+            submitted = st.form_submit_button("Run scenario grid")
+        request = (candidate.id, baseline.id, window, fees, slippage, caps, delays)
+        if submitted:
+            st.session_state.pop("scenario_report", None)
+            try:
+                grid = {
+                    "fee_bps": json.loads(f"[{fees}]"),
+                    "slippage_bps": json.loads(f"[{slippage}]"),
+                    "max_volume_share": json.loads(f"[{caps}]"),
+                    "execution_delay_sessions": json.loads(f"[{delays}]"),
+                }
+                with st.spinner("Replaying matched scenarios…"):
+                    st.session_state.scenario_report = (request, run_scenarios(candidate, baseline, grid, window=window))
+            except ValueError as error:
+                st.error(str(error))
+        cached = st.session_state.get("scenario_report")
+        if cached is None or cached[0] != request:
+            return
+        report = cached[1]
+        saved_gap = report.manifest["saved_return_difference"] * 100
+        st.caption(f"Saved comparison in this window · {saved_gap:+.2f} pp")
+        grid = report.manifest["grid"]
+        left, right = st.columns(2)
+        slip = left.selectbox("Heatmap slippage (bps)", grid["slippage_bps"])
+        delay = right.selectbox("Heatmap delay (sessions)", grid["execution_delay_sessions"])
+        rows = report.scenarios
+        shown = rows.loc[rows["slippage_bps"].eq(slip) & rows["execution_delay_sessions"].eq(delay)]
+        st.plotly_chart(scenario_heatmap(shown), theme=None, config=PLOT_CONFIG)
+
+        summary = shown[[
+            "scenario_id", "fee_bps", "max_volume_share", "cumulative_return_difference",
+            "candidate_net_pnl", "baseline_net_pnl", "candidate_max_drawdown", "baseline_max_drawdown",
+            "candidate_filled_notional", "baseline_filled_notional",
+            "candidate_quantity_fill_rate", "baseline_quantity_fill_rate",
+        ]].copy()
+        summary["cumulative_return_difference"] *= 100
+        st.dataframe(summary, hide_index=True, column_config={
+            "scenario_id": "Scenario",
+            "fee_bps": "Fee (bps)",
+            "max_volume_share": "Volume fraction",
+            "cumulative_return_difference": st.column_config.NumberColumn("Return gap (pp)", format="%.2f"),
+            **{f"{role}_{field}": st.column_config.NumberColumn(f"{role.title()} {label}", format=fmt)
+               for role in ("candidate", "baseline")
+               for field, label, fmt in (
+                   ("net_pnl", "net P&L", "localized"), ("max_drawdown", "drawdown", "percent"),
+                   ("filled_notional", "filled notional", "localized"),
+                   ("quantity_fill_rate", "share fill rate", "percent"),
+               )},
+        })
+        scenario_id = st.selectbox("Inspect scenario", shown["scenario_id"], format_func=lambda value: f"Scenario {value}")
+        daily = report.daily.loc[report.daily["scenario_id"].eq(scenario_id)]
+        st.plotly_chart(paired_return_chart(daily), theme=None, config=PLOT_CONFIG, key="scenario-return")
+        role = st.selectbox("Inspect orders", options=["candidate", "baseline"], format_func=str.title)
+        orders = report.orders.loc[report.orders["scenario_id"].eq(scenario_id) & report.orders["role"].eq(role)]
+        if orders.empty:
+            st.info("No orders in this scenario and window.")
+        else:
+            st.dataframe(orders.drop(columns=["scenario_id", "role"]), hide_index=True)
+            order_id = st.selectbox("Order to inspect", orders["id"], format_func=lambda value: f"Order {value}")
+            fills = report.fills.loc[
+                report.fills["scenario_id"].eq(scenario_id) & report.fills["role"].eq(role)
+                & report.fills["order_id"].eq(order_id)
+            ]
+            if fills.empty:
+                st.caption("This order has no fill.")
+            else:
+                st.dataframe(fills.drop(columns=["scenario_id", "role"]), hide_index=True)
+        st.download_button("Export scenario grid", lambda: export_scenarios(report),
+                           file_name="matched-scenarios.zip", mime="application/zip", on_click="ignore")
+
+
 def compare_runs(saved: dict[str, str]) -> None:
     if len(saved) < 2:
         st.info("Save two backtests to compare results.")
@@ -280,6 +367,7 @@ def compare_runs(saved: dict[str, str]) -> None:
             "Fee (bps)": str(run.settings.fee_bps),
             "Slippage (bps)": str(run.settings.slippage_bps),
             "Volume cap": "Unlimited" if run.settings.max_volume_share is None else f"{run.settings.max_volume_share:.2%}",
+            "Execution delay (sessions)": str(run.settings.execution_delay_sessions),
             "Engine version": run.engine_version,
         } for role, run in runs.items()}))
         st.json({role: run.params for role, run in runs.items()})
@@ -331,6 +419,7 @@ def compare_runs(saved: dict[str, str]) -> None:
     st.download_button("Export comparison", lambda: export_comparison(report),
                        file_name=f"comparison-{left_id[:8]}-{right_id[:8]}.zip",
                        mime="application/zip", on_click="ignore")
+    show_scenarios(candidate, baseline, window)
 
 
 st.title("Quant Workbench")
@@ -352,7 +441,7 @@ with st.expander("Strategy editor"):
     code_column, params_column = st.columns([2, 1])
     code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
     params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
-    params_column.caption("Signals are evaluated at the close. Target changes execute at the next open.")
+    params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
 
 button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
 if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):

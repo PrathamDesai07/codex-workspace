@@ -17,6 +17,7 @@ from workbench.experiment import (
     DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_HOLDOUT_SHARE, DEFAULT_SLIPPAGE_BPS,
     execute, load_bundle, replay,
 )
+from workbench.scenarios import export_scenarios, run_scenarios
 from workbench.storage import export
 from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
 from workbench.study import evaluate_selection, metric_values, select_parameters
@@ -75,7 +76,8 @@ def run_command(args: argparse.Namespace) -> int:
     if not 0 < args.holdout_share < 100:
         raise ValueError("Holdout share must be greater than 0 and less than 100.")
     holdout = min(len(bars) - 1, ceil(len(bars) * args.holdout_share / 100))
-    settings = Settings(args.capital, args.fee_bps, args.slippage_bps, holdout, args.max_volume_share)
+    settings = Settings(args.capital, args.fee_bps, args.slippage_bps, holdout, args.max_volume_share,
+                        args.execution_delay_sessions)
     run = execute(args.name, dataset, bars, code, params, settings)
     write_output(args.out, export(run))
     print(json.dumps({
@@ -91,7 +93,8 @@ def select_command(args: argparse.Namespace) -> int:
     _, bars = bars_for(args.csv, args.symbol, args.start, args.end)
     code, params = strategy_for(args)
     settings = Settings(args.capital, args.fee_bps, args.slippage_bps, holdout_bars=0,
-                        max_volume_share=args.max_volume_share)
+                        max_volume_share=args.max_volume_share,
+                        execution_delay_sessions=args.execution_delay_sessions)
     selection = select_parameters(
         args.name, bars, code, params, read_object(args.grid), settings,
         args.train_end, args.validation_end,
@@ -138,6 +141,15 @@ def compare_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def scenarios_command(args: argparse.Namespace) -> int:
+    report = run_scenarios(load_bundle(args.candidate), load_bundle(args.baseline),
+                           read_object(args.grid), window=args.window)
+    write_output(args.out, export_scenarios(report))
+    print(json.dumps({"bundle": str(args.out), "scenarios": len(report.scenarios),
+                      "window": report.manifest["window"]}, indent=2, allow_nan=False))
+    return 0
+
+
 def iso_date(value: str) -> str:
     try:
         parsed = date.fromisoformat(value).isoformat()
@@ -161,6 +173,8 @@ def add_run_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--slippage-bps", type=float, default=DEFAULT_SLIPPAGE_BPS)
     parser.add_argument("--max-volume-share", type=float,
                         help="Cap each fill at this fraction (0 to 1) of the signal session's volume.")
+    parser.add_argument("--execution-delay-sessions", type=int, default=1,
+                        help="Execute target changes this many trading sessions after the signal close.")
     parser.add_argument("--out", type=Path, required=True, help="New output file to create.")
 
 
@@ -204,6 +218,14 @@ def main(argv: list[str] | None = None) -> int:
                                 help="Rerun both trusted strategies with this additional fee per fill.")
     compare_parser.add_argument("--out", type=Path, required=True, help="New comparison ZIP to create.")
     compare_parser.set_defaults(handler=compare_command)
+
+    scenario_parser = commands.add_parser("scenarios", help="Replay two saved runs under a shared execution grid.")
+    scenario_parser.add_argument("candidate", type=Path, help="Trusted candidate experiment ZIP.")
+    scenario_parser.add_argument("baseline", type=Path, help="Trusted baseline experiment ZIP.")
+    scenario_parser.add_argument("--grid", type=Path, required=True, help="JSON execution grid.")
+    scenario_parser.add_argument("--window", choices=("holdout", "full"), default=defaults.window)
+    scenario_parser.add_argument("--out", type=Path, required=True, help="New scenario ZIP to create.")
+    scenario_parser.set_defaults(handler=scenarios_command)
 
     args = parser.parse_args(argv)
     try:

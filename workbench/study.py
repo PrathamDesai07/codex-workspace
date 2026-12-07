@@ -96,7 +96,7 @@ def evaluate_selection(selection: dict, dataset: Dataset, bars: pd.DataFrame) ->
         raise ValueError("Unsupported selection file version.")
     if selection.get("sha256") != selection_fingerprint(selection):
         raise ValueError("The selection file differs from the frozen configuration.")
-    if selection["engine_version"] not in {"1", ENGINE_VERSION}:
+    if selection["engine_version"] not in {"1", "2", ENGINE_VERSION}:
         raise ValueError("The selection was made with a different engine version.")
     if bars_fingerprint(bars) != selection["dataset"]["bars_sha256"]:
         raise ValueError("The selected bars differ from the data recorded in the selection file.")

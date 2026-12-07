@@ -126,10 +126,11 @@ class DailyLedger:
         })
         return market_value
 
-    def record_unfilled(self, signal_date: pd.Timestamp, target: float) -> None:
+    def record_unfilled(self, signal_date: pd.Timestamp, target: float, delay: int) -> None:
+        reason = "No next bar to execute the signal" if delay == 1 else "Scheduled execution is beyond the last bar"
         self._orders.append({
             "id": len(self._orders) + 1, "symbol": self.symbol, "signal_date": signal_date,
-            "target": target, "status": "Unfilled", "reason": "No next bar to execute the signal",
+            "target": target, "status": "Unfilled", "reason": reason,
         })
 
     def tables(self) -> LedgerTables:

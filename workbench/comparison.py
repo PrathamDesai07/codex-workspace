@@ -79,11 +79,20 @@ def run_warnings(candidate: dict, baseline: dict) -> list[str]:
         warnings.append("Holdout starts differ. A holdout comparison uses the intersection of the two holdouts.")
     if candidate["engine_version"] != baseline["engine_version"]:
         warnings.append("Engine versions differ.")
-    changed = [name for name in ("capital", "fee_bps", "slippage_bps", "max_volume_share")
+    changed = [name for name in ("capital", "fee_bps", "slippage_bps", "max_volume_share",
+                                "execution_delay_sessions")
                if candidate["execution"][name] != baseline["execution"][name]]
     if changed:
         warnings.append("Execution settings differ for " + ", ".join(changed) + ". Their effects are included in the comparison.")
     return warnings
+
+
+def orders_in_window(run: Experiment, dates: pd.DatetimeIndex) -> pd.DataFrame:
+    ledger = run.result.ledger
+    orders = run.result.orders if ledger is None else ledger.order_ledger
+    execution = pd.to_datetime(orders["fill_date" if ledger is None else "execution_date"])
+    event_date = execution.fillna(pd.to_datetime(orders["signal_date"]))
+    return orders.loc[event_date.isin(dates)]
 
 
 def window_result(run: Experiment, dates: pd.DatetimeIndex) -> tuple[pd.DataFrame, dict]:
@@ -96,9 +105,7 @@ def window_result(run: Experiment, dates: pd.DatetimeIndex) -> tuple[pd.DataFram
     ledger = run.result.ledger
     fills = run.result.orders if ledger is None else ledger.fills
     fills = fills.loc[fills["fill_date"].isin(dates)]
-    orders = run.result.orders if ledger is None else ledger.order_ledger
-    event_date = orders["fill_date" if ledger is None else "execution_date"].combine_first(orders["signal_date"])
-    statuses = orders.loc[event_date.isin(dates), "status"].value_counts()
+    statuses = orders_in_window(run, dates)["status"].value_counts()
 
     daily = pd.DataFrame({
         "return": current / previous - 1,
