@@ -1,0 +1,6 @@
+recursive-include cpp *.hpp *.cpp
+recursive-include workbench *.pyx *.pxd *.txt
+recursive-include conformance *.csv *.json strategy.py
+recursive-include examples *.json
+include requirements.txt tools/generate_cpp.py app.py
+include cpp/third_party/Cython-LICENSE.txt

@@ -2,3 +2,8 @@ __pycache__/
 .venv/
 .workbench/
 *.py[cod]
+build/
+dist/
+*.egg-info/
+*.so
+*.pyd

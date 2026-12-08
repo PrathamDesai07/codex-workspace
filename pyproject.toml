@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-workbench"
+version = "0.1.0"
+description = "Local C++ quantitative research workbench with a CPython strategy interface"
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+license-files = ["cpp/third_party/Cython-LICENSE.txt"]
+
+[project.scripts]
+quant-workbench = "workbench.cli:main"
+quant-workbench-ui = "workbench.ui.launch:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["workbench*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"workbench.portfolio" = ["templates/*.txt"]
+
+[tool.setuptools]
+include-package-data = false

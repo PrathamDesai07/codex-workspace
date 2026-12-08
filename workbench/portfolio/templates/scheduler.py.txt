@@ -1,0 +1,35 @@
+def make_policy(mode):
+    weights = {}
+    sessions = 0
+
+    def on_session(history, params, *, account):
+        nonlocal weights, sessions
+        today = max(h.date[-1] for h in history.values())
+        if params["start"] and str(today)[:10] < params["start"]:
+            return {}
+        eligible = {s: h for s, h in history.items() if len(h.close) >= params["min_bars"]}
+        if not eligible or mode == "cash":
+            return {}
+        due = sessions % params["rebalance_sessions"] == 0
+        sessions += 1
+        if not due or (mode == "buy_hold" and sessions > 1):
+            return weights
+
+        if mode in ("signal_equal", "full"):
+            selected = select_assets(eligible, params, account=account)
+            if isinstance(selected, (str, dict)) or selected is None:
+                raise ValueError("select_assets must return an iterable of eligible symbol names.")
+            active = sorted(set(selected))
+            if set(active) - eligible.keys():
+                raise ValueError("select_assets returned an ineligible instrument.")
+        else:
+            active = sorted(eligible)
+        if mode in ("passive_sizing", "full"):
+            weights = size_positions(eligible, tuple(active), params, account=account) if active else {}
+            if not isinstance(weights, dict) or set(weights) - set(active):
+                raise ValueError("size_positions must return a weight dictionary for active instruments only.")
+        else:
+            weights = {s: 1. / len(active) for s in active}
+        return weights if mode == "buy_hold" else Rebalance(weights)
+
+    return on_session

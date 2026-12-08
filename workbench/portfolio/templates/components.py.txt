@@ -1,0 +1,14 @@
+def select_assets(history, params, *, account):
+    """Apply the single-instrument moving-average rule to each eligible instrument."""
+    return [symbol for symbol, bars in history.items() if on_bar(bars, params)[0] > 0]
+
+
+def size_positions(history, active, params, *, account):
+    """Inverse trailing volatility. Unallocated weight after the cap stays in cash."""
+    inverse = {}
+    for symbol in active:
+        prices = history[symbol].close[-params["vol_lookback"] - 1:]
+        vol = np.std(np.diff(np.log(prices)), ddof=1)
+        inverse[symbol] = 1. / max(vol, params["vol_floor"])
+    total = sum(inverse.values())
+    return {symbol: min(params["weight_cap"], score / total) for symbol, score in inverse.items()}

@@ -1,21 +1,23 @@
 # Quant Workbench
 
-Quant Workbench is a local Python workbench for daily-bar backtesting and timestamped order replay. Test a strategy against a chronological holdout, simulate a portfolio with shared cash, or follow an order across venue quotes, FX conversion and cash settlement.
+Quant Workbench is a local C++17 workbench with a Python strategy API for daily-bar backtesting and timestamped order replay. Test a strategy against a chronological holdout, simulate a portfolio with shared cash, or follow an order across venue quotes, FX conversion and cash settlement.
 
 ## Quick start
 
-From the repository root, launch the Streamlit dashboard using Python 3.12 and uv.
+Install from the repository root with CPython 3.12 and a C++17 compiler. On Linux or macOS use GCC or Clang. On Windows use the Visual Studio C++ build tools. A Python development installation with the CPython headers is required when building from source.
 
 ```sh
-uv run --no-project --python 3.12 --with-requirements requirements.txt streamlit run app.py
+python -m venv .venv
 ```
 
-Alternatively, create an environment with `python -m venv .venv` using Python 3.12. Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS and Linux.
+Activate the environment with `source .venv/bin/activate` on macOS/Linux or `.\.venv\Scripts\Activate.ps1` in PowerShell, then build and launch.
 
 ```sh
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python -m pip install -e .
+quant-workbench-ui
 ```
+
+The existing `python -m streamlit run app.py` entry point also works from the checkout. An installed wheel provides both `quant-workbench` and `quant-workbench-ui` outside the checkout.
 
 Open [localhost:8501](http://localhost:8501). **Single instrument** starts with synthetic bars. **Research tools → Backtest debugger** opens a worked example of how a volume cap changes a fill and the cash available at the next rebalance. The dashboard runs trusted strategy code with your local account's permissions.
 
@@ -25,6 +27,18 @@ For a headless run in the same environment, use the CLI.
 python -m workbench run --out demo.zip
 python -m workbench replay demo.zip
 python -m workbench --help
+```
+
+## C++ implementation
+
+The build compiles the checked-in C++ translation units for daily and portfolio accounting, timestamped replay, research, storage, CLI commands and Streamlit views. The order sizing, fill accounting, cost basis and variance forecast kernels are handwritten C++17 in [cpp/src](cpp/src), with headers in [cpp/include/workbench](cpp/include/workbench). Other application modules use [Cython integration sources](workbench/) and their [generated C++](cpp/generated/workbench/). Python supplies the public import paths, user strategy callbacks, launchers, and the pandas, NumPy, Plotly and Streamlit runtime. Existing Python strategies and experiment ZIPs use the same entry points.
+
+After editing a `.pyx` or `.pxd` file, regenerate its C++ with the pinned translator from the root, then rebuild. A normal install builds from C++ directly.
+
+```sh
+python -m pip install Cython==3.1.4
+python tools/generate_cpp.py
+python -m pip install -e .
 ```
 
 ## Guides
@@ -59,4 +73,4 @@ python -m unittest discover -s tests -v
 python -m workbench conformance
 ```
 
-Saved dashboard experiments live in `.workbench/history.sqlite3`. CLI commands write exports to the paths you specify.
+Saved dashboard experiments live in `.workbench/history.sqlite3` under the checkout, or under the launch directory for an installed wheel. CLI commands write exports to the paths you specify.
