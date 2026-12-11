@@ -1,0 +1,35 @@
+name: Reproduce walk-forward sources
+on:
+  push:
+    branches: [codex/walk-forward-build-3c82370]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        module: [cli/experiments, research/study, research/walk_forward, ui/single, ui/walk_forward]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: e16b4506bfb9d7a81412ff23a68b89d98b81f914
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Cython==3.1.4
+      - name: Generate translation unit
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          source="workbench/$MODULE.pyx"
+          target="cpp/generated/workbench/$MODULE.cpp"
+          python -m cython --cplus -3 --module-name "workbench.${MODULE//\//.}" -X annotation_typing=False,infer_types=False,binding=True -o "$target" "$source"
+          python - "$target" <<'PY'
+          import base64, pathlib, sys
+          data = pathlib.Path(sys.argv[1]).read_bytes()
+          for start in range(0, len(data), 3072):
+              print('GENERATED-BYTES ' + base64.b64encode(data[start:start+3072]).decode('ascii'))
+          PY
