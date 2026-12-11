@@ -1506,12 +1506,12 @@ static const char* const __pyx_f[] = {
 /*--- Type declarations ---*/
 struct __pyx_obj_9workbench_2ui_6single___pyx_scope_struct__single_workbench;
 
-/* "workbench/ui/single.pyx":119
+/* "workbench/ui/single.pyx":124
  * 
  * 
  * def single_workbench() -> None:             # <<<<<<<<<<<<<<
  *     st.caption("Daily strategy research, backtesting, and trade analysis")
- *     dataset, bars, settings = dataset_controls()
+ *     workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])
 */
 struct __pyx_obj_9workbench_2ui_6single___pyx_scope_struct__single_workbench {
   PyObject_HEAD
@@ -2058,19 +2058,37 @@ static CYTHON_INLINE int __Pyx_IterFinish(void);
 /* UnpackItemEndCheck.proto */
 static int __Pyx_IternextUnpackEndCheck(PyObject *retval, Py_ssize_t expected);
 
+/* PyObjectFormat.proto */
+#if CYTHON_USE_UNICODE_WRITER
+static PyObject* __Pyx_PyObject_Format(PyObject* s, PyObject* f);
+#else
+#define __Pyx_PyObject_Format(s, f) PyObject_Format(s, f)
+#endif
+
+/* UnicodeConcatInPlace.proto */
+# if CYTHON_COMPILING_IN_CPYTHON
+    #if CYTHON_REFNANNY
+        #define __Pyx_PyUnicode_ConcatInPlace(left, right) __Pyx_PyUnicode_ConcatInPlaceImpl(&left, right, __pyx_refnanny)
+    #else
+        #define __Pyx_PyUnicode_ConcatInPlace(left, right) __Pyx_PyUnicode_ConcatInPlaceImpl(&left, right)
+    #endif
+    static CYTHON_INLINE PyObject *__Pyx_PyUnicode_ConcatInPlaceImpl(PyObject **p_left, PyObject *right
+        #if CYTHON_REFNANNY
+        , void* __pyx_refnanny
+        #endif
+    );
+#else
+#define __Pyx_PyUnicode_ConcatInPlace __Pyx_PyUnicode_Concat
+#endif
+#define __Pyx_PyUnicode_ConcatInPlaceSafe(left, right) ((unlikely((left) == Py_None) || unlikely((right) == Py_None)) ?\
+    PyNumber_InPlaceAdd(left, right) : __Pyx_PyUnicode_ConcatInPlace(left, right))
+
 /* PyLongBinop.proto */
 #if !CYTHON_COMPILING_IN_PYPY
 static CYTHON_INLINE PyObject* __Pyx_PyLong_TrueDivideObjC(PyObject *op1, PyObject *op2, long intval, int inplace, int zerodivision_check);
 #else
 #define __Pyx_PyLong_TrueDivideObjC(op1, op2, intval, inplace, zerodivision_check)\
     (inplace ? PyNumber_InPlaceTrueDivide(op1, op2) : PyNumber_TrueDivide(op1, op2))
-#endif
-
-/* PyObjectFormat.proto */
-#if CYTHON_USE_UNICODE_WRITER
-static PyObject* __Pyx_PyObject_Format(PyObject* s, PyObject* f);
-#else
-#define __Pyx_PyObject_Format(s, f) PyObject_Format(s, f)
 #endif
 
 /* RaiseClosureNameError.proto */
@@ -2474,6 +2492,7 @@ static const char __pyx_k_error[] = "error";
 static const char __pyx_k_first[] = "first";
 static const char __pyx_k_loads[] = "loads";
 static const char __pyx_k_names[] = "names";
+static const char __pyx_k_radio[] = "radio";
 static const char __pyx_k_rerun[] = "rerun";
 static const char __pyx_k_start[] = "start";
 static const char __pyx_k_strip[] = "strip";
@@ -2536,6 +2555,7 @@ static const char __pyx_k_sidebar[] = "sidebar";
 static const char __pyx_k_spinner[] = "spinner";
 static const char __pyx_k_stretch[] = "stretch";
 static const char __pyx_k_warning[] = "warning";
+static const char __pyx_k_Backtest[] = "Backtest";
 static const char __pyx_k_Full_run[] = "Full run";
 static const char __pyx_k_Overview[] = "Overview";
 static const char __pyx_k_Settings[] = "Settings";
@@ -2562,6 +2582,7 @@ static const char __pyx_k_snapshot[] = "snapshot";
 static const char __pyx_k_strftime[] = "strftime";
 static const char __pyx_k_symbol_2[] = "symbol-";
 static const char __pyx_k_warnings[] = "warnings";
+static const char __pyx_k_workflow[] = "workflow";
 static const char __pyx_k_Timestamp[] = "Timestamp";
 static const char __pyx_k_allow_nan[] = "allow_nan";
 static const char __pyx_k_available[] = "available";
@@ -2584,6 +2605,7 @@ static const char __pyx_k_text_area[] = "text_area";
 static const char __pyx_k_traceback[] = "traceback";
 static const char __pyx_k_Daily_bars[] = "Daily bars";
 static const char __pyx_k_Date_range[] = "Date range";
+static const char __pyx_k_Evaluation[] = "Evaluation";
 static const char __pyx_k_Experiment[] = "Experiment";
 static const char __pyx_k_Net_return[] = "Net return";
 static const char __pyx_k_SystemExit[] = "SystemExit";
@@ -2618,6 +2640,7 @@ static const char __pyx_k_Rerun_failed[] = "Rerun failed. ";
 static const char __pyx_k_STARTER_CODE[] = "STARTER_CODE";
 static const char __pyx_k_Sharpe_ratio[] = "Sharpe ratio";
 static const char __pyx_k_UnicodeError[] = "UnicodeError";
+static const char __pyx_k_Walk_forward[] = "Walk-forward";
 static const char __pyx_k_compare_runs[] = "compare_runs";
 static const char __pyx_k_equity_chart[] = "equity_chart";
 static const char __pyx_k_example_data[] = "example_data";
@@ -2630,6 +2653,7 @@ static const char __pyx_k_number_input[] = "number_input";
 static const char __pyx_k_pd_DataFrame[] = "pd.DataFrame";
 static const char __pyx_k_plotly_chart[] = "plotly_chart";
 static const char __pyx_k_volume_share[] = "volume_share";
+static const char __pyx_k_walk_forward[] = "walk_forward";
 static const char __pyx_k_weekday_gaps[] = "weekday_gaps";
 static const char __pyx_k_Error_details[] = "Error details";
 static const char __pyx_k_Holdout_share[] = "Holdout share";
@@ -2678,6 +2702,7 @@ static const char __pyx_k_Strategy_warnings[] = "Strategy warnings";
 static const char __pyx_k_Synthetic_preview[] = "Synthetic preview";
 static const char __pyx_k_Trade_Diagnostics[] = "Trade Diagnostics";
 static const char __pyx_k_Untitled_strategy[] = "Untitled strategy";
+static const char __pyx_k_walk_forward_view[] = "walk_forward_view";
 static const char __pyx_k_workbench_storage[] = "workbench.storage";
 static const char __pyx_k_Experiment_history[] = "Experiment history";
 static const char __pyx_k_STARTER_PARAMETERS[] = "STARTER_PARAMETERS";
@@ -2701,16 +2726,18 @@ static const char __pyx_k_workbench_ui_single_pyx[] = "workbench/ui/single.pyx";
 static const char __pyx_k_Execution_delay_sessions[] = "Execution delay (sessions)";
 static const char __pyx_k_Moving_average_crossover[] = "Moving-average crossover";
 static const char __pyx_k_workbench_ui_comparisons[] = "workbench.ui.comparisons";
+static const char __pyx_k_workbench_ui_walk_forward[] = "workbench.ui.walk_forward";
 static const char __pyx_k_Rerunning_saved_experiment[] = "Rerunning saved experiment\342\200\246";
 static const char __pyx_k_workbench_research_controls[] = "workbench.research.controls";
 static const char __pyx_k_Max_fill_of_signal_day_volume[] = "Max fill (% of signal-day volume)";
 static const char __pyx_k_0DA_TTU_gQfIV6_Q_q_y_6_1_q_1G1[] = "\320\000\023\220>\240\037\3200D\300A\330\025%\240]\260+\320=T\320TU\330\t\021\220\037\240\001\240\027\250\t\260\021\330\010\016\210g\220Q\220f\230I\240V\2506\260\030\270\032\300:\310Q\330\004\007\200q\330\r\017\210y\230\001\230\021\330\014\020\220\013\2306\240\022\2401\330\020\022\220%\220q\230\003\2301\230G\2401\330\004\013\2101";
-static const char __pyx_k_1_Qhe1_l_s_M_PYY_ccd_Q_fAR_a_6[] = "\320\000\032\230!\330\t\013\2101\330\010\n\210'\220\021\220!\330\010\021\220\022\220>\240\021\240.\260\005\260Q\260h\270e\3001\330\010\t\330\014\026\220l\240&\250\007\250s\260*\270M\310\021\310&\320PY\320Y]\320]c\320cd\330\010\020\220\014\320\034-\250Q\330\014\016\210f\220A\220R\320\027.\250a\330\014\023\2206\230\026\230q\340\010\n\210(\220!\2207\230!\330\010\021\220\022\220:\230Q\320\036.\250a\250w\260e\2701\270I\300W\310E\320QU\320UW\320Wb\320bi\320ij\330\010\024\220G\2305\240\004\240A\240W\250E\260\021\260*\270C\270w\300l\320RS\320SX\320XY\330\010\020\220\t\230\021\230'\240\025\240a\240r\250\025\250a\330\010\017\210y\230\001\230\027\240\005\240R\240r\250\025\250a\330\010\031\230\022\230;\240a\330\014\033\2307\240'\250\032\2607\270*\300A\330\014\020\220\002\220*\230G\240:\250Q\340\010\013\2103\210a\320\017\037\230s\240!\330\014\016\210e\2201\220A\330\014\023\2209\230F\240!\330\010\017\210v\220Q\330\010\017\210y\230\004\230A\330\014\025\220Q\220g\230X\240Q\240b\250\n\260!\2608\2702\270Z\300q\310\001\330\t\025\220Q\220e\2301\330\010\013\2104\210r\220\023\220C\220q\230\t\240\021\330\014\016\210f\220A\220Q\330\014\023\2209\230F\240!\340\010\022\220\"\220G\2301\320\034-\250T\260\024\3205L\310E\320QT\320T[\320[\\\330\010\032\230!\2303\230a\230v\240R\240w\250c\260\024\260U\270!\2703\270a\270v\300R\300x\310r\320QR\330\010\030\230\004\230A\230W\240E\250\021\250!\250=\270\005\270Q\330\010\n\210(\220!\2202\220T\230\023\230A\320\035=\270Q\330\010\022\220\"\220M\240\021\320\"6\260j\300\005\300V\320K\\\320\\a\320ab\330\010\024\220N\240\"\240H\250A\250Q\330\010\016\210j\230\r\240Q\240m\260:\270U\300*\310I\320U[\320[\\\330\010\023\220;\230m\2501\250N\270*\300E\310\032\320S\\\320\\b\320bc\330\010\031\230\022\230=\250\001\330\0141\260\032\2705\300\n\310'\320QW\320WX\330\014\021\220\021\340\010\020\220\002\220-\230q\320 >\270j\310\003\3106\320QT\320TY\320YZ\330 %\240Q\330\010\027\220x\230\177\250c\260\032\270?\310\"\310A\330\010\017\210|\2301\230A\330\r\017\210y\230\001\230\021\330""\014\017\210s\220!\2201\330\020\032\230$\230e\2401\240D\250\002\250\"\250I\260Q\260a\330\020\022\220(\230!\2302\230T\240\023\240A\320%m\320mn\330\014\016\210j\230\001\230\024\230U\240!\2405\250\013\2601\330\010\017\210y\230\006\230h\240a\240y\260\005\260Z\270~\310^\320[\\";
 static const char __pyx_k_Ks_3a_axq_A_OO_a_1Bhas_9A_gQfM[] = "\320\000\022\220/\240\021\330\004\014\210K\220s\230)\2403\240a\330\004\013\210;\220a\220x\230q\330\004\014\210A\210^\320\033/\320/?\320?O\320O`\320`a\330\004\010\210\010\220\010\230\003\2301\230B\230h\240a\240s\250!\2509\260A\330\010\016\210g\220Q\220f\230M\250\021\250&\260\004\260A\260Q\340\004\017\210{\230\"\230H\240A\240Q\240f\250A\330\t\n\330\010\n\210*\220A\220Q\330\010\n\210-\220q\230\014\240A\240V\2506\260\026\260w\270m\3104\310r\320Q\\\320\\_\320_`\330\t\n\330\010\n\210*\220A\220Q\330\010\n\210-\220q\230\n\240!\2406\250\026\250v\260W\270M\310\024\310R\310y\320X[\320[\\\330\004\006\200h\210a\210q\340\004\007\200r\210\031\220!\320\023M\310T\320QS\320S`\320`c\320cd\330\010\n\210*\220A\220_\240A\240T\250\026\250w\260b\270\016\300j\320P`\320`a\330\025 \240\001\330\010\n\210(\220!\2201\340\004\006\200j\220\001\220\021\330\004\006\200j\220\001\220\034\230Q\330\010\024\220A\330\010\027\220{\240!\2408\250:\260U\270#\270Q\330\010\023\220;\230a\230x\240z\260\026\260s\270!\340\004\006\200h\210a\210q";
+static const char __pyx_k_q_1_Qhe1_l_s_M_PYY_ccd_Q_fAR_a[] = "\320\000\030\320\030/\250q\330\t\013\2101\330\010\n\210'\220\021\220!\330\010\021\220\022\220>\240\021\240.\260\005\260Q\260h\270e\3001\330\010\t\330\014\026\220l\240&\250\007\250s\260*\270M\310\021\310&\320PY\320Y]\320]c\320cd\330\010\020\220\014\320\034-\250Q\330\014\016\210f\220A\220R\320\027.\250a\330\014\023\2206\230\026\230q\340\010\n\210(\220!\2207\230!\330\010\021\220\022\220:\230Q\320\036.\250a\250w\260e\2701\270I\300W\310E\320QU\320UW\320Wb\320bi\320ij\330\010\024\220G\2305\240\004\240A\240W\250E\260\021\260*\270C\270w\300l\320RS\320SX\320XY\330\010\020\220\t\230\021\230'\240\025\240a\240r\250\025\250a\330\010\017\210y\230\001\230\027\240\005\240R\240r\250\025\250a\330\010\031\230\022\230;\240a\330\014\033\2307\240'\250\032\2607\270*\300A\330\014\020\220\002\220*\230G\240:\250Q\340\010\013\2103\210a\320\017\037\230s\240!\330\014\016\210e\2201\220A\330\014\023\2209\230F\240!\330\010\017\210v\220Q\330\010\017\210y\230\004\230A\330\014\025\220Q\220g\230X\240Q\240b\250\n\260!\2608\2702\270Z\300q\310\001\330\t\025\220Q\220e\2301\330\010\013\2104\210r\220\023\220C\220q\230\t\240\021\330\014\016\210f\220A\220Q\330\014\023\2209\230F\240!\340\010\027\220q\330\010\013\2101\330\014\016\210h\220a\220r\230\024\230S\240\001\240\021\340\014\026\220b\230\007\230q\320 1\260\024\260T\3209P\320PU\320UX\320X_\320_`\330\014\036\230a\230s\240!\2406\250\022\2507\260#\260T\270\025\270a\270s\300!\3006\310\022\3108\320SU\320UV\330\014\034\230D\240\001\240\027\250\005\250Q\250a\250}\270E\300\021\330\014\016\210h\220a\220r\230\024\230S\240\001\320!A\300\021\330\010\022\220\"\220M\240\021\320\"6\260j\300\005\300V\320K\\\320\\a\320ab\330\010\024\220N\240\"\240H\250A\250Q\330\010\016\210j\230\r\240Q\240m\260:\270U\300*\310I\320U[\320[\\\330\010\023\220;\230m\2501\250N\270*\300E\310\032\320S\\\320\\b\320bc\330\010\031\230\022\230=\250\001\330\0141\260\032\2705\300\n\310'\320QW\320WX\330\014\021\220\021\340\010\020\220\002\220-\230q\320 >\270j\310\003\3106\320QT\320TY\320YZ\330 %\240Q""\330\010\027\220x\230\177\250c\260\032\270?\310\"\310A\330\010\017\210|\2301\230A\330\r\017\210y\230\001\230\021\330\014\017\210s\220!\2201\330\020\032\230$\230e\2401\240D\250\002\250\"\250I\260Q\260a\330\020\022\220(\230!\2302\230T\240\023\240A\320%m\320mn\330\014\016\210j\230\001\230\024\230U\240!\2405\250\013\2601\330\010\017\210y\230\006\230h\240a\240y\260\005\260Z\270~\310^\320[\\";
 static const char __pyx_k_single_workbench_locals_lambda[] = "single_workbench.<locals>.<lambda>";
 static const char __pyx_k_Shading_marks_the_chronological[] = "Shading marks the chronological holdout. Benchmark is frictionless buy-and-hold from the first open.";
 static const char __pyx_k_Single_instrument_setup_history[] = "Single-instrument setup, history, and analysis dashboard.";
-static const char __pyx_k_haq_V_a_z_1_81_d_q_A_7q_as_4wb0[] = "\320\000\032\230!\330\004\006\200h\210a\210q\330\004\r\210V\220;\320\036.\250a\340\004\021\220\031\230!\330\004\007\200z\220\027\230\002\230!\330\010\017\210|\2301\330\010\n\210.\230\013\2408\2501\330\014(\250\006\250d\260'\270\036\300q\330\014\024\220A\320\025&\320&7\260q\330\025\031\230\025\230a\230s\240!\2404\240w\250b\3200F\300b\310\001\360\006\000\n\014\2109\220A\220Q\330\010\n\210(\220!\2201\330\010\017\210r\220\033\230A\320\0350\3200L\310J\320VW\330\010\025\320\025%\240R\240x\250q\260\001\260\023\260A\330\010\017\210{\230*\240A\320%8\270\016\300g\310Q\330\010\026\220m\240:\250Q\320.C\3004\300v\310Q\320Nb\320bi\320im\320mt\320tu\330\010\025\220X\230Q\230a\340\004\014\210I\220T\230\022\2308\2401\240A\240S\250\003\2504\320/B\300!\330\004\007\200v\210W\220A\320\025,\250E\260\033\270I\300Y\310c\320QW\320W]\320]^\330\010\t\330\014\025\220T\230\026\230q\240\001\330\014\020\220\006\220a\220x\230z\250\021\330\014\017\210t\220:\230Q\230h\240a\330\020\026\220j\240\001\240\021\330\021\023\2208\2301\230A\330\020\032\230(\240!\2404\240v\250S\260\003\3203H\310\t\320QW\320W]\320]e\320ef\330\020\024\220A\220Q\330\014\016\210n\230O\2507\260!\330\014\016\210f\220A\330\010\020\220\013\230?\250!\330\014\016\210f\220A\220R\320\027,\250A\330\021\023\2209\230A\230Q\330\020\022\220%\220q\230\t\240\033\250A\340\004\016\210a\210t\320\023'\240q\330\004\007\200~\220S\230\002\230!\330\010\n\210.\230\017\240r\250\036\260t\2701\270A\330\004\r\210W\220J\230a\320\0375\260Y\270l\310'\320Q_\320_c\320cd\330\004\r\210T\220\021\220+\230\\\250\022\250>\270\021\330\004\006\200j\220\001\220\026\220q\330\004\027\220v\230U\240!\2407\250%\250q\260\002\260%\260q\330\004\025\220V\2305\240\001\240\027\250\005\250R\250r\260\025\260a\330\004\006\200h\210a\210r\220\024\220V\230<\320'?\270q\330\021\025\220V\230<\320'=\270\\\310\021\340\004\007\200q\330\010\022\220'\230\024\230R\230x\240q\250\001\250\023\250C\250q\330\010\020\320\020 \240\001\320!6\3206N\310j\320XZ\320Zg\320gm\320mp\320pr\320rs\330!&\320&9\270""\031\300!\330\010\013\2105\220\007\220q\320\030*\250%\250r\3201]\320]^\330\014\r\330\025\027\220x\230q\240\001\330\024\037\230w\240a\240v\250W\260F\270)\3006\310\021\330\024\037\230x\240q\250\006\250g\260Z\270v\300W\310F\320RY\320Y_\320_`\330(.\250k\270\032\3006\310\021\330\024\030\230\001\230\021\330\020\022\220.\240\017\250x\260q\330\020\022\220&\230\001\330\014\024\220K\230\177\250a\330\020\022\220&\230\001\230\022\320\033-\250Q\340\004\021\220\034\320\035.\320.?\270r\300\025\300a\330\010\t\210\034\320\025'\320'<\320<M\310T\320Q`\320`j\320jk\340\004\007\200{\220!\330\r\016\330\014\024\220A\220Q\330\004\007\200z\220\021\330\r\016\330\014\033\2301\230A\330\004\007\200\177\220a\330\r\016\330\014\"\240!\2401\330\004\007\200~\220Q\330\r\016\330\014\030\230\001\230\021";
+static const char __pyx_k_daily_bars_in_the_selected_rang[] = " daily bars in the selected range";
+static const char __pyx_k_haq_r_q_a_1_V_a_IS_9AQ_1_r_A_00[] = "\320\000\032\230!\330\004\006\200h\210a\210q\330\004\017\210r\220\030\230\026\230q\240\016\250a\250|\2701\330\004\r\210V\220;\320\036.\250a\250}\270I\300S\310\001\340\t\013\2109\220A\220Q\330\010\n\210(\220!\2201\330\010\017\210r\220\033\230A\320\0350\3200L\310J\320VW\330\010\025\320\025%\240R\240x\250q\260\001\260\023\260A\330\010\017\210{\230*\240A\320%8\270\016\300g\310Q\330\010\026\220m\240:\250Q\320.C\3004\300v\310Q\320Nb\320bi\320im\320mt\320tu\330\010\025\220X\230Q\230a\340\004\007\200y\220\003\2201\330\010\013\2109\220G\2301\330\014\035\230Q\230i\240v\250Z\260v\270V\3001\330\010\t\340\004\021\220\031\230!\330\004\007\200z\220\027\230\002\230!\330\010\017\210|\2301\330\010\n\210.\230\013\2408\2501\330\014(\250\006\250d\260'\270\036\300q\330\014\024\220A\320\025&\320&7\260q\330\025\031\230\025\230a\230s\240!\2404\240w\250b\3200F\300b\310\001\360\006\000\005\r\210I\220T\230\022\2308\2401\240A\240S\250\003\2504\320/B\300!\330\004\007\200v\210W\220A\320\025,\250E\260\033\270I\300Y\310c\320QW\320W]\320]^\330\010\t\330\014\025\220T\230\026\230q\240\001\330\014\020\220\006\220a\220x\230z\250\021\330\014\017\210t\220:\230Q\230h\240a\330\020\026\220j\240\001\240\021\330\021\023\2208\2301\230A\330\020\032\230(\240!\2404\240v\250S\260\003\3203H\310\t\320QW\320W]\320]e\320ef\330\020\024\220A\220Q\330\014\016\210n\230O\2507\260!\330\014\016\210f\220A\330\010\020\220\013\230?\250!\330\014\016\210f\220A\220R\320\027,\250A\330\021\023\2209\230A\230Q\330\020\022\220%\220q\230\t\240\033\250A\340\004\016\210a\210t\320\023'\240q\330\004\007\200~\220S\230\002\230!\330\010\n\210.\230\017\240r\250\036\260t\2701\270A\330\004\r\210W\220J\230a\320\0375\260Y\270l\310'\320Q_\320_c\320cd\330\004\r\210T\220\021\220+\230\\\250\022\250>\270\021\330\004\006\200j\220\001\220\026\220q\330\004\027\220v\230U\240!\2407\250%\250q\260\002\260%\260q\330\004\025\220V\2305\240\001\240\027\250\005\250R\250r\260\025\260a\330\004\006\200h\210a\210r\220\024\220V\230<\320'?\270q\330\021\025\220V\230<\320'=""\270\\\310\021\340\004\007\200q\330\010\022\220'\230\024\230R\230x\240q\250\001\250\023\250C\250q\330\010\020\320\020 \240\001\320!6\3206N\310j\320XZ\320Zg\320gm\320mp\320pr\320rs\330!&\320&9\270\031\300!\330\010\013\2105\220\007\220q\320\030*\250%\250r\3201]\320]^\330\014\r\330\025\027\220x\230q\240\001\330\024\037\230w\240a\240v\250W\260F\270)\3006\310\021\330\024\037\230x\240q\250\006\250g\260Z\270v\300W\310F\320RY\320Y_\320_`\330(.\250k\270\032\3006\310\021\330\024\030\230\001\230\021\330\020\022\220.\240\017\250x\260q\330\020\022\220&\230\001\330\014\024\220K\230\177\250a\330\020\022\220&\230\001\230\022\320\033-\250Q\340\004\021\220\034\320\035.\320.?\270r\300\025\300a\330\010\t\210\034\320\025'\320'<\320<M\310T\320Q`\320`j\320jk\340\004\007\200{\220!\330\r\016\330\014\024\220A\220Q\330\004\007\200z\220\021\330\r\016\330\014\033\2301\230A\330\004\007\200\177\220a\330\r\016\330\014\"\240!\2401\330\004\007\200~\220Q\330\r\016\330\014\030\230\001\230\021";
 static const char __pyx_k_tuple_Dataset_None_pd_DataFrame[] = "tuple[Dataset | None, pd.DataFrame | None, Settings | None]";
 static const char __pyx_k_weekdays_without_bars_including[] = " weekdays without bars, including possible holidays. Examples: ";
 static const char __pyx_k_CSV_with_date_symbol_open_high_l[] = "CSV with date, symbol, open, high, low, close, volume.";
@@ -2727,7 +2754,7 @@ static const char __pyx_k_The_controls_share_this_run_s_ca[] = "The controls sha
 static const char __pyx_k_The_holdout_carries_positions_fo[] = "The holdout carries positions forward. Annualized metrics assume 252 bars per year and a zero risk-free rate.";
 /* #### Code section: decls ### */
 static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_name, PyObject *__pyx_v_dataset, PyObject *__pyx_v_bars, PyObject *__pyx_v_code, PyObject *__pyx_v_params, PyObject *__pyx_v_settings, PyObject *__pyx_v_selection); /* proto */
-static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED PyObject *__pyx_self); /* proto */
+static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_walk_forward); /* proto */
 static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_run); /* proto */
 static PyObject *__pyx_lambda_funcdef_lambda(PyObject *__pyx_self); /* proto */
 static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED PyObject *__pyx_self); /* proto */
@@ -2776,12 +2803,13 @@ typedef struct {
   PyObject *__pyx_slice[3];
   PyObject *__pyx_tuple[2];
   PyObject *__pyx_codeobj_tab[5];
-  PyObject *__pyx_string_tab[315];
+  PyObject *__pyx_string_tab[324];
   PyObject *__pyx_float_0_0;
   PyObject *__pyx_float_1_0;
   PyObject *__pyx_float_1_65;
   PyObject *__pyx_float_100_0;
   PyObject *__pyx_float_1000_0;
+  PyObject *__pyx_int_0;
   PyObject *__pyx_int_1;
   PyObject *__pyx_int_2;
   PyObject *__pyx_int_3;
@@ -2836,319 +2864,328 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 /* #### Code section: constant_name_defines ### */
 #define __pyx_kp_u_ __pyx_string_tab[0]
 #define __pyx_kp_u_2 __pyx_string_tab[1]
-#define __pyx_kp_u_Backtest_failed __pyx_string_tab[2]
-#define __pyx_kp_u_Backtest_setup __pyx_string_tab[3]
-#define __pyx_kp_u_Benchmark_return __pyx_string_tab[4]
-#define __pyx_kp_u_CSV_import_failed __pyx_string_tab[5]
-#define __pyx_kp_u_CSV_with_date_symbol_open_high_l __pyx_string_tab[6]
-#define __pyx_kp_u_Chart_trades __pyx_string_tab[7]
-#define __pyx_kp_u_Compare_runs __pyx_string_tab[8]
-#define __pyx_kp_u_Compare_with_executable_cash_and __pyx_string_tab[9]
-#define __pyx_n_u_DEFAULT_CAPITAL __pyx_string_tab[10]
-#define __pyx_n_u_DEFAULT_FEE_BPS __pyx_string_tab[11]
-#define __pyx_n_u_DEFAULT_HOLDOUT_SHARE __pyx_string_tab[12]
-#define __pyx_n_u_DEFAULT_SLIPPAGE_BPS __pyx_string_tab[13]
-#define __pyx_kp_u_Daily_bars __pyx_string_tab[14]
-#define __pyx_kp_u_Daily_strategy_research_backtest __pyx_string_tab[15]
-#define __pyx_kp_u_Data_preview __pyx_string_tab[16]
-#define __pyx_n_u_Dataset __pyx_string_tab[17]
-#define __pyx_kp_u_Date_range __pyx_string_tab[18]
-#define __pyx_n_u_Development __pyx_string_tab[19]
-#define __pyx_kp_u_Drawdown_exposure __pyx_string_tab[20]
-#define __pyx_n_u_ENGINE_VERSION __pyx_string_tab[21]
-#define __pyx_kp_u_Equity_vs_benchmark __pyx_string_tab[22]
-#define __pyx_kp_u_Error_details __pyx_string_tab[23]
-#define __pyx_kp_u_Execution_delay_sessions __pyx_string_tab[24]
-#define __pyx_n_u_Experiment __pyx_string_tab[25]
-#define __pyx_kp_u_Experiment_history __pyx_string_tab[26]
-#define __pyx_kp_u_Experiment_name __pyx_string_tab[27]
-#define __pyx_kp_u_Export_experiment __pyx_string_tab[28]
-#define __pyx_kp_u_Fee_bps __pyx_string_tab[29]
-#define __pyx_n_u_Fills __pyx_string_tab[30]
-#define __pyx_kp_u_Full_run __pyx_string_tab[31]
-#define __pyx_n_u_Holdout __pyx_string_tab[32]
-#define __pyx_kp_u_Holdout_share __pyx_string_tab[33]
-#define __pyx_kp_u_Leave_blank_for_unrestricted_fil __pyx_string_tab[34]
-#define __pyx_kp_u_Local_Python_on_bar_history_para __pyx_string_tab[35]
-#define __pyx_kp_u_Max_drawdown __pyx_string_tab[36]
-#define __pyx_kp_u_Max_fill_of_signal_day_volume __pyx_string_tab[37]
-#define __pyx_kp_u_Moving_average_crossover __pyx_string_tab[38]
-#define __pyx_kp_u_Net_return __pyx_string_tab[39]
-#define __pyx_n_u_None __pyx_string_tab[40]
-#define __pyx_kp_u_None __pyx_string_tab[41]
-#define __pyx_kp_u_One_session_is_the_next_open_aft __pyx_string_tab[42]
-#define __pyx_n_u_Overview __pyx_string_tab[43]
-#define __pyx_n_u_PLOT_CONFIG __pyx_string_tab[44]
-#define __pyx_kp_u_Parameters_JSON __pyx_string_tab[45]
-#define __pyx_kp_u_Parameters_must_be_a_JSON_object __pyx_string_tab[46]
-#define __pyx_kp_u_Performance_by_window __pyx_string_tab[47]
-#define __pyx_kp_u_Python_strategy __pyx_string_tab[48]
-#define __pyx_kp_u_Rerun_failed __pyx_string_tab[49]
-#define __pyx_kp_u_Rerun_snapshot __pyx_string_tab[50]
-#define __pyx_kp_u_Rerunning_saved_experiment __pyx_string_tab[51]
-#define __pyx_kp_u_Run_save_backtest __pyx_string_tab[52]
-#define __pyx_kp_u_Run_the_saved_code_and_bars_with __pyx_string_tab[53]
-#define __pyx_kp_u_Running_backtest __pyx_string_tab[54]
-#define __pyx_n_u_STARTER_CODE __pyx_string_tab[55]
-#define __pyx_n_u_STARTER_PARAMETERS __pyx_string_tab[56]
-#define __pyx_kp_u_Sample_preview __pyx_string_tab[57]
-#define __pyx_kp_u_Saved_experiment __pyx_string_tab[58]
-#define __pyx_kp_u_Select_a_date_range_with_2_to_10 __pyx_string_tab[59]
-#define __pyx_kp_u_Select_an_end_date __pyx_string_tab[60]
-#define __pyx_n_u_Settings __pyx_string_tab[61]
-#define __pyx_kp_u_Shading_marks_the_chronological __pyx_string_tab[62]
-#define __pyx_kp_u_Sharpe_ratio __pyx_string_tab[63]
-#define __pyx_kp_u_Signals_are_evaluated_at_the_clo __pyx_string_tab[64]
-#define __pyx_kp_u_Slip_bps __pyx_string_tab[65]
-#define __pyx_kp_u_Starting_capital __pyx_string_tab[66]
-#define __pyx_kp_u_Strategy_editor __pyx_string_tab[67]
-#define __pyx_kp_u_Strategy_warnings __pyx_string_tab[68]
-#define __pyx_n_u_Symbol __pyx_string_tab[69]
-#define __pyx_kp_u_Synthetic_preview __pyx_string_tab[70]
-#define __pyx_n_u_SystemExit __pyx_string_tab[71]
-#define __pyx_kp_u_The_controls_share_this_run_s_ca __pyx_string_tab[72]
-#define __pyx_kp_u_The_holdout_carries_positions_fo __pyx_string_tab[73]
-#define __pyx_n_u_Timestamp __pyx_string_tab[74]
-#define __pyx_kp_u_Trade_Diagnostics __pyx_string_tab[75]
-#define __pyx_kp_u_Trading_costs __pyx_string_tab[76]
-#define __pyx_n_u_UnicodeError __pyx_string_tab[77]
-#define __pyx_kp_u_Untitled_strategy __pyx_string_tab[78]
-#define __pyx_n_u_ValueError __pyx_string_tab[79]
-#define __pyx_kp_u_Y_m_d __pyx_string_tab[80]
-#define __pyx_kp_u__2 __pyx_string_tab[81]
-#define __pyx_kp_u__3 __pyx_string_tab[82]
-#define __pyx_kp_u__4 __pyx_string_tab[83]
-#define __pyx_kp_u__5 __pyx_string_tab[84]
-#define __pyx_kp_u__6 __pyx_string_tab[85]
-#define __pyx_kp_u__7 __pyx_string_tab[86]
-#define __pyx_kp_u__8 __pyx_string_tab[87]
-#define __pyx_n_u__9 __pyx_string_tab[88]
-#define __pyx_n_u_active __pyx_string_tab[89]
-#define __pyx_n_u_allow_nan __pyx_string_tab[90]
-#define __pyx_kp_u_application_zip __pyx_string_tab[91]
-#define __pyx_n_u_asyncio_coroutines __pyx_string_tab[92]
-#define __pyx_n_u_available __pyx_string_tab[93]
-#define __pyx_kp_u_backtest __pyx_string_tab[94]
-#define __pyx_n_u_bars __pyx_string_tab[95]
-#define __pyx_kp_u_bars_Holdout_starts __pyx_string_tab[96]
-#define __pyx_n_u_between __pyx_string_tab[97]
-#define __pyx_n_u_bottom __pyx_string_tab[98]
-#define __pyx_n_u_button __pyx_string_tab[99]
-#define __pyx_n_u_capital __pyx_string_tab[100]
-#define __pyx_n_u_caption __pyx_string_tab[101]
-#define __pyx_n_u_catch_warnings __pyx_string_tab[102]
-#define __pyx_n_u_caught __pyx_string_tab[103]
-#define __pyx_n_u_ceil __pyx_string_tab[104]
-#define __pyx_n_u_chart_col __pyx_string_tab[105]
-#define __pyx_n_u_checkbox __pyx_string_tab[106]
-#define __pyx_n_u_class_getitem __pyx_string_tab[107]
-#define __pyx_n_u_cline_in_traceback __pyx_string_tab[108]
-#define __pyx_n_u_code __pyx_string_tab[109]
-#define __pyx_n_u_code_column __pyx_string_tab[110]
-#define __pyx_n_u_column __pyx_string_tab[111]
-#define __pyx_n_u_columns __pyx_string_tab[112]
-#define __pyx_n_u_compare_runs __pyx_string_tab[113]
-#define __pyx_n_u_comparison_tab __pyx_string_tab[114]
-#define __pyx_n_u_config __pyx_string_tab[115]
-#define __pyx_kp_u_controls __pyx_string_tab[116]
-#define __pyx_n_u_csv __pyx_string_tab[117]
-#define __pyx_n_u_current __pyx_string_tab[118]
-#define __pyx_kp_u_d __pyx_string_tab[119]
-#define __pyx_kp_u_d_b_Y __pyx_string_tab[120]
-#define __pyx_n_u_data_hash __pyx_string_tab[121]
-#define __pyx_n_u_dataframe __pyx_string_tab[122]
-#define __pyx_n_u_dataset __pyx_string_tab[123]
-#define __pyx_n_u_dataset_controls __pyx_string_tab[124]
-#define __pyx_n_u_date __pyx_string_tab[125]
-#define __pyx_n_u_date_end __pyx_string_tab[126]
-#define __pyx_n_u_date_input __pyx_string_tab[127]
-#define __pyx_n_u_date_start __pyx_string_tab[128]
-#define __pyx_kp_u_dates __pyx_string_tab[129]
-#define __pyx_n_u_datetime __pyx_string_tab[130]
-#define __pyx_n_u_delay __pyx_string_tab[131]
-#define __pyx_n_u_demo __pyx_string_tab[132]
-#define __pyx_n_u_diagnostics_tab __pyx_string_tab[133]
-#define __pyx_n_u_dict __pyx_string_tab[134]
-#define __pyx_kp_u_dict_None __pyx_string_tab[135]
-#define __pyx_kp_u_disable __pyx_string_tab[136]
-#define __pyx_n_u_disabled __pyx_string_tab[137]
-#define __pyx_n_u_download __pyx_string_tab[138]
-#define __pyx_n_u_download_button __pyx_string_tab[139]
-#define __pyx_n_u_drop __pyx_string_tab[140]
-#define __pyx_n_u_dumps __pyx_string_tab[141]
-#define __pyx_kp_u_enable __pyx_string_tab[142]
-#define __pyx_n_u_end __pyx_string_tab[143]
-#define __pyx_n_u_enter __pyx_string_tab[144]
-#define __pyx_kp_u_equity __pyx_string_tab[145]
-#define __pyx_n_u_equity_chart __pyx_string_tab[146]
-#define __pyx_n_u_error __pyx_string_tab[147]
-#define __pyx_n_u_example __pyx_string_tab[148]
-#define __pyx_n_u_example_data __pyx_string_tab[149]
-#define __pyx_n_u_execute __pyx_string_tab[150]
-#define __pyx_n_u_exit __pyx_string_tab[151]
-#define __pyx_n_u_expander __pyx_string_tab[152]
-#define __pyx_n_u_export __pyx_string_tab[153]
-#define __pyx_n_u_fee __pyx_string_tab[154]
-#define __pyx_n_u_fee_column __pyx_string_tab[155]
-#define __pyx_n_u_file_name __pyx_string_tab[156]
-#define __pyx_n_u_file_uploader __pyx_string_tab[157]
-#define __pyx_n_u_first __pyx_string_tab[158]
-#define __pyx_n_u_format __pyx_string_tab[159]
-#define __pyx_n_u_format_exc __pyx_string_tab[160]
-#define __pyx_n_u_format_func __pyx_string_tab[161]
-#define __pyx_n_u_format_metric __pyx_string_tab[162]
-#define __pyx_n_u_full __pyx_string_tab[163]
-#define __pyx_n_u_func __pyx_string_tab[164]
-#define __pyx_n_u_gaps __pyx_string_tab[165]
-#define __pyx_kp_u_gc __pyx_string_tab[166]
-#define __pyx_n_u_getitem __pyx_string_tab[167]
-#define __pyx_n_u_getvalue __pyx_string_tab[168]
-#define __pyx_n_u_header __pyx_string_tab[169]
-#define __pyx_n_u_height __pyx_string_tab[170]
-#define __pyx_n_u_help __pyx_string_tab[171]
-#define __pyx_n_u_hide_index __pyx_string_tab[172]
-#define __pyx_n_u_history __pyx_string_tab[173]
-#define __pyx_n_u_holdout __pyx_string_tab[174]
-#define __pyx_n_u_holdout_bars __pyx_string_tab[175]
-#define __pyx_n_u_holdout_index __pyx_string_tab[176]
-#define __pyx_n_u_holdout_start __pyx_string_tab[177]
-#define __pyx_n_u_id __pyx_string_tab[178]
-#define __pyx_n_u_ignore __pyx_string_tab[179]
-#define __pyx_n_u_iloc __pyx_string_tab[180]
-#define __pyx_n_u_imported_data __pyx_string_tab[181]
-#define __pyx_n_u_indent __pyx_string_tab[182]
-#define __pyx_n_u_info __pyx_string_tab[183]
-#define __pyx_n_u_initializing __pyx_string_tab[184]
-#define __pyx_n_u_is_coroutine __pyx_string_tab[185]
-#define __pyx_kp_u_isenabled __pyx_string_tab[186]
-#define __pyx_n_u_json __pyx_string_tab[187]
-#define __pyx_n_u_key __pyx_string_tab[188]
-#define __pyx_n_u_lambda __pyx_string_tab[189]
-#define __pyx_n_u_last __pyx_string_tab[190]
-#define __pyx_n_u_list_runs __pyx_string_tab[191]
-#define __pyx_n_u_load __pyx_string_tab[192]
-#define __pyx_n_u_loads __pyx_string_tab[193]
-#define __pyx_n_u_loc __pyx_string_tab[194]
-#define __pyx_n_u_main __pyx_string_tab[195]
-#define __pyx_n_u_make_run __pyx_string_tab[196]
-#define __pyx_n_u_math __pyx_string_tab[197]
-#define __pyx_n_u_max_chars __pyx_string_tab[198]
-#define __pyx_n_u_max_drawdown __pyx_string_tab[199]
-#define __pyx_n_u_max_value __pyx_string_tab[200]
-#define __pyx_n_u_message __pyx_string_tab[201]
-#define __pyx_n_u_metric __pyx_string_tab[202]
-#define __pyx_n_u_metric_table __pyx_string_tab[203]
-#define __pyx_n_u_mime __pyx_string_tab[204]
-#define __pyx_n_u_min_value __pyx_string_tab[205]
-#define __pyx_n_u_module __pyx_string_tab[206]
-#define __pyx_n_u_name __pyx_string_tab[207]
-#define __pyx_n_u_name_2 __pyx_string_tab[208]
-#define __pyx_n_u_names __pyx_string_tab[209]
-#define __pyx_n_u_net_return __pyx_string_tab[210]
-#define __pyx_n_u_number_input __pyx_string_tab[211]
-#define __pyx_n_u_on_change __pyx_string_tab[212]
-#define __pyx_n_u_on_click __pyx_string_tab[213]
-#define __pyx_n_u_open __pyx_string_tab[214]
-#define __pyx_n_u_options __pyx_string_tab[215]
-#define __pyx_n_u_overview __pyx_string_tab[216]
-#define __pyx_n_u_pandas __pyx_string_tab[217]
-#define __pyx_n_u_params __pyx_string_tab[218]
-#define __pyx_n_u_params_column __pyx_string_tab[219]
-#define __pyx_n_u_params_text __pyx_string_tab[220]
-#define __pyx_n_u_pd __pyx_string_tab[221]
-#define __pyx_kp_u_pd_DataFrame __pyx_string_tab[222]
-#define __pyx_n_u_pending_run __pyx_string_tab[223]
-#define __pyx_n_u_performance __pyx_string_tab[224]
-#define __pyx_n_u_plotly_chart __pyx_string_tab[225]
-#define __pyx_n_u_pop __pyx_string_tab[226]
-#define __pyx_n_u_preview __pyx_string_tab[227]
-#define __pyx_n_u_primary __pyx_string_tab[228]
-#define __pyx_n_u_qualname __pyx_string_tab[229]
-#define __pyx_n_u_record __pyx_string_tab[230]
-#define __pyx_n_u_repeated __pyx_string_tab[231]
-#define __pyx_n_u_rerun __pyx_string_tab[232]
-#define __pyx_n_u_reset_index __pyx_string_tab[233]
-#define __pyx_n_u_result __pyx_string_tab[234]
-#define __pyx_n_u_results_tab __pyx_string_tab[235]
-#define __pyx_n_u_return __pyx_string_tab[236]
-#define __pyx_kp_u_risk __pyx_string_tab[237]
-#define __pyx_n_u_risk_chart __pyx_string_tab[238]
-#define __pyx_n_u_risk_col __pyx_string_tab[239]
-#define __pyx_n_u_run __pyx_string_tab[240]
-#define __pyx_n_u_run_history __pyx_string_tab[241]
-#define __pyx_n_u_run_id __pyx_string_tab[242]
-#define __pyx_n_u_save __pyx_string_tab[243]
-#define __pyx_n_u_saved_runs __pyx_string_tab[244]
-#define __pyx_n_u_selectbox __pyx_string_tab[245]
-#define __pyx_n_u_selected_dates __pyx_string_tab[246]
-#define __pyx_n_u_selection __pyx_string_tab[247]
-#define __pyx_n_u_session_state __pyx_string_tab[248]
-#define __pyx_n_u_set_name __pyx_string_tab[249]
-#define __pyx_n_u_settings __pyx_string_tab[250]
-#define __pyx_n_u_sha256 __pyx_string_tab[251]
-#define __pyx_n_u_show_trade_diagnostics __pyx_string_tab[252]
-#define __pyx_n_u_sidebar __pyx_string_tab[253]
-#define __pyx_n_u_single_controls __pyx_string_tab[254]
-#define __pyx_n_u_single_workbench __pyx_string_tab[255]
-#define __pyx_n_u_single_workbench_locals_lambda __pyx_string_tab[256]
-#define __pyx_n_u_slider __pyx_string_tab[257]
-#define __pyx_n_u_slip_column __pyx_string_tab[258]
-#define __pyx_n_u_slippage __pyx_string_tab[259]
-#define __pyx_n_u_snapshot __pyx_string_tab[260]
-#define __pyx_n_u_source __pyx_string_tab[261]
-#define __pyx_n_u_spec __pyx_string_tab[262]
-#define __pyx_n_u_spinner __pyx_string_tab[263]
-#define __pyx_n_u_st __pyx_string_tab[264]
-#define __pyx_n_u_start __pyx_string_tab[265]
-#define __pyx_n_u_step __pyx_string_tab[266]
-#define __pyx_n_u_stop __pyx_string_tab[267]
-#define __pyx_n_u_str __pyx_string_tab[268]
-#define __pyx_n_u_streamlit __pyx_string_tab[269]
-#define __pyx_n_u_stretch __pyx_string_tab[270]
-#define __pyx_n_u_strftime __pyx_string_tab[271]
-#define __pyx_n_u_strip __pyx_string_tab[272]
-#define __pyx_n_u_style __pyx_string_tab[273]
-#define __pyx_n_u_subheader __pyx_string_tab[274]
-#define __pyx_n_u_summary_tab __pyx_string_tab[275]
-#define __pyx_n_u_symbol __pyx_string_tab[276]
-#define __pyx_kp_u_symbol_2 __pyx_string_tab[277]
-#define __pyx_n_u_tabs __pyx_string_tab[278]
-#define __pyx_n_u_tail __pyx_string_tab[279]
-#define __pyx_n_u_test __pyx_string_tab[280]
-#define __pyx_n_u_text __pyx_string_tab[281]
-#define __pyx_n_u_text_area __pyx_string_tab[282]
-#define __pyx_n_u_text_input __pyx_string_tab[283]
-#define __pyx_n_u_theme __pyx_string_tab[284]
-#define __pyx_n_u_traceback __pyx_string_tab[285]
-#define __pyx_n_u_trade_inspector __pyx_string_tab[286]
-#define __pyx_n_u_trades_tab __pyx_string_tab[287]
-#define __pyx_kp_u_tuple_Dataset_None_pd_DataFrame __pyx_string_tab[288]
-#define __pyx_n_u_type __pyx_string_tab[289]
-#define __pyx_n_u_unique __pyx_string_tab[290]
-#define __pyx_n_u_upload __pyx_string_tab[291]
-#define __pyx_n_u_value __pyx_string_tab[292]
-#define __pyx_n_u_vertical_alignment __pyx_string_tab[293]
-#define __pyx_n_u_volume_percent __pyx_string_tab[294]
-#define __pyx_n_u_volume_share __pyx_string_tab[295]
-#define __pyx_n_u_warning __pyx_string_tab[296]
-#define __pyx_n_u_warnings __pyx_string_tab[297]
-#define __pyx_n_u_weekday_gaps __pyx_string_tab[298]
-#define __pyx_kp_u_weekdays_without_bars_including __pyx_string_tab[299]
-#define __pyx_n_u_width __pyx_string_tab[300]
-#define __pyx_n_u_workbench_data __pyx_string_tab[301]
-#define __pyx_n_u_workbench_engine __pyx_string_tab[302]
-#define __pyx_n_u_workbench_experiment __pyx_string_tab[303]
-#define __pyx_n_u_workbench_research_controls __pyx_string_tab[304]
-#define __pyx_n_u_workbench_storage __pyx_string_tab[305]
-#define __pyx_n_u_workbench_strategy __pyx_string_tab[306]
-#define __pyx_n_u_workbench_ui_charts __pyx_string_tab[307]
-#define __pyx_n_u_workbench_ui_comparisons __pyx_string_tab[308]
-#define __pyx_n_u_workbench_ui_shared __pyx_string_tab[309]
-#define __pyx_n_u_workbench_ui_single __pyx_string_tab[310]
-#define __pyx_kp_u_workbench_ui_single_pyx __pyx_string_tab[311]
-#define __pyx_n_u_workbench_ui_trades __pyx_string_tab[312]
-#define __pyx_n_u_zip __pyx_string_tab[313]
-#define __pyx_kp_u_zip_2 __pyx_string_tab[314]
+#define __pyx_n_u_Backtest __pyx_string_tab[2]
+#define __pyx_kp_u_Backtest_failed __pyx_string_tab[3]
+#define __pyx_kp_u_Backtest_setup __pyx_string_tab[4]
+#define __pyx_kp_u_Benchmark_return __pyx_string_tab[5]
+#define __pyx_kp_u_CSV_import_failed __pyx_string_tab[6]
+#define __pyx_kp_u_CSV_with_date_symbol_open_high_l __pyx_string_tab[7]
+#define __pyx_kp_u_Chart_trades __pyx_string_tab[8]
+#define __pyx_kp_u_Compare_runs __pyx_string_tab[9]
+#define __pyx_kp_u_Compare_with_executable_cash_and __pyx_string_tab[10]
+#define __pyx_n_u_DEFAULT_CAPITAL __pyx_string_tab[11]
+#define __pyx_n_u_DEFAULT_FEE_BPS __pyx_string_tab[12]
+#define __pyx_n_u_DEFAULT_HOLDOUT_SHARE __pyx_string_tab[13]
+#define __pyx_n_u_DEFAULT_SLIPPAGE_BPS __pyx_string_tab[14]
+#define __pyx_kp_u_Daily_bars __pyx_string_tab[15]
+#define __pyx_kp_u_Daily_strategy_research_backtest __pyx_string_tab[16]
+#define __pyx_kp_u_Data_preview __pyx_string_tab[17]
+#define __pyx_n_u_Dataset __pyx_string_tab[18]
+#define __pyx_kp_u_Date_range __pyx_string_tab[19]
+#define __pyx_n_u_Development __pyx_string_tab[20]
+#define __pyx_kp_u_Drawdown_exposure __pyx_string_tab[21]
+#define __pyx_n_u_ENGINE_VERSION __pyx_string_tab[22]
+#define __pyx_kp_u_Equity_vs_benchmark __pyx_string_tab[23]
+#define __pyx_kp_u_Error_details __pyx_string_tab[24]
+#define __pyx_n_u_Evaluation __pyx_string_tab[25]
+#define __pyx_kp_u_Execution_delay_sessions __pyx_string_tab[26]
+#define __pyx_n_u_Experiment __pyx_string_tab[27]
+#define __pyx_kp_u_Experiment_history __pyx_string_tab[28]
+#define __pyx_kp_u_Experiment_name __pyx_string_tab[29]
+#define __pyx_kp_u_Export_experiment __pyx_string_tab[30]
+#define __pyx_kp_u_Fee_bps __pyx_string_tab[31]
+#define __pyx_n_u_Fills __pyx_string_tab[32]
+#define __pyx_kp_u_Full_run __pyx_string_tab[33]
+#define __pyx_n_u_Holdout __pyx_string_tab[34]
+#define __pyx_kp_u_Holdout_share __pyx_string_tab[35]
+#define __pyx_kp_u_Leave_blank_for_unrestricted_fil __pyx_string_tab[36]
+#define __pyx_kp_u_Local_Python_on_bar_history_para __pyx_string_tab[37]
+#define __pyx_kp_u_Max_drawdown __pyx_string_tab[38]
+#define __pyx_kp_u_Max_fill_of_signal_day_volume __pyx_string_tab[39]
+#define __pyx_kp_u_Moving_average_crossover __pyx_string_tab[40]
+#define __pyx_kp_u_Net_return __pyx_string_tab[41]
+#define __pyx_n_u_None __pyx_string_tab[42]
+#define __pyx_kp_u_None __pyx_string_tab[43]
+#define __pyx_kp_u_One_session_is_the_next_open_aft __pyx_string_tab[44]
+#define __pyx_n_u_Overview __pyx_string_tab[45]
+#define __pyx_n_u_PLOT_CONFIG __pyx_string_tab[46]
+#define __pyx_kp_u_Parameters_JSON __pyx_string_tab[47]
+#define __pyx_kp_u_Parameters_must_be_a_JSON_object __pyx_string_tab[48]
+#define __pyx_kp_u_Performance_by_window __pyx_string_tab[49]
+#define __pyx_kp_u_Python_strategy __pyx_string_tab[50]
+#define __pyx_kp_u_Rerun_failed __pyx_string_tab[51]
+#define __pyx_kp_u_Rerun_snapshot __pyx_string_tab[52]
+#define __pyx_kp_u_Rerunning_saved_experiment __pyx_string_tab[53]
+#define __pyx_kp_u_Run_save_backtest __pyx_string_tab[54]
+#define __pyx_kp_u_Run_the_saved_code_and_bars_with __pyx_string_tab[55]
+#define __pyx_kp_u_Running_backtest __pyx_string_tab[56]
+#define __pyx_n_u_STARTER_CODE __pyx_string_tab[57]
+#define __pyx_n_u_STARTER_PARAMETERS __pyx_string_tab[58]
+#define __pyx_kp_u_Sample_preview __pyx_string_tab[59]
+#define __pyx_kp_u_Saved_experiment __pyx_string_tab[60]
+#define __pyx_kp_u_Select_a_date_range_with_2_to_10 __pyx_string_tab[61]
+#define __pyx_kp_u_Select_an_end_date __pyx_string_tab[62]
+#define __pyx_n_u_Settings __pyx_string_tab[63]
+#define __pyx_kp_u_Shading_marks_the_chronological __pyx_string_tab[64]
+#define __pyx_kp_u_Sharpe_ratio __pyx_string_tab[65]
+#define __pyx_kp_u_Signals_are_evaluated_at_the_clo __pyx_string_tab[66]
+#define __pyx_kp_u_Slip_bps __pyx_string_tab[67]
+#define __pyx_kp_u_Starting_capital __pyx_string_tab[68]
+#define __pyx_kp_u_Strategy_editor __pyx_string_tab[69]
+#define __pyx_kp_u_Strategy_warnings __pyx_string_tab[70]
+#define __pyx_n_u_Symbol __pyx_string_tab[71]
+#define __pyx_kp_u_Synthetic_preview __pyx_string_tab[72]
+#define __pyx_n_u_SystemExit __pyx_string_tab[73]
+#define __pyx_kp_u_The_controls_share_this_run_s_ca __pyx_string_tab[74]
+#define __pyx_kp_u_The_holdout_carries_positions_fo __pyx_string_tab[75]
+#define __pyx_n_u_Timestamp __pyx_string_tab[76]
+#define __pyx_kp_u_Trade_Diagnostics __pyx_string_tab[77]
+#define __pyx_kp_u_Trading_costs __pyx_string_tab[78]
+#define __pyx_n_u_UnicodeError __pyx_string_tab[79]
+#define __pyx_kp_u_Untitled_strategy __pyx_string_tab[80]
+#define __pyx_n_u_ValueError __pyx_string_tab[81]
+#define __pyx_kp_u_Walk_forward __pyx_string_tab[82]
+#define __pyx_kp_u_Y_m_d __pyx_string_tab[83]
+#define __pyx_kp_u__2 __pyx_string_tab[84]
+#define __pyx_kp_u__3 __pyx_string_tab[85]
+#define __pyx_kp_u__4 __pyx_string_tab[86]
+#define __pyx_kp_u__5 __pyx_string_tab[87]
+#define __pyx_kp_u__6 __pyx_string_tab[88]
+#define __pyx_kp_u__7 __pyx_string_tab[89]
+#define __pyx_kp_u__8 __pyx_string_tab[90]
+#define __pyx_n_u__9 __pyx_string_tab[91]
+#define __pyx_n_u_active __pyx_string_tab[92]
+#define __pyx_n_u_allow_nan __pyx_string_tab[93]
+#define __pyx_kp_u_application_zip __pyx_string_tab[94]
+#define __pyx_n_u_asyncio_coroutines __pyx_string_tab[95]
+#define __pyx_n_u_available __pyx_string_tab[96]
+#define __pyx_kp_u_backtest __pyx_string_tab[97]
+#define __pyx_n_u_bars __pyx_string_tab[98]
+#define __pyx_kp_u_bars_Holdout_starts __pyx_string_tab[99]
+#define __pyx_n_u_between __pyx_string_tab[100]
+#define __pyx_n_u_bottom __pyx_string_tab[101]
+#define __pyx_n_u_button __pyx_string_tab[102]
+#define __pyx_n_u_capital __pyx_string_tab[103]
+#define __pyx_n_u_caption __pyx_string_tab[104]
+#define __pyx_n_u_catch_warnings __pyx_string_tab[105]
+#define __pyx_n_u_caught __pyx_string_tab[106]
+#define __pyx_n_u_ceil __pyx_string_tab[107]
+#define __pyx_n_u_chart_col __pyx_string_tab[108]
+#define __pyx_n_u_checkbox __pyx_string_tab[109]
+#define __pyx_n_u_class_getitem __pyx_string_tab[110]
+#define __pyx_n_u_cline_in_traceback __pyx_string_tab[111]
+#define __pyx_n_u_code __pyx_string_tab[112]
+#define __pyx_n_u_code_column __pyx_string_tab[113]
+#define __pyx_n_u_column __pyx_string_tab[114]
+#define __pyx_n_u_columns __pyx_string_tab[115]
+#define __pyx_n_u_compare_runs __pyx_string_tab[116]
+#define __pyx_n_u_comparison_tab __pyx_string_tab[117]
+#define __pyx_n_u_config __pyx_string_tab[118]
+#define __pyx_kp_u_controls __pyx_string_tab[119]
+#define __pyx_n_u_csv __pyx_string_tab[120]
+#define __pyx_n_u_current __pyx_string_tab[121]
+#define __pyx_kp_u_d __pyx_string_tab[122]
+#define __pyx_kp_u_d_b_Y __pyx_string_tab[123]
+#define __pyx_kp_u_daily_bars_in_the_selected_rang __pyx_string_tab[124]
+#define __pyx_n_u_data_hash __pyx_string_tab[125]
+#define __pyx_n_u_dataframe __pyx_string_tab[126]
+#define __pyx_n_u_dataset __pyx_string_tab[127]
+#define __pyx_n_u_dataset_controls __pyx_string_tab[128]
+#define __pyx_n_u_date __pyx_string_tab[129]
+#define __pyx_n_u_date_end __pyx_string_tab[130]
+#define __pyx_n_u_date_input __pyx_string_tab[131]
+#define __pyx_n_u_date_start __pyx_string_tab[132]
+#define __pyx_kp_u_dates __pyx_string_tab[133]
+#define __pyx_n_u_datetime __pyx_string_tab[134]
+#define __pyx_n_u_delay __pyx_string_tab[135]
+#define __pyx_n_u_demo __pyx_string_tab[136]
+#define __pyx_n_u_diagnostics_tab __pyx_string_tab[137]
+#define __pyx_n_u_dict __pyx_string_tab[138]
+#define __pyx_kp_u_dict_None __pyx_string_tab[139]
+#define __pyx_kp_u_disable __pyx_string_tab[140]
+#define __pyx_n_u_disabled __pyx_string_tab[141]
+#define __pyx_n_u_download __pyx_string_tab[142]
+#define __pyx_n_u_download_button __pyx_string_tab[143]
+#define __pyx_n_u_drop __pyx_string_tab[144]
+#define __pyx_n_u_dumps __pyx_string_tab[145]
+#define __pyx_kp_u_enable __pyx_string_tab[146]
+#define __pyx_n_u_end __pyx_string_tab[147]
+#define __pyx_n_u_enter __pyx_string_tab[148]
+#define __pyx_kp_u_equity __pyx_string_tab[149]
+#define __pyx_n_u_equity_chart __pyx_string_tab[150]
+#define __pyx_n_u_error __pyx_string_tab[151]
+#define __pyx_n_u_example __pyx_string_tab[152]
+#define __pyx_n_u_example_data __pyx_string_tab[153]
+#define __pyx_n_u_execute __pyx_string_tab[154]
+#define __pyx_n_u_exit __pyx_string_tab[155]
+#define __pyx_n_u_expander __pyx_string_tab[156]
+#define __pyx_n_u_export __pyx_string_tab[157]
+#define __pyx_n_u_fee __pyx_string_tab[158]
+#define __pyx_n_u_fee_column __pyx_string_tab[159]
+#define __pyx_n_u_file_name __pyx_string_tab[160]
+#define __pyx_n_u_file_uploader __pyx_string_tab[161]
+#define __pyx_n_u_first __pyx_string_tab[162]
+#define __pyx_n_u_format __pyx_string_tab[163]
+#define __pyx_n_u_format_exc __pyx_string_tab[164]
+#define __pyx_n_u_format_func __pyx_string_tab[165]
+#define __pyx_n_u_format_metric __pyx_string_tab[166]
+#define __pyx_n_u_full __pyx_string_tab[167]
+#define __pyx_n_u_func __pyx_string_tab[168]
+#define __pyx_n_u_gaps __pyx_string_tab[169]
+#define __pyx_kp_u_gc __pyx_string_tab[170]
+#define __pyx_n_u_getitem __pyx_string_tab[171]
+#define __pyx_n_u_getvalue __pyx_string_tab[172]
+#define __pyx_n_u_header __pyx_string_tab[173]
+#define __pyx_n_u_height __pyx_string_tab[174]
+#define __pyx_n_u_help __pyx_string_tab[175]
+#define __pyx_n_u_hide_index __pyx_string_tab[176]
+#define __pyx_n_u_history __pyx_string_tab[177]
+#define __pyx_n_u_holdout __pyx_string_tab[178]
+#define __pyx_n_u_holdout_bars __pyx_string_tab[179]
+#define __pyx_n_u_holdout_index __pyx_string_tab[180]
+#define __pyx_n_u_holdout_start __pyx_string_tab[181]
+#define __pyx_n_u_id __pyx_string_tab[182]
+#define __pyx_n_u_ignore __pyx_string_tab[183]
+#define __pyx_n_u_iloc __pyx_string_tab[184]
+#define __pyx_n_u_imported_data __pyx_string_tab[185]
+#define __pyx_n_u_indent __pyx_string_tab[186]
+#define __pyx_n_u_info __pyx_string_tab[187]
+#define __pyx_n_u_initializing __pyx_string_tab[188]
+#define __pyx_n_u_is_coroutine __pyx_string_tab[189]
+#define __pyx_kp_u_isenabled __pyx_string_tab[190]
+#define __pyx_n_u_json __pyx_string_tab[191]
+#define __pyx_n_u_key __pyx_string_tab[192]
+#define __pyx_n_u_lambda __pyx_string_tab[193]
+#define __pyx_n_u_last __pyx_string_tab[194]
+#define __pyx_n_u_list_runs __pyx_string_tab[195]
+#define __pyx_n_u_load __pyx_string_tab[196]
+#define __pyx_n_u_loads __pyx_string_tab[197]
+#define __pyx_n_u_loc __pyx_string_tab[198]
+#define __pyx_n_u_main __pyx_string_tab[199]
+#define __pyx_n_u_make_run __pyx_string_tab[200]
+#define __pyx_n_u_math __pyx_string_tab[201]
+#define __pyx_n_u_max_chars __pyx_string_tab[202]
+#define __pyx_n_u_max_drawdown __pyx_string_tab[203]
+#define __pyx_n_u_max_value __pyx_string_tab[204]
+#define __pyx_n_u_message __pyx_string_tab[205]
+#define __pyx_n_u_metric __pyx_string_tab[206]
+#define __pyx_n_u_metric_table __pyx_string_tab[207]
+#define __pyx_n_u_mime __pyx_string_tab[208]
+#define __pyx_n_u_min_value __pyx_string_tab[209]
+#define __pyx_n_u_module __pyx_string_tab[210]
+#define __pyx_n_u_name __pyx_string_tab[211]
+#define __pyx_n_u_name_2 __pyx_string_tab[212]
+#define __pyx_n_u_names __pyx_string_tab[213]
+#define __pyx_n_u_net_return __pyx_string_tab[214]
+#define __pyx_n_u_number_input __pyx_string_tab[215]
+#define __pyx_n_u_on_change __pyx_string_tab[216]
+#define __pyx_n_u_on_click __pyx_string_tab[217]
+#define __pyx_n_u_open __pyx_string_tab[218]
+#define __pyx_n_u_options __pyx_string_tab[219]
+#define __pyx_n_u_overview __pyx_string_tab[220]
+#define __pyx_n_u_pandas __pyx_string_tab[221]
+#define __pyx_n_u_params __pyx_string_tab[222]
+#define __pyx_n_u_params_column __pyx_string_tab[223]
+#define __pyx_n_u_params_text __pyx_string_tab[224]
+#define __pyx_n_u_pd __pyx_string_tab[225]
+#define __pyx_kp_u_pd_DataFrame __pyx_string_tab[226]
+#define __pyx_n_u_pending_run __pyx_string_tab[227]
+#define __pyx_n_u_performance __pyx_string_tab[228]
+#define __pyx_n_u_plotly_chart __pyx_string_tab[229]
+#define __pyx_n_u_pop __pyx_string_tab[230]
+#define __pyx_n_u_preview __pyx_string_tab[231]
+#define __pyx_n_u_primary __pyx_string_tab[232]
+#define __pyx_n_u_qualname __pyx_string_tab[233]
+#define __pyx_n_u_radio __pyx_string_tab[234]
+#define __pyx_n_u_record __pyx_string_tab[235]
+#define __pyx_n_u_repeated __pyx_string_tab[236]
+#define __pyx_n_u_rerun __pyx_string_tab[237]
+#define __pyx_n_u_reset_index __pyx_string_tab[238]
+#define __pyx_n_u_result __pyx_string_tab[239]
+#define __pyx_n_u_results_tab __pyx_string_tab[240]
+#define __pyx_n_u_return __pyx_string_tab[241]
+#define __pyx_kp_u_risk __pyx_string_tab[242]
+#define __pyx_n_u_risk_chart __pyx_string_tab[243]
+#define __pyx_n_u_risk_col __pyx_string_tab[244]
+#define __pyx_n_u_run __pyx_string_tab[245]
+#define __pyx_n_u_run_history __pyx_string_tab[246]
+#define __pyx_n_u_run_id __pyx_string_tab[247]
+#define __pyx_n_u_save __pyx_string_tab[248]
+#define __pyx_n_u_saved_runs __pyx_string_tab[249]
+#define __pyx_n_u_selectbox __pyx_string_tab[250]
+#define __pyx_n_u_selected_dates __pyx_string_tab[251]
+#define __pyx_n_u_selection __pyx_string_tab[252]
+#define __pyx_n_u_session_state __pyx_string_tab[253]
+#define __pyx_n_u_set_name __pyx_string_tab[254]
+#define __pyx_n_u_settings __pyx_string_tab[255]
+#define __pyx_n_u_sha256 __pyx_string_tab[256]
+#define __pyx_n_u_show_trade_diagnostics __pyx_string_tab[257]
+#define __pyx_n_u_sidebar __pyx_string_tab[258]
+#define __pyx_n_u_single_controls __pyx_string_tab[259]
+#define __pyx_n_u_single_workbench __pyx_string_tab[260]
+#define __pyx_n_u_single_workbench_locals_lambda __pyx_string_tab[261]
+#define __pyx_n_u_slider __pyx_string_tab[262]
+#define __pyx_n_u_slip_column __pyx_string_tab[263]
+#define __pyx_n_u_slippage __pyx_string_tab[264]
+#define __pyx_n_u_snapshot __pyx_string_tab[265]
+#define __pyx_n_u_source __pyx_string_tab[266]
+#define __pyx_n_u_spec __pyx_string_tab[267]
+#define __pyx_n_u_spinner __pyx_string_tab[268]
+#define __pyx_n_u_st __pyx_string_tab[269]
+#define __pyx_n_u_start __pyx_string_tab[270]
+#define __pyx_n_u_step __pyx_string_tab[271]
+#define __pyx_n_u_stop __pyx_string_tab[272]
+#define __pyx_n_u_str __pyx_string_tab[273]
+#define __pyx_n_u_streamlit __pyx_string_tab[274]
+#define __pyx_n_u_stretch __pyx_string_tab[275]
+#define __pyx_n_u_strftime __pyx_string_tab[276]
+#define __pyx_n_u_strip __pyx_string_tab[277]
+#define __pyx_n_u_style __pyx_string_tab[278]
+#define __pyx_n_u_subheader __pyx_string_tab[279]
+#define __pyx_n_u_summary_tab __pyx_string_tab[280]
+#define __pyx_n_u_symbol __pyx_string_tab[281]
+#define __pyx_kp_u_symbol_2 __pyx_string_tab[282]
+#define __pyx_n_u_tabs __pyx_string_tab[283]
+#define __pyx_n_u_tail __pyx_string_tab[284]
+#define __pyx_n_u_test __pyx_string_tab[285]
+#define __pyx_n_u_text __pyx_string_tab[286]
+#define __pyx_n_u_text_area __pyx_string_tab[287]
+#define __pyx_n_u_text_input __pyx_string_tab[288]
+#define __pyx_n_u_theme __pyx_string_tab[289]
+#define __pyx_n_u_traceback __pyx_string_tab[290]
+#define __pyx_n_u_trade_inspector __pyx_string_tab[291]
+#define __pyx_n_u_trades_tab __pyx_string_tab[292]
+#define __pyx_kp_u_tuple_Dataset_None_pd_DataFrame __pyx_string_tab[293]
+#define __pyx_n_u_type __pyx_string_tab[294]
+#define __pyx_n_u_unique __pyx_string_tab[295]
+#define __pyx_n_u_upload __pyx_string_tab[296]
+#define __pyx_n_u_value __pyx_string_tab[297]
+#define __pyx_n_u_vertical_alignment __pyx_string_tab[298]
+#define __pyx_n_u_volume_percent __pyx_string_tab[299]
+#define __pyx_n_u_volume_share __pyx_string_tab[300]
+#define __pyx_n_u_walk_forward __pyx_string_tab[301]
+#define __pyx_n_u_walk_forward_view __pyx_string_tab[302]
+#define __pyx_n_u_warning __pyx_string_tab[303]
+#define __pyx_n_u_warnings __pyx_string_tab[304]
+#define __pyx_n_u_weekday_gaps __pyx_string_tab[305]
+#define __pyx_kp_u_weekdays_without_bars_including __pyx_string_tab[306]
+#define __pyx_n_u_width __pyx_string_tab[307]
+#define __pyx_n_u_workbench_data __pyx_string_tab[308]
+#define __pyx_n_u_workbench_engine __pyx_string_tab[309]
+#define __pyx_n_u_workbench_experiment __pyx_string_tab[310]
+#define __pyx_n_u_workbench_research_controls __pyx_string_tab[311]
+#define __pyx_n_u_workbench_storage __pyx_string_tab[312]
+#define __pyx_n_u_workbench_strategy __pyx_string_tab[313]
+#define __pyx_n_u_workbench_ui_charts __pyx_string_tab[314]
+#define __pyx_n_u_workbench_ui_comparisons __pyx_string_tab[315]
+#define __pyx_n_u_workbench_ui_shared __pyx_string_tab[316]
+#define __pyx_n_u_workbench_ui_single __pyx_string_tab[317]
+#define __pyx_kp_u_workbench_ui_single_pyx __pyx_string_tab[318]
+#define __pyx_n_u_workbench_ui_trades __pyx_string_tab[319]
+#define __pyx_n_u_workbench_ui_walk_forward __pyx_string_tab[320]
+#define __pyx_n_u_workflow __pyx_string_tab[321]
+#define __pyx_n_u_zip __pyx_string_tab[322]
+#define __pyx_kp_u_zip_2 __pyx_string_tab[323]
 /* #### Code section: module_state_clear ### */
 #if CYTHON_USE_MODULE_STATE
 static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
@@ -3174,12 +3211,13 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   for (int i=0; i<3; ++i) { Py_CLEAR(clear_module_state->__pyx_slice[i]); }
   for (int i=0; i<2; ++i) { Py_CLEAR(clear_module_state->__pyx_tuple[i]); }
   for (int i=0; i<5; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<315; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<324; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
   Py_CLEAR(clear_module_state->__pyx_float_0_0);
   Py_CLEAR(clear_module_state->__pyx_float_1_0);
   Py_CLEAR(clear_module_state->__pyx_float_1_65);
   Py_CLEAR(clear_module_state->__pyx_float_100_0);
   Py_CLEAR(clear_module_state->__pyx_float_1000_0);
+  Py_CLEAR(clear_module_state->__pyx_int_0);
   Py_CLEAR(clear_module_state->__pyx_int_1);
   Py_CLEAR(clear_module_state->__pyx_int_2);
   Py_CLEAR(clear_module_state->__pyx_int_3);
@@ -3215,12 +3253,13 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   for (int i=0; i<3; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_slice[i]); }
   for (int i=0; i<2; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_tuple[i]); }
   for (int i=0; i<5; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<315; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<324; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_float_0_0);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_float_1_0);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_float_1_65);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_float_100_0);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_float_1000_0);
+  __Pyx_VISIT_CONST(traverse_module_state->__pyx_int_0);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_int_1);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_int_2);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_int_3);
@@ -3236,7 +3275,7 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
 #endif
 /* #### Code section: module_code ### */
 
-/* "workbench/ui/single.pyx":24
+/* "workbench/ui/single.pyx":25
  * 
  * 
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,             # <<<<<<<<<<<<<<
@@ -3289,40 +3328,40 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_name,&__pyx_mstate_global->__pyx_n_u_dataset,&__pyx_mstate_global->__pyx_n_u_bars,&__pyx_mstate_global->__pyx_n_u_code,&__pyx_mstate_global->__pyx_n_u_params,&__pyx_mstate_global->__pyx_n_u_settings,&__pyx_mstate_global->__pyx_n_u_selection,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 24, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 25, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  6:
         values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 24, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 25, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  5:
         values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 24, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 25, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 24, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 25, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 24, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 25, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 24, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 25, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 24, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 25, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "make_run", 0) < 0) __PYX_ERR(0, 24, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "make_run", 0) < 0) __PYX_ERR(0, 25, __pyx_L3_error)
 
-      /* "workbench/ui/single.pyx":25
+      /* "workbench/ui/single.pyx":26
  * 
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,
  *              params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:             # <<<<<<<<<<<<<<
@@ -3331,23 +3370,23 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 */
       if (!values[6]) values[6] = __Pyx_NewRef(((PyObject *)Py_None));
       for (Py_ssize_t i = __pyx_nargs; i < 6; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("make_run", 1, 6, 6, i); __PYX_ERR(0, 24, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("make_run", 1, 6, 6, i); __PYX_ERR(0, 25, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 6)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 24, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 25, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 24, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 25, __pyx_L3_error)
       values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 24, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 25, __pyx_L3_error)
       values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 24, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 25, __pyx_L3_error)
       values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 24, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 25, __pyx_L3_error)
       values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 24, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 25, __pyx_L3_error)
       if (!values[6]) values[6] = __Pyx_NewRef(((PyObject *)Py_None));
     }
     __pyx_v_name = values[0];
@@ -3360,7 +3399,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("make_run", 1, 6, 6, __pyx_nargs); __PYX_ERR(0, 24, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("make_run", 1, 6, 6, __pyx_nargs); __PYX_ERR(0, 25, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3373,7 +3412,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __pyx_L4_argument_unpacking_done:;
   __pyx_r = __pyx_pf_9workbench_2ui_6single_make_run(__pyx_self, __pyx_v_name, __pyx_v_dataset, __pyx_v_bars, __pyx_v_code, __pyx_v_params, __pyx_v_settings, __pyx_v_selection);
 
-  /* "workbench/ui/single.pyx":24
+  /* "workbench/ui/single.pyx":25
  * 
  * 
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,             # <<<<<<<<<<<<<<
@@ -3416,7 +3455,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("make_run", 0);
 
-  /* "workbench/ui/single.pyx":26
+  /* "workbench/ui/single.pyx":27
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,
  *              params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:
  *     with warnings.catch_warnings(record=True) as caught:             # <<<<<<<<<<<<<<
@@ -3425,9 +3464,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
 */
   /*with:*/ {
     __pyx_t_2 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_warnings); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 26, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_warnings); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 27, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_catch_warnings); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 26, __pyx_L1_error)
+    __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_catch_warnings); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 27, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_4);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_t_5 = 1;
@@ -3444,20 +3483,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
     #endif
     {
       PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_2, NULL};
-      __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 26, __pyx_L1_error)
+      __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 27, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
-      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_record, Py_True, __pyx_t_3, __pyx_callargs+1, 0) < 0) __PYX_ERR(0, 26, __pyx_L1_error)
+      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_record, Py_True, __pyx_t_3, __pyx_callargs+1, 0) < 0) __PYX_ERR(0, 27, __pyx_L1_error)
       __pyx_t_1 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_4, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
       __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 26, __pyx_L1_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 27, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
-    __pyx_t_6 = __Pyx_PyObject_LookupSpecial(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 26, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyObject_LookupSpecial(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 27, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __pyx_t_3 = NULL;
-    __pyx_t_2 = __Pyx_PyObject_LookupSpecial(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 26, __pyx_L3_error)
+    __pyx_t_2 = __Pyx_PyObject_LookupSpecial(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 27, __pyx_L3_error)
     __Pyx_GOTREF(__pyx_t_2);
     __pyx_t_5 = 1;
     #if CYTHON_UNPACK_METHODS
@@ -3476,7 +3515,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
       __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 26, __pyx_L3_error)
+      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 27, __pyx_L3_error)
       __Pyx_GOTREF(__pyx_t_4);
     }
     __pyx_t_2 = __pyx_t_4;
@@ -3494,7 +3533,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
           __pyx_v_caught = __pyx_t_2;
           __pyx_t_2 = 0;
 
-          /* "workbench/ui/single.pyx":27
+          /* "workbench/ui/single.pyx":28
  *              params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:
  *     with warnings.catch_warnings(record=True) as caught:
  *         run = execute(name, dataset, bars, code, params, settings, selection=selection)             # <<<<<<<<<<<<<<
@@ -3502,7 +3541,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
  *         with st.expander("Strategy warnings"):
 */
           __pyx_t_1 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_execute); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 27, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_execute); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 28, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __pyx_t_5 = 1;
           #if CYTHON_UNPACK_METHODS
@@ -3518,20 +3557,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
           #endif
           {
             PyObject *__pyx_callargs[7 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_1, __pyx_v_name, __pyx_v_dataset, __pyx_v_bars, __pyx_v_code, __pyx_v_params, __pyx_v_settings};
-            __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 27, __pyx_L7_error)
+            __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 28, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_3);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_selection, __pyx_v_selection, __pyx_t_3, __pyx_callargs+7, 0) < 0) __PYX_ERR(0, 27, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_selection, __pyx_v_selection, __pyx_t_3, __pyx_callargs+7, 0) < 0) __PYX_ERR(0, 28, __pyx_L7_error)
             __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_4, __pyx_callargs+__pyx_t_5, (7-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
             __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
             __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 27, __pyx_L7_error)
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 28, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
           }
           __pyx_v_run = __pyx_t_2;
           __pyx_t_2 = 0;
 
-          /* "workbench/ui/single.pyx":26
+          /* "workbench/ui/single.pyx":27
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,
  *              params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:
  *     with warnings.catch_warnings(record=True) as caught:             # <<<<<<<<<<<<<<
@@ -3550,20 +3589,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
         __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
         /*except:*/ {
           __Pyx_AddTraceback("workbench.ui.single.make_run", __pyx_clineno, __pyx_lineno, __pyx_filename);
-          if (__Pyx_GetException(&__pyx_t_2, &__pyx_t_4, &__pyx_t_3) < 0) __PYX_ERR(0, 26, __pyx_L9_except_error)
+          if (__Pyx_GetException(&__pyx_t_2, &__pyx_t_4, &__pyx_t_3) < 0) __PYX_ERR(0, 27, __pyx_L9_except_error)
           __Pyx_XGOTREF(__pyx_t_2);
           __Pyx_XGOTREF(__pyx_t_4);
           __Pyx_XGOTREF(__pyx_t_3);
-          __pyx_t_1 = PyTuple_Pack(3, __pyx_t_2, __pyx_t_4, __pyx_t_3); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 26, __pyx_L9_except_error)
+          __pyx_t_1 = PyTuple_Pack(3, __pyx_t_2, __pyx_t_4, __pyx_t_3); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 27, __pyx_L9_except_error)
           __Pyx_GOTREF(__pyx_t_1);
           __pyx_t_10 = __Pyx_PyObject_Call(__pyx_t_6, __pyx_t_1, NULL);
           __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
           __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-          if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 26, __pyx_L9_except_error)
+          if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 27, __pyx_L9_except_error)
           __Pyx_GOTREF(__pyx_t_10);
           __pyx_t_11 = __Pyx_PyObject_IsTrue(__pyx_t_10);
           __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-          if (__pyx_t_11 < 0) __PYX_ERR(0, 26, __pyx_L9_except_error)
+          if (__pyx_t_11 < 0) __PYX_ERR(0, 27, __pyx_L9_except_error)
           __pyx_t_12 = (!__pyx_t_11);
           if (unlikely(__pyx_t_12)) {
             __Pyx_GIVEREF(__pyx_t_2);
@@ -3571,7 +3610,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
             __Pyx_XGIVEREF(__pyx_t_3);
             __Pyx_ErrRestoreWithState(__pyx_t_2, __pyx_t_4, __pyx_t_3);
             __pyx_t_2 = 0;  __pyx_t_4 = 0;  __pyx_t_3 = 0; 
-            __PYX_ERR(0, 26, __pyx_L9_except_error)
+            __PYX_ERR(0, 27, __pyx_L9_except_error)
           }
           __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
           __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
@@ -3597,7 +3636,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
         if (__pyx_t_6) {
           __pyx_t_9 = __Pyx_PyObject_Call(__pyx_t_6, __pyx_mstate_global->__pyx_tuple[0], NULL);
           __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-          if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 26, __pyx_L1_error)
+          if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 27, __pyx_L1_error)
           __Pyx_GOTREF(__pyx_t_9);
           __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
         }
@@ -3612,18 +3651,18 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
     __pyx_L16:;
   }
 
-  /* "workbench/ui/single.pyx":28
+  /* "workbench/ui/single.pyx":29
  *     with warnings.catch_warnings(record=True) as caught:
  *         run = execute(name, dataset, bars, code, params, settings, selection=selection)
  *     if caught:             # <<<<<<<<<<<<<<
  *         with st.expander("Strategy warnings"):
  *             for warning in caught[:10]:
 */
-  if (unlikely(!__pyx_v_caught)) { __Pyx_RaiseUnboundLocalError("caught"); __PYX_ERR(0, 28, __pyx_L1_error) }
-  __pyx_t_12 = __Pyx_PyObject_IsTrue(__pyx_v_caught); if (unlikely((__pyx_t_12 < 0))) __PYX_ERR(0, 28, __pyx_L1_error)
+  if (unlikely(!__pyx_v_caught)) { __Pyx_RaiseUnboundLocalError("caught"); __PYX_ERR(0, 29, __pyx_L1_error) }
+  __pyx_t_12 = __Pyx_PyObject_IsTrue(__pyx_v_caught); if (unlikely((__pyx_t_12 < 0))) __PYX_ERR(0, 29, __pyx_L1_error)
   if (__pyx_t_12) {
 
-    /* "workbench/ui/single.pyx":29
+    /* "workbench/ui/single.pyx":30
  *         run = execute(name, dataset, bars, code, params, settings, selection=selection)
  *     if caught:
  *         with st.expander("Strategy warnings"):             # <<<<<<<<<<<<<<
@@ -3632,9 +3671,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
 */
     /*with:*/ {
       __pyx_t_4 = NULL;
-      __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 29, __pyx_L1_error)
+      __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 30, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_expander); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 29, __pyx_L1_error)
+      __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_expander); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 30, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
       __pyx_t_5 = 1;
@@ -3654,13 +3693,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
         __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
         __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
         __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 29, __pyx_L1_error)
+        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 30, __pyx_L1_error)
         __Pyx_GOTREF(__pyx_t_3);
       }
-      __pyx_t_6 = __Pyx_PyObject_LookupSpecial(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 29, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_PyObject_LookupSpecial(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 30, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
       __pyx_t_4 = NULL;
-      __pyx_t_2 = __Pyx_PyObject_LookupSpecial(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 29, __pyx_L18_error)
+      __pyx_t_2 = __Pyx_PyObject_LookupSpecial(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 30, __pyx_L18_error)
       __Pyx_GOTREF(__pyx_t_2);
       __pyx_t_5 = 1;
       #if CYTHON_UNPACK_METHODS
@@ -3679,7 +3718,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
         __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
         __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
         __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-        if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 29, __pyx_L18_error)
+        if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 30, __pyx_L18_error)
         __Pyx_GOTREF(__pyx_t_1);
       }
       __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
@@ -3694,24 +3733,24 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
           __Pyx_XGOTREF(__pyx_t_7);
           /*try:*/ {
 
-            /* "workbench/ui/single.pyx":30
+            /* "workbench/ui/single.pyx":31
  *     if caught:
  *         with st.expander("Strategy warnings"):
  *             for warning in caught[:10]:             # <<<<<<<<<<<<<<
  *                 st.text(str(warning.message))
  *     return run
 */
-            if (unlikely(!__pyx_v_caught)) { __Pyx_RaiseUnboundLocalError("caught"); __PYX_ERR(0, 30, __pyx_L22_error) }
-            __pyx_t_3 = __Pyx_PyObject_GetSlice(__pyx_v_caught, 0, 10, NULL, NULL, &__pyx_mstate_global->__pyx_slice[0], 0, 1, 1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 30, __pyx_L22_error)
+            if (unlikely(!__pyx_v_caught)) { __Pyx_RaiseUnboundLocalError("caught"); __PYX_ERR(0, 31, __pyx_L22_error) }
+            __pyx_t_3 = __Pyx_PyObject_GetSlice(__pyx_v_caught, 0, 10, NULL, NULL, &__pyx_mstate_global->__pyx_slice[0], 0, 1, 1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 31, __pyx_L22_error)
             __Pyx_GOTREF(__pyx_t_3);
             if (likely(PyList_CheckExact(__pyx_t_3)) || PyTuple_CheckExact(__pyx_t_3)) {
               __pyx_t_1 = __pyx_t_3; __Pyx_INCREF(__pyx_t_1);
               __pyx_t_13 = 0;
               __pyx_t_14 = NULL;
             } else {
-              __pyx_t_13 = -1; __pyx_t_1 = PyObject_GetIter(__pyx_t_3); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 30, __pyx_L22_error)
+              __pyx_t_13 = -1; __pyx_t_1 = PyObject_GetIter(__pyx_t_3); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 31, __pyx_L22_error)
               __Pyx_GOTREF(__pyx_t_1);
-              __pyx_t_14 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_1); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 30, __pyx_L22_error)
+              __pyx_t_14 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_1); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 31, __pyx_L22_error)
             }
             __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
             for (;;) {
@@ -3720,7 +3759,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
                   {
                     Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_1);
                     #if !CYTHON_ASSUME_SAFE_SIZE
-                    if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 30, __pyx_L22_error)
+                    if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 31, __pyx_L22_error)
                     #endif
                     if (__pyx_t_13 >= __pyx_temp) break;
                   }
@@ -3730,7 +3769,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
                   {
                     Py_ssize_t __pyx_temp = __Pyx_PyTuple_GET_SIZE(__pyx_t_1);
                     #if !CYTHON_ASSUME_SAFE_SIZE
-                    if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 30, __pyx_L22_error)
+                    if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 31, __pyx_L22_error)
                     #endif
                     if (__pyx_t_13 >= __pyx_temp) break;
                   }
@@ -3741,13 +3780,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
                   #endif
                   ++__pyx_t_13;
                 }
-                if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 30, __pyx_L22_error)
+                if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 31, __pyx_L22_error)
               } else {
                 __pyx_t_3 = __pyx_t_14(__pyx_t_1);
                 if (unlikely(!__pyx_t_3)) {
                   PyObject* exc_type = PyErr_Occurred();
                   if (exc_type) {
-                    if (unlikely(!__Pyx_PyErr_GivenExceptionMatches(exc_type, PyExc_StopIteration))) __PYX_ERR(0, 30, __pyx_L22_error)
+                    if (unlikely(!__Pyx_PyErr_GivenExceptionMatches(exc_type, PyExc_StopIteration))) __PYX_ERR(0, 31, __pyx_L22_error)
                     PyErr_Clear();
                   }
                   break;
@@ -3757,7 +3796,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
               __Pyx_XDECREF_SET(__pyx_v_warning, __pyx_t_3);
               __pyx_t_3 = 0;
 
-              /* "workbench/ui/single.pyx":31
+              /* "workbench/ui/single.pyx":32
  *         with st.expander("Strategy warnings"):
  *             for warning in caught[:10]:
  *                 st.text(str(warning.message))             # <<<<<<<<<<<<<<
@@ -3765,14 +3804,14 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
  * 
 */
               __pyx_t_2 = NULL;
-              __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 31, __pyx_L22_error)
+              __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 32, __pyx_L22_error)
               __Pyx_GOTREF(__pyx_t_4);
-              __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_text); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 31, __pyx_L22_error)
+              __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_text); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 32, __pyx_L22_error)
               __Pyx_GOTREF(__pyx_t_15);
               __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-              __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_v_warning, __pyx_mstate_global->__pyx_n_u_message); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 31, __pyx_L22_error)
+              __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_v_warning, __pyx_mstate_global->__pyx_n_u_message); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 32, __pyx_L22_error)
               __Pyx_GOTREF(__pyx_t_4);
-              __pyx_t_16 = __Pyx_PyObject_Unicode(__pyx_t_4); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 31, __pyx_L22_error)
+              __pyx_t_16 = __Pyx_PyObject_Unicode(__pyx_t_4); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 32, __pyx_L22_error)
               __Pyx_GOTREF(__pyx_t_16);
               __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
               __pyx_t_5 = 1;
@@ -3793,12 +3832,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
                 __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
                 __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
                 __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-                if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 31, __pyx_L22_error)
+                if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 32, __pyx_L22_error)
                 __Pyx_GOTREF(__pyx_t_3);
               }
               __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
 
-              /* "workbench/ui/single.pyx":30
+              /* "workbench/ui/single.pyx":31
  *     if caught:
  *         with st.expander("Strategy warnings"):
  *             for warning in caught[:10]:             # <<<<<<<<<<<<<<
@@ -3808,7 +3847,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
             }
             __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-            /* "workbench/ui/single.pyx":29
+            /* "workbench/ui/single.pyx":30
  *         run = execute(name, dataset, bars, code, params, settings, selection=selection)
  *     if caught:
  *         with st.expander("Strategy warnings"):             # <<<<<<<<<<<<<<
@@ -3829,20 +3868,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
           __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
           /*except:*/ {
             __Pyx_AddTraceback("workbench.ui.single.make_run", __pyx_clineno, __pyx_lineno, __pyx_filename);
-            if (__Pyx_GetException(&__pyx_t_1, &__pyx_t_3, &__pyx_t_15) < 0) __PYX_ERR(0, 29, __pyx_L24_except_error)
+            if (__Pyx_GetException(&__pyx_t_1, &__pyx_t_3, &__pyx_t_15) < 0) __PYX_ERR(0, 30, __pyx_L24_except_error)
             __Pyx_XGOTREF(__pyx_t_1);
             __Pyx_XGOTREF(__pyx_t_3);
             __Pyx_XGOTREF(__pyx_t_15);
-            __pyx_t_16 = PyTuple_Pack(3, __pyx_t_1, __pyx_t_3, __pyx_t_15); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 29, __pyx_L24_except_error)
+            __pyx_t_16 = PyTuple_Pack(3, __pyx_t_1, __pyx_t_3, __pyx_t_15); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 30, __pyx_L24_except_error)
             __Pyx_GOTREF(__pyx_t_16);
             __pyx_t_10 = __Pyx_PyObject_Call(__pyx_t_6, __pyx_t_16, NULL);
             __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
             __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 29, __pyx_L24_except_error)
+            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 30, __pyx_L24_except_error)
             __Pyx_GOTREF(__pyx_t_10);
             __pyx_t_12 = __Pyx_PyObject_IsTrue(__pyx_t_10);
             __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            if (__pyx_t_12 < 0) __PYX_ERR(0, 29, __pyx_L24_except_error)
+            if (__pyx_t_12 < 0) __PYX_ERR(0, 30, __pyx_L24_except_error)
             __pyx_t_11 = (!__pyx_t_12);
             if (unlikely(__pyx_t_11)) {
               __Pyx_GIVEREF(__pyx_t_1);
@@ -3850,7 +3889,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
               __Pyx_XGIVEREF(__pyx_t_15);
               __Pyx_ErrRestoreWithState(__pyx_t_1, __pyx_t_3, __pyx_t_15);
               __pyx_t_1 = 0;  __pyx_t_3 = 0;  __pyx_t_15 = 0; 
-              __PYX_ERR(0, 29, __pyx_L24_except_error)
+              __PYX_ERR(0, 30, __pyx_L24_except_error)
             }
             __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
             __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
@@ -3876,7 +3915,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
           if (__pyx_t_6) {
             __pyx_t_7 = __Pyx_PyObject_Call(__pyx_t_6, __pyx_mstate_global->__pyx_tuple[0], NULL);
             __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-            if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 29, __pyx_L1_error)
+            if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 30, __pyx_L1_error)
             __Pyx_GOTREF(__pyx_t_7);
             __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
           }
@@ -3891,7 +3930,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
       __pyx_L34:;
     }
 
-    /* "workbench/ui/single.pyx":28
+    /* "workbench/ui/single.pyx":29
  *     with warnings.catch_warnings(record=True) as caught:
  *         run = execute(name, dataset, bars, code, params, settings, selection=selection)
  *     if caught:             # <<<<<<<<<<<<<<
@@ -3900,7 +3939,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
 */
   }
 
-  /* "workbench/ui/single.pyx":32
+  /* "workbench/ui/single.pyx":33
  *             for warning in caught[:10]:
  *                 st.text(str(warning.message))
  *     return run             # <<<<<<<<<<<<<<
@@ -3908,12 +3947,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
  * 
 */
   __Pyx_XDECREF(__pyx_r);
-  if (unlikely(!__pyx_v_run)) { __Pyx_RaiseUnboundLocalError("run"); __PYX_ERR(0, 32, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_run)) { __Pyx_RaiseUnboundLocalError("run"); __PYX_ERR(0, 33, __pyx_L1_error) }
   __Pyx_INCREF(__pyx_v_run);
   __pyx_r = __pyx_v_run;
   goto __pyx_L0;
 
-  /* "workbench/ui/single.pyx":24
+  /* "workbench/ui/single.pyx":25
  * 
  * 
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,             # <<<<<<<<<<<<<<
@@ -3940,31 +3979,92 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_make_run(CYTHON_UNUSED PyObject
   return __pyx_r;
 }
 
-/* "workbench/ui/single.pyx":35
+/* "workbench/ui/single.pyx":36
  * 
  * 
- * def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:             # <<<<<<<<<<<<<<
+ * def dataset_controls(*, walk_forward=False) -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:             # <<<<<<<<<<<<<<
  *     with st.sidebar:
  *         st.header("Backtest setup")
 */
 
 /* Python wrapper */
-static PyObject *__pyx_pw_9workbench_2ui_6single_3dataset_controls(PyObject *__pyx_self, CYTHON_UNUSED PyObject *unused); /*proto*/
-static PyMethodDef __pyx_mdef_9workbench_2ui_6single_3dataset_controls = {"dataset_controls", (PyCFunction)__pyx_pw_9workbench_2ui_6single_3dataset_controls, METH_NOARGS, 0};
-static PyObject *__pyx_pw_9workbench_2ui_6single_3dataset_controls(PyObject *__pyx_self, CYTHON_UNUSED PyObject *unused) {
+static PyObject *__pyx_pw_9workbench_2ui_6single_3dataset_controls(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+static PyMethodDef __pyx_mdef_9workbench_2ui_6single_3dataset_controls = {"dataset_controls", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_9workbench_2ui_6single_3dataset_controls, __Pyx_METH_FASTCALL|METH_KEYWORDS, 0};
+static PyObject *__pyx_pw_9workbench_2ui_6single_3dataset_controls(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+) {
+  PyObject *__pyx_v_walk_forward = 0;
+  #if !CYTHON_METH_FASTCALL
+  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
+  #endif
   CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject* values[1] = {0};
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
   PyObject *__pyx_r = 0;
   __Pyx_RefNannyDeclarations
   __Pyx_RefNannySetupContext("dataset_controls (wrapper)", 0);
-  __pyx_kwvalues = __Pyx_KwValues_VARARGS(__pyx_args, __pyx_nargs);
-  __pyx_r = __pyx_pf_9workbench_2ui_6single_2dataset_controls(__pyx_self);
+  #if !CYTHON_METH_FASTCALL
+  #if CYTHON_ASSUME_SAFE_SIZE
+  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
+  #else
+  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
+  #endif
+  #endif
+  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
+  {
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_walk_forward,0};
+    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 36, __pyx_L3_error)
+    if (__pyx_kwds_len > 0) {
+      switch (__pyx_nargs) {
+        case  0: break;
+        default: goto __pyx_L5_argtuple_error;
+      }
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, 0, __pyx_kwds_len, "dataset_controls", 0) < 0) __PYX_ERR(0, 36, __pyx_L3_error)
+      if (!values[0]) values[0] = __Pyx_NewRef(((PyObject *)((PyObject*)Py_False)));
+    } else if (unlikely(__pyx_nargs != 0)) {
+      goto __pyx_L5_argtuple_error;
+    } else {
+      if (!values[0]) values[0] = __Pyx_NewRef(((PyObject *)((PyObject*)Py_False)));
+    }
+    __pyx_v_walk_forward = values[0];
+  }
+  goto __pyx_L6_skip;
+  __pyx_L5_argtuple_error:;
+  __Pyx_RaiseArgtupleInvalid("dataset_controls", 1, 0, 0, __pyx_nargs); __PYX_ERR(0, 36, __pyx_L3_error)
+  __pyx_L6_skip:;
+  goto __pyx_L4_argument_unpacking_done;
+  __pyx_L3_error:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __Pyx_AddTraceback("workbench.ui.single.dataset_controls", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_RefNannyFinishContext();
+  return NULL;
+  __pyx_L4_argument_unpacking_done:;
+  __pyx_r = __pyx_pf_9workbench_2ui_6single_2dataset_controls(__pyx_self, __pyx_v_walk_forward);
 
   /* function exit code */
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
   __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED PyObject *__pyx_self) {
+static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_walk_forward) {
   PyObject *__pyx_v_upload = 0;
   PyObject *__pyx_v_dataset = 0;
   PyObject *__pyx_v_error = 0;
@@ -3976,8 +4076,8 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
   PyObject *__pyx_v_start = 0;
   PyObject *__pyx_v_end = 0;
   PyObject *__pyx_v_bars = 0;
-  PyObject *__pyx_v_holdout = 0;
   PyObject *__pyx_v_holdout_bars = 0;
+  PyObject *__pyx_v_holdout = 0;
   PyObject *__pyx_v_holdout_start = 0;
   PyObject *__pyx_v_capital = 0;
   PyObject *__pyx_v_fee_column = 0;
@@ -4032,23 +4132,23 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dataset_controls", 0);
 
-  /* "workbench/ui/single.pyx":36
+  /* "workbench/ui/single.pyx":37
  * 
- * def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:
+ * def dataset_controls(*, walk_forward=False) -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:
  *     with st.sidebar:             # <<<<<<<<<<<<<<
  *         st.header("Backtest setup")
  *         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")
 */
   /*with:*/ {
-    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 36, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 37, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_sidebar); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 36, __pyx_L1_error)
+    __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_sidebar); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 37, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_3 = __Pyx_PyObject_LookupSpecial(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 36, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PyObject_LookupSpecial(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 37, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     __pyx_t_4 = NULL;
-    __pyx_t_5 = __Pyx_PyObject_LookupSpecial(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 36, __pyx_L3_error)
+    __pyx_t_5 = __Pyx_PyObject_LookupSpecial(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 37, __pyx_L3_error)
     __Pyx_GOTREF(__pyx_t_5);
     __pyx_t_6 = 1;
     #if CYTHON_UNPACK_METHODS
@@ -4067,7 +4167,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
       __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_5, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 36, __pyx_L3_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 37, __pyx_L3_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
@@ -4082,17 +4182,17 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
         __Pyx_XGOTREF(__pyx_t_9);
         /*try:*/ {
 
-          /* "workbench/ui/single.pyx":37
- * def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:
+          /* "workbench/ui/single.pyx":38
+ * def dataset_controls(*, walk_forward=False) -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:
  *     with st.sidebar:
  *         st.header("Backtest setup")             # <<<<<<<<<<<<<<
  *         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")
  *         try:
 */
           __pyx_t_1 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 37, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 38, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_5);
-          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_header); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 37, __pyx_L7_error)
+          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_header); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 38, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
           __pyx_t_6 = 1;
@@ -4112,12 +4212,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 37, __pyx_L7_error)
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 38, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
           }
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-          /* "workbench/ui/single.pyx":38
+          /* "workbench/ui/single.pyx":39
  *     with st.sidebar:
  *         st.header("Backtest setup")
  *         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")             # <<<<<<<<<<<<<<
@@ -4125,16 +4225,16 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  *             dataset = example_data() if upload is None else imported_data(upload.getvalue(), upload.name)
 */
           __pyx_t_4 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 38, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 39, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_1);
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_file_uploader); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 38, __pyx_L7_error)
+          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_file_uploader); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 39, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_5);
           __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-          __pyx_t_1 = PyList_New(1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 38, __pyx_L7_error)
+          __pyx_t_1 = PyList_New(1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 39, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_1);
           __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_csv);
           __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_csv);
-          if (__Pyx_PyList_SET_ITEM(__pyx_t_1, 0, __pyx_mstate_global->__pyx_n_u_csv) != (0)) __PYX_ERR(0, 38, __pyx_L7_error);
+          if (__Pyx_PyList_SET_ITEM(__pyx_t_1, 0, __pyx_mstate_global->__pyx_n_u_csv) != (0)) __PYX_ERR(0, 39, __pyx_L7_error);
           __pyx_t_6 = 1;
           #if CYTHON_UNPACK_METHODS
           if (unlikely(PyMethod_Check(__pyx_t_5))) {
@@ -4149,22 +4249,22 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
           #endif
           {
             PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 2 : 0)] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Daily_bars};
-            __pyx_t_10 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 38, __pyx_L7_error)
+            __pyx_t_10 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 39, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_type, __pyx_t_1, __pyx_t_10, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 38, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_help, __pyx_mstate_global->__pyx_kp_u_CSV_with_date_symbol_open_high_l, __pyx_t_10, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 38, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_type, __pyx_t_1, __pyx_t_10, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 39, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_help, __pyx_mstate_global->__pyx_kp_u_CSV_with_date_symbol_open_high_l, __pyx_t_10, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 39, __pyx_L7_error)
             __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_5, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_10);
             __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
             __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
             __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
             __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 38, __pyx_L7_error)
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 39, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
           }
           __pyx_v_upload = __pyx_t_2;
           __pyx_t_2 = 0;
 
-          /* "workbench/ui/single.pyx":39
+          /* "workbench/ui/single.pyx":40
  *         st.header("Backtest setup")
  *         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")
  *         try:             # <<<<<<<<<<<<<<
@@ -4180,7 +4280,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __Pyx_XGOTREF(__pyx_t_13);
             /*try:*/ {
 
-              /* "workbench/ui/single.pyx":40
+              /* "workbench/ui/single.pyx":41
  *         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")
  *         try:
  *             dataset = example_data() if upload is None else imported_data(upload.getvalue(), upload.name)             # <<<<<<<<<<<<<<
@@ -4190,7 +4290,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
               __pyx_t_14 = (__pyx_v_upload == Py_None);
               if (__pyx_t_14) {
                 __pyx_t_10 = NULL;
-                __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_example_data); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 40, __pyx_L13_error)
+                __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_example_data); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 41, __pyx_L13_error)
                 __Pyx_GOTREF(__pyx_t_1);
                 __pyx_t_6 = 1;
                 #if CYTHON_UNPACK_METHODS
@@ -4209,14 +4309,14 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                   __pyx_t_5 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
                   __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
                   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-                  if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 40, __pyx_L13_error)
+                  if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 41, __pyx_L13_error)
                   __Pyx_GOTREF(__pyx_t_5);
                 }
                 __pyx_t_2 = __pyx_t_5;
                 __pyx_t_5 = 0;
               } else {
                 __pyx_t_1 = NULL;
-                __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_imported_data); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 40, __pyx_L13_error)
+                __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_imported_data); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 41, __pyx_L13_error)
                 __Pyx_GOTREF(__pyx_t_10);
                 __pyx_t_15 = __pyx_v_upload;
                 __Pyx_INCREF(__pyx_t_15);
@@ -4225,10 +4325,10 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                   PyObject *__pyx_callargs[2] = {__pyx_t_15, NULL};
                   __pyx_t_4 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_getvalue, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
                   __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-                  if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 40, __pyx_L13_error)
+                  if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 41, __pyx_L13_error)
                   __Pyx_GOTREF(__pyx_t_4);
                 }
-                __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_v_upload, __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 40, __pyx_L13_error)
+                __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_v_upload, __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 41, __pyx_L13_error)
                 __Pyx_GOTREF(__pyx_t_15);
                 __pyx_t_6 = 1;
                 #if CYTHON_UNPACK_METHODS
@@ -4249,7 +4349,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
                   __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
                   __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-                  if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 40, __pyx_L13_error)
+                  if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 41, __pyx_L13_error)
                   __Pyx_GOTREF(__pyx_t_5);
                 }
                 __pyx_t_2 = __pyx_t_5;
@@ -4258,7 +4358,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
               __pyx_v_dataset = __pyx_t_2;
               __pyx_t_2 = 0;
 
-              /* "workbench/ui/single.pyx":39
+              /* "workbench/ui/single.pyx":40
  *         st.header("Backtest setup")
  *         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")
  *         try:             # <<<<<<<<<<<<<<
@@ -4278,7 +4378,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
             __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-            /* "workbench/ui/single.pyx":41
+            /* "workbench/ui/single.pyx":42
  *         try:
  *             dataset = example_data() if upload is None else imported_data(upload.getvalue(), upload.name)
  *         except (ValueError, UnicodeError) as error:             # <<<<<<<<<<<<<<
@@ -4288,7 +4388,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __pyx_t_16 = __Pyx_PyErr_ExceptionMatches2(__pyx_builtin_ValueError, __pyx_builtin_UnicodeError);
             if (__pyx_t_16) {
               __Pyx_AddTraceback("workbench.ui.single.dataset_controls", __pyx_clineno, __pyx_lineno, __pyx_filename);
-              if (__Pyx_GetException(&__pyx_t_2, &__pyx_t_5, &__pyx_t_10) < 0) __PYX_ERR(0, 41, __pyx_L15_except_error)
+              if (__Pyx_GetException(&__pyx_t_2, &__pyx_t_5, &__pyx_t_10) < 0) __PYX_ERR(0, 42, __pyx_L15_except_error)
               __Pyx_XGOTREF(__pyx_t_2);
               __Pyx_XGOTREF(__pyx_t_5);
               __Pyx_XGOTREF(__pyx_t_10);
@@ -4296,7 +4396,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
               __pyx_v_error = __pyx_t_5;
               /*try:*/ {
 
-                /* "workbench/ui/single.pyx":42
+                /* "workbench/ui/single.pyx":43
  *             dataset = example_data() if upload is None else imported_data(upload.getvalue(), upload.name)
  *         except (ValueError, UnicodeError) as error:
  *             st.error(f"CSV import failed. {error}")             # <<<<<<<<<<<<<<
@@ -4304,14 +4404,14 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  * 
 */
                 __pyx_t_4 = NULL;
-                __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 42, __pyx_L24_error)
+                __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 43, __pyx_L24_error)
                 __Pyx_GOTREF(__pyx_t_1);
-                __pyx_t_17 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_error); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 42, __pyx_L24_error)
+                __pyx_t_17 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_error); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 43, __pyx_L24_error)
                 __Pyx_GOTREF(__pyx_t_17);
                 __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-                __pyx_t_1 = __Pyx_PyObject_FormatSimple(__pyx_v_error, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 42, __pyx_L24_error)
+                __pyx_t_1 = __Pyx_PyObject_FormatSimple(__pyx_v_error, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 43, __pyx_L24_error)
                 __Pyx_GOTREF(__pyx_t_1);
-                __pyx_t_18 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_CSV_import_failed, __pyx_t_1); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 42, __pyx_L24_error)
+                __pyx_t_18 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_CSV_import_failed, __pyx_t_1); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 43, __pyx_L24_error)
                 __Pyx_GOTREF(__pyx_t_18);
                 __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
                 __pyx_t_6 = 1;
@@ -4332,12 +4432,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                   __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
                   __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
                   __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
-                  if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 42, __pyx_L24_error)
+                  if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 43, __pyx_L24_error)
                   __Pyx_GOTREF(__pyx_t_15);
                 }
                 __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
 
-                /* "workbench/ui/single.pyx":43
+                /* "workbench/ui/single.pyx":44
  *         except (ValueError, UnicodeError) as error:
  *             st.error(f"CSV import failed. {error}")
  *             return None, None, None             # <<<<<<<<<<<<<<
@@ -4353,7 +4453,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                 goto __pyx_L23_return;
               }
 
-              /* "workbench/ui/single.pyx":41
+              /* "workbench/ui/single.pyx":42
  *         try:
  *             dataset = example_data() if upload is None else imported_data(upload.getvalue(), upload.name)
  *         except (ValueError, UnicodeError) as error:             # <<<<<<<<<<<<<<
@@ -4407,7 +4507,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             }
             goto __pyx_L15_except_error;
 
-            /* "workbench/ui/single.pyx":39
+            /* "workbench/ui/single.pyx":40
  *         st.header("Backtest setup")
  *         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")
  *         try:             # <<<<<<<<<<<<<<
@@ -4429,7 +4529,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __pyx_L18_try_end:;
           }
 
-          /* "workbench/ui/single.pyx":45
+          /* "workbench/ui/single.pyx":46
  *             return None, None, None
  * 
  *         st.caption(dataset.source)             # <<<<<<<<<<<<<<
@@ -4437,12 +4537,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  *         available = dataset.bars.loc[dataset.bars["symbol"] == symbol].reset_index(drop=True)
 */
           __pyx_t_5 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 45, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 46, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
-          __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 45, __pyx_L7_error)
+          __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 46, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_15);
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_source); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 45, __pyx_L7_error)
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_source); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 46, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
           __pyx_t_6 = 1;
           #if CYTHON_UNPACK_METHODS
@@ -4462,12 +4562,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
             __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 45, __pyx_L7_error)
+            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 46, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
           }
           __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
 
-          /* "workbench/ui/single.pyx":46
+          /* "workbench/ui/single.pyx":47
  * 
  *         st.caption(dataset.source)
  *         symbol = st.selectbox("Symbol", sorted(dataset.bars["symbol"].unique()), key=f"symbol-{dataset.sha256}")             # <<<<<<<<<<<<<<
@@ -4475,14 +4575,14 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  *         first = available["date"].iloc[0].date()
 */
           __pyx_t_15 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 46, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 47, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_selectbox); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 46, __pyx_L7_error)
+          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_selectbox); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 47, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_5);
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 46, __pyx_L7_error)
+          __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 47, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_18);
-          __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_symbol); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 46, __pyx_L7_error)
+          __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_symbol); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 47, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
           __pyx_t_17 = __pyx_t_4;
@@ -4493,19 +4593,19 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __pyx_t_2 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_unique, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 46, __pyx_L7_error)
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 47, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
           }
-          __pyx_t_4 = PySequence_List(__pyx_t_2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 46, __pyx_L7_error)
+          __pyx_t_4 = PySequence_List(__pyx_t_2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 47, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          if (unlikely((PyList_Sort(__pyx_t_4) < 0))) __PYX_ERR(0, 46, __pyx_L7_error)
-          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_sha256); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 46, __pyx_L7_error)
+          if (unlikely((PyList_Sort(__pyx_t_4) < 0))) __PYX_ERR(0, 47, __pyx_L7_error)
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_sha256); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 47, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
-          __pyx_t_17 = __Pyx_PyObject_FormatSimple(__pyx_t_2, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 46, __pyx_L7_error)
+          __pyx_t_17 = __Pyx_PyObject_FormatSimple(__pyx_t_2, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 47, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_17);
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          __pyx_t_2 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_symbol_2, __pyx_t_17); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 46, __pyx_L7_error)
+          __pyx_t_2 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_symbol_2, __pyx_t_17); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 47, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
           __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
           __pyx_t_6 = 1;
@@ -4522,41 +4622,41 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
           #endif
           {
             PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_15, __pyx_mstate_global->__pyx_n_u_Symbol, __pyx_t_4};
-            __pyx_t_17 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 46, __pyx_L7_error)
+            __pyx_t_17 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 47, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_17);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_2, __pyx_t_17, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 46, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_2, __pyx_t_17, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 47, __pyx_L7_error)
             __pyx_t_10 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_5, __pyx_callargs+__pyx_t_6, (3-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_17);
             __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
             __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
             __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 46, __pyx_L7_error)
+            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 47, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
           }
           __pyx_v_symbol = __pyx_t_10;
           __pyx_t_10 = 0;
 
-          /* "workbench/ui/single.pyx":47
+          /* "workbench/ui/single.pyx":48
  *         st.caption(dataset.source)
  *         symbol = st.selectbox("Symbol", sorted(dataset.bars["symbol"].unique()), key=f"symbol-{dataset.sha256}")
  *         available = dataset.bars.loc[dataset.bars["symbol"] == symbol].reset_index(drop=True)             # <<<<<<<<<<<<<<
  *         first = available["date"].iloc[0].date()
  *         last = available["date"].iloc[-1].date()
 */
-          __pyx_t_17 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 47, __pyx_L7_error)
+          __pyx_t_17 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 48, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_17);
-          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_loc); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 47, __pyx_L7_error)
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_loc); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 48, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
           __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
-          __pyx_t_17 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 47, __pyx_L7_error)
+          __pyx_t_17 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 48, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_17);
-          __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_symbol); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 47, __pyx_L7_error)
+          __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_symbol); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 48, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
-          __pyx_t_17 = PyObject_RichCompare(__pyx_t_4, __pyx_v_symbol, Py_EQ); __Pyx_XGOTREF(__pyx_t_17); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 47, __pyx_L7_error)
+          __pyx_t_17 = PyObject_RichCompare(__pyx_t_4, __pyx_v_symbol, Py_EQ); __Pyx_XGOTREF(__pyx_t_17); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 48, __pyx_L7_error)
           __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_t_4 = __Pyx_PyObject_GetItem(__pyx_t_2, __pyx_t_17); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 47, __pyx_L7_error)
+          __pyx_t_4 = __Pyx_PyObject_GetItem(__pyx_t_2, __pyx_t_17); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 48, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
           __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
@@ -4565,32 +4665,32 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
           __pyx_t_6 = 0;
           {
             PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_5, NULL};
-            __pyx_t_17 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 47, __pyx_L7_error)
+            __pyx_t_17 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 48, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_17);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_drop, Py_True, __pyx_t_17, __pyx_callargs+1, 0) < 0) __PYX_ERR(0, 47, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_drop, Py_True, __pyx_t_17, __pyx_callargs+1, 0) < 0) __PYX_ERR(0, 48, __pyx_L7_error)
             __pyx_t_10 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_reset_index, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_17);
             __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
             __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 47, __pyx_L7_error)
+            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 48, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
           }
           __pyx_v_available = __pyx_t_10;
           __pyx_t_10 = 0;
 
-          /* "workbench/ui/single.pyx":48
+          /* "workbench/ui/single.pyx":49
  *         symbol = st.selectbox("Symbol", sorted(dataset.bars["symbol"].unique()), key=f"symbol-{dataset.sha256}")
  *         available = dataset.bars.loc[dataset.bars["symbol"] == symbol].reset_index(drop=True)
  *         first = available["date"].iloc[0].date()             # <<<<<<<<<<<<<<
  *         last = available["date"].iloc[-1].date()
  *         selected_dates = st.date_input(
 */
-          __pyx_t_17 = __Pyx_PyObject_Dict_GetItem(__pyx_v_available, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 48, __pyx_L7_error)
+          __pyx_t_17 = __Pyx_PyObject_Dict_GetItem(__pyx_v_available, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 49, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_17);
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 48, __pyx_L7_error)
+          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 49, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_5);
           __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
-          __pyx_t_17 = __Pyx_GetItemInt(__pyx_t_5, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 1, 1); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 48, __pyx_L7_error)
+          __pyx_t_17 = __Pyx_GetItemInt(__pyx_t_5, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 1, 1); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 49, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_17);
           __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
           __pyx_t_4 = __pyx_t_17;
@@ -4601,25 +4701,25 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __pyx_t_10 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_date, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
             __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 48, __pyx_L7_error)
+            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 49, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
           }
           __pyx_v_first = __pyx_t_10;
           __pyx_t_10 = 0;
 
-          /* "workbench/ui/single.pyx":49
+          /* "workbench/ui/single.pyx":50
  *         available = dataset.bars.loc[dataset.bars["symbol"] == symbol].reset_index(drop=True)
  *         first = available["date"].iloc[0].date()
  *         last = available["date"].iloc[-1].date()             # <<<<<<<<<<<<<<
  *         selected_dates = st.date_input(
  *             "Date range", (first, last), min_value=first, max_value=last,
 */
-          __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_v_available, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 49, __pyx_L7_error)
+          __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_v_available, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 50, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 49, __pyx_L7_error)
+          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 50, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_5);
           __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_t_4 = __Pyx_GetItemInt(__pyx_t_5, -1L, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, 1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 49, __pyx_L7_error)
+          __pyx_t_4 = __Pyx_GetItemInt(__pyx_t_5, -1L, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, 1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 50, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
           __pyx_t_17 = __pyx_t_4;
@@ -4630,13 +4730,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __pyx_t_10 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_date, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 49, __pyx_L7_error)
+            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 50, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
           }
           __pyx_v_last = __pyx_t_10;
           __pyx_t_10 = 0;
 
-          /* "workbench/ui/single.pyx":50
+          /* "workbench/ui/single.pyx":51
  *         first = available["date"].iloc[0].date()
  *         last = available["date"].iloc[-1].date()
  *         selected_dates = st.date_input(             # <<<<<<<<<<<<<<
@@ -4644,48 +4744,48 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  *             key=f"dates-{dataset.sha256}-{symbol}",
 */
           __pyx_t_4 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 50, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 51, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_17);
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_date_input); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 50, __pyx_L7_error)
+          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_17, __pyx_mstate_global->__pyx_n_u_date_input); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 51, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_5);
           __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
 
-          /* "workbench/ui/single.pyx":51
+          /* "workbench/ui/single.pyx":52
  *         last = available["date"].iloc[-1].date()
  *         selected_dates = st.date_input(
  *             "Date range", (first, last), min_value=first, max_value=last,             # <<<<<<<<<<<<<<
  *             key=f"dates-{dataset.sha256}-{symbol}",
  *         )
 */
-          __pyx_t_17 = PyTuple_New(2); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 51, __pyx_L7_error)
+          __pyx_t_17 = PyTuple_New(2); if (unlikely(!__pyx_t_17)) __PYX_ERR(0, 52, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_17);
           __Pyx_INCREF(__pyx_v_first);
           __Pyx_GIVEREF(__pyx_v_first);
-          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_17, 0, __pyx_v_first) != (0)) __PYX_ERR(0, 51, __pyx_L7_error);
+          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_17, 0, __pyx_v_first) != (0)) __PYX_ERR(0, 52, __pyx_L7_error);
           __Pyx_INCREF(__pyx_v_last);
           __Pyx_GIVEREF(__pyx_v_last);
-          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_17, 1, __pyx_v_last) != (0)) __PYX_ERR(0, 51, __pyx_L7_error);
+          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_17, 1, __pyx_v_last) != (0)) __PYX_ERR(0, 52, __pyx_L7_error);
 
-          /* "workbench/ui/single.pyx":52
+          /* "workbench/ui/single.pyx":53
  *         selected_dates = st.date_input(
  *             "Date range", (first, last), min_value=first, max_value=last,
  *             key=f"dates-{dataset.sha256}-{symbol}",             # <<<<<<<<<<<<<<
  *         )
  *         if len(selected_dates) != 2:
 */
-          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_sha256); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 52, __pyx_L7_error)
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_dataset, __pyx_mstate_global->__pyx_n_u_sha256); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 53, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
-          __pyx_t_15 = __Pyx_PyObject_FormatSimple(__pyx_t_2, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 52, __pyx_L7_error)
+          __pyx_t_15 = __Pyx_PyObject_FormatSimple(__pyx_t_2, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 53, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_15);
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          __pyx_t_2 = __Pyx_PyObject_FormatSimple(__pyx_v_symbol, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 52, __pyx_L7_error)
+          __pyx_t_2 = __Pyx_PyObject_FormatSimple(__pyx_v_symbol, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 53, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
           __pyx_t_27[0] = __pyx_mstate_global->__pyx_kp_u_dates;
           __pyx_t_27[1] = __pyx_t_15;
           __pyx_t_27[2] = __pyx_mstate_global->__pyx_kp_u_;
           __pyx_t_27[3] = __pyx_t_2;
           __pyx_t_18 = __Pyx_PyUnicode_Join(__pyx_t_27, 4, 6 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_15) + 1 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_2), 127 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_15) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_2));
-          if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 52, __pyx_L7_error)
+          if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 53, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_18);
           __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
@@ -4703,35 +4803,35 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
           #endif
           {
             PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Date_range, __pyx_t_17};
-            __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 50, __pyx_L7_error)
+            __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 51, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_v_first, __pyx_t_2, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 50, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_max_value, __pyx_v_last, __pyx_t_2, __pyx_callargs+3, 1) < 0) __PYX_ERR(0, 50, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_18, __pyx_t_2, __pyx_callargs+3, 2) < 0) __PYX_ERR(0, 50, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_v_first, __pyx_t_2, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 51, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_max_value, __pyx_v_last, __pyx_t_2, __pyx_callargs+3, 1) < 0) __PYX_ERR(0, 51, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_18, __pyx_t_2, __pyx_callargs+3, 2) < 0) __PYX_ERR(0, 51, __pyx_L7_error)
             __pyx_t_10 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_5, __pyx_callargs+__pyx_t_6, (3-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_2);
             __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
             __Pyx_DECREF(__pyx_t_17); __pyx_t_17 = 0;
             __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
             __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 50, __pyx_L7_error)
+            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 51, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
           }
           __pyx_v_selected_dates = __pyx_t_10;
           __pyx_t_10 = 0;
 
-          /* "workbench/ui/single.pyx":54
+          /* "workbench/ui/single.pyx":55
  *             key=f"dates-{dataset.sha256}-{symbol}",
  *         )
  *         if len(selected_dates) != 2:             # <<<<<<<<<<<<<<
  *             st.info("Select an end date.")
  *             return dataset, None, None
 */
-          __pyx_t_28 = PyObject_Length(__pyx_v_selected_dates); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 54, __pyx_L7_error)
+          __pyx_t_28 = PyObject_Length(__pyx_v_selected_dates); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 55, __pyx_L7_error)
           __pyx_t_14 = (__pyx_t_28 != 2);
           if (__pyx_t_14) {
 
-            /* "workbench/ui/single.pyx":55
+            /* "workbench/ui/single.pyx":56
  *         )
  *         if len(selected_dates) != 2:
  *             st.info("Select an end date.")             # <<<<<<<<<<<<<<
@@ -4739,9 +4839,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  *         start, end = selected_dates
 */
             __pyx_t_5 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 55, __pyx_L7_error)
+            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 56, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
-            __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_info); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 55, __pyx_L7_error)
+            __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_info); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 56, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_18);
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
             __pyx_t_6 = 1;
@@ -4761,12 +4861,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
               __pyx_t_10 = __Pyx_PyObject_FastCall(__pyx_t_18, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
               __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
               __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-              if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 55, __pyx_L7_error)
+              if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 56, __pyx_L7_error)
               __Pyx_GOTREF(__pyx_t_10);
             }
             __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
 
-            /* "workbench/ui/single.pyx":56
+            /* "workbench/ui/single.pyx":57
  *         if len(selected_dates) != 2:
  *             st.info("Select an end date.")
  *             return dataset, None, None             # <<<<<<<<<<<<<<
@@ -4774,22 +4874,22 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  *         bars = available.loc[
 */
             __Pyx_XDECREF(__pyx_r);
-            __pyx_t_10 = PyTuple_New(3); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 56, __pyx_L7_error)
+            __pyx_t_10 = PyTuple_New(3); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 57, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
             __Pyx_INCREF(__pyx_v_dataset);
             __Pyx_GIVEREF(__pyx_v_dataset);
-            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 0, __pyx_v_dataset) != (0)) __PYX_ERR(0, 56, __pyx_L7_error);
+            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 0, __pyx_v_dataset) != (0)) __PYX_ERR(0, 57, __pyx_L7_error);
             __Pyx_INCREF(Py_None);
             __Pyx_GIVEREF(Py_None);
-            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 1, Py_None) != (0)) __PYX_ERR(0, 56, __pyx_L7_error);
+            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 1, Py_None) != (0)) __PYX_ERR(0, 57, __pyx_L7_error);
             __Pyx_INCREF(Py_None);
             __Pyx_GIVEREF(Py_None);
-            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 2, Py_None) != (0)) __PYX_ERR(0, 56, __pyx_L7_error);
+            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 2, Py_None) != (0)) __PYX_ERR(0, 57, __pyx_L7_error);
             __pyx_r = __pyx_t_10;
             __pyx_t_10 = 0;
             goto __pyx_L11_try_return;
 
-            /* "workbench/ui/single.pyx":54
+            /* "workbench/ui/single.pyx":55
  *             key=f"dates-{dataset.sha256}-{symbol}",
  *         )
  *         if len(selected_dates) != 2:             # <<<<<<<<<<<<<<
@@ -4798,7 +4898,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
 */
           }
 
-          /* "workbench/ui/single.pyx":57
+          /* "workbench/ui/single.pyx":58
  *             st.info("Select an end date.")
  *             return dataset, None, None
  *         start, end = selected_dates             # <<<<<<<<<<<<<<
@@ -4811,7 +4911,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             if (unlikely(size != 2)) {
               if (size > 2) __Pyx_RaiseTooManyValuesError(2);
               else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-              __PYX_ERR(0, 57, __pyx_L7_error)
+              __PYX_ERR(0, 58, __pyx_L7_error)
             }
             #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
             if (likely(PyTuple_CheckExact(sequence))) {
@@ -4821,28 +4921,28 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
               __Pyx_INCREF(__pyx_t_18);
             } else {
               __pyx_t_10 = __Pyx_PyList_GetItemRef(sequence, 0);
-              if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 57, __pyx_L7_error)
+              if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 58, __pyx_L7_error)
               __Pyx_XGOTREF(__pyx_t_10);
               __pyx_t_18 = __Pyx_PyList_GetItemRef(sequence, 1);
-              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 57, __pyx_L7_error)
+              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 58, __pyx_L7_error)
               __Pyx_XGOTREF(__pyx_t_18);
             }
             #else
-            __pyx_t_10 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 57, __pyx_L7_error)
+            __pyx_t_10 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 58, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
-            __pyx_t_18 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 57, __pyx_L7_error)
+            __pyx_t_18 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 58, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_18);
             #endif
           } else {
             Py_ssize_t index = -1;
-            __pyx_t_5 = PyObject_GetIter(__pyx_v_selected_dates); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 57, __pyx_L7_error)
+            __pyx_t_5 = PyObject_GetIter(__pyx_v_selected_dates); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 58, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_5);
             __pyx_t_29 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_5);
             index = 0; __pyx_t_10 = __pyx_t_29(__pyx_t_5); if (unlikely(!__pyx_t_10)) goto __pyx_L31_unpacking_failed;
             __Pyx_GOTREF(__pyx_t_10);
             index = 1; __pyx_t_18 = __pyx_t_29(__pyx_t_5); if (unlikely(!__pyx_t_18)) goto __pyx_L31_unpacking_failed;
             __Pyx_GOTREF(__pyx_t_18);
-            if (__Pyx_IternextUnpackEndCheck(__pyx_t_29(__pyx_t_5), 2) < 0) __PYX_ERR(0, 57, __pyx_L7_error)
+            if (__Pyx_IternextUnpackEndCheck(__pyx_t_29(__pyx_t_5), 2) < 0) __PYX_ERR(0, 58, __pyx_L7_error)
             __pyx_t_29 = NULL;
             __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
             goto __pyx_L32_unpacking_done;
@@ -4850,7 +4950,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
             __pyx_t_29 = NULL;
             if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-            __PYX_ERR(0, 57, __pyx_L7_error)
+            __PYX_ERR(0, 58, __pyx_L7_error)
             __pyx_L32_unpacking_done:;
           }
           __pyx_v_start = __pyx_t_10;
@@ -4858,31 +4958,31 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
           __pyx_v_end = __pyx_t_18;
           __pyx_t_18 = 0;
 
-          /* "workbench/ui/single.pyx":58
+          /* "workbench/ui/single.pyx":59
  *             return dataset, None, None
  *         start, end = selected_dates
  *         bars = available.loc[             # <<<<<<<<<<<<<<
  *             available["date"].between(pd.Timestamp(start), pd.Timestamp(end))
  *         ].reset_index(drop=True)
 */
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_v_available, __pyx_mstate_global->__pyx_n_u_loc); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 58, __pyx_L7_error)
+          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_v_available, __pyx_mstate_global->__pyx_n_u_loc); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 59, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_5);
 
-          /* "workbench/ui/single.pyx":59
+          /* "workbench/ui/single.pyx":60
  *         start, end = selected_dates
  *         bars = available.loc[
  *             available["date"].between(pd.Timestamp(start), pd.Timestamp(end))             # <<<<<<<<<<<<<<
  *         ].reset_index(drop=True)
  *         if not 2 <= len(bars) <= 10_000:
 */
-          __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_v_available, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 59, __pyx_L7_error)
+          __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_v_available, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 60, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __pyx_t_17 = __pyx_t_4;
           __Pyx_INCREF(__pyx_t_17);
           __pyx_t_1 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_30, __pyx_mstate_global->__pyx_n_u_pd); if (unlikely(!__pyx_t_30)) __PYX_ERR(0, 59, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_30, __pyx_mstate_global->__pyx_n_u_pd); if (unlikely(!__pyx_t_30)) __PYX_ERR(0, 60, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_30);
-          __pyx_t_31 = __Pyx_PyObject_GetAttrStr(__pyx_t_30, __pyx_mstate_global->__pyx_n_u_Timestamp); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 59, __pyx_L7_error)
+          __pyx_t_31 = __Pyx_PyObject_GetAttrStr(__pyx_t_30, __pyx_mstate_global->__pyx_n_u_Timestamp); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 60, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_31);
           __Pyx_DECREF(__pyx_t_30); __pyx_t_30 = 0;
           __pyx_t_6 = 1;
@@ -4902,13 +5002,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __pyx_t_15 = __Pyx_PyObject_FastCall(__pyx_t_31, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
             __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-            if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 59, __pyx_L7_error)
+            if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 60, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_15);
           }
           __pyx_t_1 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_30, __pyx_mstate_global->__pyx_n_u_pd); if (unlikely(!__pyx_t_30)) __PYX_ERR(0, 59, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_30, __pyx_mstate_global->__pyx_n_u_pd); if (unlikely(!__pyx_t_30)) __PYX_ERR(0, 60, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_30);
-          __pyx_t_32 = __Pyx_PyObject_GetAttrStr(__pyx_t_30, __pyx_mstate_global->__pyx_n_u_Timestamp); if (unlikely(!__pyx_t_32)) __PYX_ERR(0, 59, __pyx_L7_error)
+          __pyx_t_32 = __Pyx_PyObject_GetAttrStr(__pyx_t_30, __pyx_mstate_global->__pyx_n_u_Timestamp); if (unlikely(!__pyx_t_32)) __PYX_ERR(0, 60, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_32);
           __Pyx_DECREF(__pyx_t_30); __pyx_t_30 = 0;
           __pyx_t_6 = 1;
@@ -4928,7 +5028,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __pyx_t_31 = __Pyx_PyObject_FastCall(__pyx_t_32, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
             __Pyx_DECREF(__pyx_t_32); __pyx_t_32 = 0;
-            if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 59, __pyx_L7_error)
+            if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 60, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_31);
           }
           __pyx_t_6 = 0;
@@ -4939,25 +5039,25 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
             __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 59, __pyx_L7_error)
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 60, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
           }
 
-          /* "workbench/ui/single.pyx":58
+          /* "workbench/ui/single.pyx":59
  *             return dataset, None, None
  *         start, end = selected_dates
  *         bars = available.loc[             # <<<<<<<<<<<<<<
  *             available["date"].between(pd.Timestamp(start), pd.Timestamp(end))
  *         ].reset_index(drop=True)
 */
-          __pyx_t_4 = __Pyx_PyObject_GetItem(__pyx_t_5, __pyx_t_2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 58, __pyx_L7_error)
+          __pyx_t_4 = __Pyx_PyObject_GetItem(__pyx_t_5, __pyx_t_2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 59, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
           __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
           __pyx_t_10 = __pyx_t_4;
           __Pyx_INCREF(__pyx_t_10);
 
-          /* "workbench/ui/single.pyx":60
+          /* "workbench/ui/single.pyx":61
  *         bars = available.loc[
  *             available["date"].between(pd.Timestamp(start), pd.Timestamp(end))
  *         ].reset_index(drop=True)             # <<<<<<<<<<<<<<
@@ -4967,27 +5067,27 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
           __pyx_t_6 = 0;
           {
             PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_10, NULL};
-            __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 60, __pyx_L7_error)
+            __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 61, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_drop, Py_True, __pyx_t_2, __pyx_callargs+1, 0) < 0) __PYX_ERR(0, 60, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_drop, Py_True, __pyx_t_2, __pyx_callargs+1, 0) < 0) __PYX_ERR(0, 61, __pyx_L7_error)
             __pyx_t_18 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_reset_index, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_2);
             __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 60, __pyx_L7_error)
+            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 61, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_18);
           }
           __pyx_v_bars = __pyx_t_18;
           __pyx_t_18 = 0;
 
-          /* "workbench/ui/single.pyx":61
+          /* "workbench/ui/single.pyx":62
  *             available["date"].between(pd.Timestamp(start), pd.Timestamp(end))
  *         ].reset_index(drop=True)
  *         if not 2 <= len(bars) <= 10_000:             # <<<<<<<<<<<<<<
  *             st.error("Select a date range with 2 to 10,000 daily bars.")
  *             return dataset, None, None
 */
-          __pyx_t_28 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 61, __pyx_L7_error)
+          __pyx_t_28 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 62, __pyx_L7_error)
           __pyx_t_14 = (2 <= __pyx_t_28);
           if (__pyx_t_14) {
             __pyx_t_14 = (__pyx_t_28 <= 0x2710);
@@ -4995,7 +5095,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
           __pyx_t_33 = (!__pyx_t_14);
           if (__pyx_t_33) {
 
-            /* "workbench/ui/single.pyx":62
+            /* "workbench/ui/single.pyx":63
  *         ].reset_index(drop=True)
  *         if not 2 <= len(bars) <= 10_000:
  *             st.error("Select a date range with 2 to 10,000 daily bars.")             # <<<<<<<<<<<<<<
@@ -5003,9 +5103,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  * 
 */
             __pyx_t_4 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 62, __pyx_L7_error)
+            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 63, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_2);
-            __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_error); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 62, __pyx_L7_error)
+            __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_error); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 63, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_10);
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
             __pyx_t_6 = 1;
@@ -5025,35 +5125,35 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
               __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_10, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
               __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
               __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 62, __pyx_L7_error)
+              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 63, __pyx_L7_error)
               __Pyx_GOTREF(__pyx_t_18);
             }
             __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
 
-            /* "workbench/ui/single.pyx":63
+            /* "workbench/ui/single.pyx":64
  *         if not 2 <= len(bars) <= 10_000:
  *             st.error("Select a date range with 2 to 10,000 daily bars.")
  *             return dataset, None, None             # <<<<<<<<<<<<<<
  * 
- *         holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
+ *         holdout_bars = 0
 */
             __Pyx_XDECREF(__pyx_r);
-            __pyx_t_18 = PyTuple_New(3); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 63, __pyx_L7_error)
+            __pyx_t_18 = PyTuple_New(3); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 64, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_18);
             __Pyx_INCREF(__pyx_v_dataset);
             __Pyx_GIVEREF(__pyx_v_dataset);
-            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_18, 0, __pyx_v_dataset) != (0)) __PYX_ERR(0, 63, __pyx_L7_error);
+            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_18, 0, __pyx_v_dataset) != (0)) __PYX_ERR(0, 64, __pyx_L7_error);
             __Pyx_INCREF(Py_None);
             __Pyx_GIVEREF(Py_None);
-            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_18, 1, Py_None) != (0)) __PYX_ERR(0, 63, __pyx_L7_error);
+            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_18, 1, Py_None) != (0)) __PYX_ERR(0, 64, __pyx_L7_error);
             __Pyx_INCREF(Py_None);
             __Pyx_GIVEREF(Py_None);
-            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_18, 2, Py_None) != (0)) __PYX_ERR(0, 63, __pyx_L7_error);
+            if (__Pyx_PyTuple_SET_ITEM(__pyx_t_18, 2, Py_None) != (0)) __PYX_ERR(0, 64, __pyx_L7_error);
             __pyx_r = __pyx_t_18;
             __pyx_t_18 = 0;
             goto __pyx_L11_try_return;
 
-            /* "workbench/ui/single.pyx":61
+            /* "workbench/ui/single.pyx":62
  *             available["date"].between(pd.Timestamp(start), pd.Timestamp(end))
  *         ].reset_index(drop=True)
  *         if not 2 <= len(bars) <= 10_000:             # <<<<<<<<<<<<<<
@@ -5062,72 +5162,511 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
 */
           }
 
-          /* "workbench/ui/single.pyx":65
+          /* "workbench/ui/single.pyx":66
  *             return dataset, None, None
  * 
- *         holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")             # <<<<<<<<<<<<<<
- *         holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
- *         holdout_start = bars["date"].iloc[-holdout_bars].date()
+ *         holdout_bars = 0             # <<<<<<<<<<<<<<
+ *         if walk_forward:
+ *             st.caption(f"{len(bars):,} daily bars in the selected range")
 */
-          __pyx_t_10 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 65, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_slider); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 65, __pyx_L7_error)
+          __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
+          __pyx_v_holdout_bars = __pyx_mstate_global->__pyx_int_0;
+
+          /* "workbench/ui/single.pyx":67
+ * 
+ *         holdout_bars = 0
+ *         if walk_forward:             # <<<<<<<<<<<<<<
+ *             st.caption(f"{len(bars):,} daily bars in the selected range")
+ *         else:
+*/
+          __pyx_t_33 = __Pyx_PyObject_IsTrue(__pyx_v_walk_forward); if (unlikely((__pyx_t_33 < 0))) __PYX_ERR(0, 67, __pyx_L7_error)
+          if (__pyx_t_33) {
+
+            /* "workbench/ui/single.pyx":68
+ *         holdout_bars = 0
+ *         if walk_forward:
+ *             st.caption(f"{len(bars):,} daily bars in the selected range")             # <<<<<<<<<<<<<<
+ *         else:
+ *             holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
+*/
+            __pyx_t_10 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 68, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 68, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_2);
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __pyx_t_28 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 68, __pyx_L7_error)
+            __pyx_t_4 = PyLong_FromSsize_t(__pyx_t_28); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 68, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_5 = __Pyx_PyObject_Format(__pyx_t_4, __pyx_mstate_global->__pyx_kp_u__2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 68, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_5);
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __pyx_t_4 = __Pyx_PyUnicode_ConcatInPlace(__pyx_t_5, __pyx_mstate_global->__pyx_kp_u_daily_bars_in_the_selected_rang); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 68, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+            __pyx_t_6 = 1;
+            #if CYTHON_UNPACK_METHODS
+            if (unlikely(PyMethod_Check(__pyx_t_2))) {
+              __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_2);
+              assert(__pyx_t_10);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+              __Pyx_INCREF(__pyx_t_10);
+              __Pyx_INCREF(__pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
+              __pyx_t_6 = 0;
+            }
+            #endif
+            {
+              PyObject *__pyx_callargs[2] = {__pyx_t_10, __pyx_t_4};
+              __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+              __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 68, __pyx_L7_error)
+              __Pyx_GOTREF(__pyx_t_18);
+            }
+            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+
+            /* "workbench/ui/single.pyx":67
+ * 
+ *         holdout_bars = 0
+ *         if walk_forward:             # <<<<<<<<<<<<<<
+ *             st.caption(f"{len(bars):,} daily bars in the selected range")
+ *         else:
+*/
+            goto __pyx_L34;
+          }
+
+          /* "workbench/ui/single.pyx":70
+ *             st.caption(f"{len(bars):,} daily bars in the selected range")
+ *         else:
+ *             holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")             # <<<<<<<<<<<<<<
+ *             holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
+ *             holdout_start = bars["date"].iloc[-holdout_bars].date()
+*/
+          /*else*/ {
+            __pyx_t_2 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 70, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_slider); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 70, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_10);
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_DEFAULT_HOLDOUT_SHARE); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 70, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_6 = 1;
+            #if CYTHON_UNPACK_METHODS
+            if (unlikely(PyMethod_Check(__pyx_t_10))) {
+              __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_10);
+              assert(__pyx_t_2);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_10);
+              __Pyx_INCREF(__pyx_t_2);
+              __Pyx_INCREF(__pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_10, __pyx__function);
+              __pyx_t_6 = 0;
+            }
+            #endif
+            {
+              PyObject *__pyx_callargs[5 + ((CYTHON_VECTORCALL) ? 2 : 0)] = {__pyx_t_2, __pyx_mstate_global->__pyx_kp_u_Holdout_share, __pyx_mstate_global->__pyx_int_10, __pyx_mstate_global->__pyx_int_50, __pyx_t_4};
+              __pyx_t_5 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 70, __pyx_L7_error)
+              __Pyx_GOTREF(__pyx_t_5);
+              if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_step, __pyx_mstate_global->__pyx_int_5, __pyx_t_5, __pyx_callargs+5, 0) < 0) __PYX_ERR(0, 70, __pyx_L7_error)
+              if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_format, __pyx_mstate_global->__pyx_kp_u_d, __pyx_t_5, __pyx_callargs+5, 1) < 0) __PYX_ERR(0, 70, __pyx_L7_error)
+              __pyx_t_18 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_10, __pyx_callargs+__pyx_t_6, (5-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_5);
+              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+              __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+              __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+              __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 70, __pyx_L7_error)
+              __Pyx_GOTREF(__pyx_t_18);
+            }
+            __pyx_v_holdout = __pyx_t_18;
+            __pyx_t_18 = 0;
+
+            /* "workbench/ui/single.pyx":71
+ *         else:
+ *             holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
+ *             holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))             # <<<<<<<<<<<<<<
+ *             holdout_start = bars["date"].iloc[-holdout_bars].date()
+ *             st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")
+*/
+            __pyx_t_10 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_math); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_5);
+            __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_ceil); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+            __pyx_t_28 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 71, __pyx_L7_error)
+            __pyx_t_5 = PyLong_FromSsize_t(__pyx_t_28); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_5);
+            __pyx_t_2 = PyNumber_Multiply(__pyx_t_5, __pyx_v_holdout); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_2);
+            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+            __pyx_t_5 = __Pyx_PyLong_TrueDivideObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_100, 0x64, 0, 0); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_5);
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __pyx_t_6 = 1;
+            #if CYTHON_UNPACK_METHODS
+            if (unlikely(PyMethod_Check(__pyx_t_4))) {
+              __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_4);
+              assert(__pyx_t_10);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
+              __Pyx_INCREF(__pyx_t_10);
+              __Pyx_INCREF(__pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
+              __pyx_t_6 = 0;
+            }
+            #endif
+            {
+              PyObject *__pyx_callargs[2] = {__pyx_t_10, __pyx_t_5};
+              __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+              __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+              __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 71, __pyx_L7_error)
+              __Pyx_GOTREF(__pyx_t_18);
+            }
+            __pyx_t_34 = 1;
+            __pyx_t_5 = __Pyx_PyLong_From_long(__pyx_t_34); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_5);
+            __pyx_t_10 = PyObject_RichCompare(__pyx_t_18, __pyx_t_5, Py_GT); __Pyx_XGOTREF(__pyx_t_10); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+            __pyx_t_33 = __Pyx_PyObject_IsTrue(__pyx_t_10); if (unlikely((__pyx_t_33 < 0))) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+            if (__pyx_t_33) {
+              __Pyx_INCREF(__pyx_t_18);
+              __pyx_t_4 = __pyx_t_18;
+            } else {
+              __pyx_t_10 = __Pyx_PyLong_From_long(__pyx_t_34); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 71, __pyx_L7_error)
+              __Pyx_GOTREF(__pyx_t_10);
+              __pyx_t_4 = __pyx_t_10;
+              __pyx_t_10 = 0;
+            }
+            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+            __Pyx_INCREF(__pyx_t_4);
+            __pyx_t_18 = __pyx_t_4;
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __pyx_t_28 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 71, __pyx_L7_error)
+            __pyx_t_35 = (__pyx_t_28 - 1);
+            __pyx_t_10 = PyLong_FromSsize_t(__pyx_t_35); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_10);
+            __pyx_t_5 = PyObject_RichCompare(__pyx_t_18, __pyx_t_10, Py_LT); __Pyx_XGOTREF(__pyx_t_5); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+            __pyx_t_33 = __Pyx_PyObject_IsTrue(__pyx_t_5); if (unlikely((__pyx_t_33 < 0))) __PYX_ERR(0, 71, __pyx_L7_error)
+            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+            if (__pyx_t_33) {
+              __Pyx_INCREF(__pyx_t_18);
+              __pyx_t_4 = __pyx_t_18;
+            } else {
+              __pyx_t_5 = PyLong_FromSsize_t(__pyx_t_35); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 71, __pyx_L7_error)
+              __Pyx_GOTREF(__pyx_t_5);
+              __pyx_t_4 = __pyx_t_5;
+              __pyx_t_5 = 0;
+            }
+            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+            __pyx_t_18 = __pyx_t_4;
+            __Pyx_INCREF(__pyx_t_18);
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __Pyx_DECREF_SET(__pyx_v_holdout_bars, __pyx_t_18);
+            __pyx_t_18 = 0;
+
+            /* "workbench/ui/single.pyx":72
+ *             holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
+ *             holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
+ *             holdout_start = bars["date"].iloc[-holdout_bars].date()             # <<<<<<<<<<<<<<
+ *             st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")
+ *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
+*/
+            __pyx_t_5 = __Pyx_PyObject_Dict_GetItem(__pyx_v_bars, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 72, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_5);
+            __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 72, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_10);
+            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+            __pyx_t_5 = PyNumber_Negative(__pyx_v_holdout_bars); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 72, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_5);
+            __pyx_t_2 = __Pyx_PyObject_GetItem(__pyx_t_10, __pyx_t_5); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 72, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_2);
+            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+            __pyx_t_4 = __pyx_t_2;
+            __Pyx_INCREF(__pyx_t_4);
+            __pyx_t_6 = 0;
+            {
+              PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
+              __pyx_t_18 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_date, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 72, __pyx_L7_error)
+              __Pyx_GOTREF(__pyx_t_18);
+            }
+            __pyx_v_holdout_start = __pyx_t_18;
+            __pyx_t_18 = 0;
+
+            /* "workbench/ui/single.pyx":73
+ *             holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
+ *             holdout_start = bars["date"].iloc[-holdout_bars].date()
+ *             st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")             # <<<<<<<<<<<<<<
+ *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
+ *         fee_column, slip_column = st.columns(2)
+*/
+            __pyx_t_2 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 73, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 73, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_5);
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __pyx_t_35 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_35 == ((Py_ssize_t)-1))) __PYX_ERR(0, 73, __pyx_L7_error)
+            __pyx_t_4 = PyLong_FromSsize_t(__pyx_t_35); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 73, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_10 = __Pyx_PyObject_Format(__pyx_t_4, __pyx_mstate_global->__pyx_kp_u__2); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 73, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_10);
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __pyx_t_4 = __Pyx_PyObject_Format(__pyx_v_holdout_start, __pyx_mstate_global->__pyx_kp_u_d_b_Y); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 73, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_36[0] = __pyx_t_10;
+            __pyx_t_36[1] = __pyx_mstate_global->__pyx_kp_u_bars_Holdout_starts;
+            __pyx_t_36[2] = __pyx_t_4;
+            __pyx_t_31 = __Pyx_PyUnicode_Join(__pyx_t_36, 3, __Pyx_PyUnicode_GET_LENGTH(__pyx_t_10) + 23 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_4), 255 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_10) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_4));
+            if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 73, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_31);
+            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __pyx_t_6 = 1;
+            #if CYTHON_UNPACK_METHODS
+            if (unlikely(PyMethod_Check(__pyx_t_5))) {
+              __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_5);
+              assert(__pyx_t_2);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_5);
+              __Pyx_INCREF(__pyx_t_2);
+              __Pyx_INCREF(__pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_5, __pyx__function);
+              __pyx_t_6 = 0;
+            }
+            #endif
+            {
+              PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_t_31};
+              __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_5, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+              __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
+              __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 73, __pyx_L7_error)
+              __Pyx_GOTREF(__pyx_t_18);
+            }
+            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+          }
+          __pyx_L34:;
+
+          /* "workbench/ui/single.pyx":74
+ *             holdout_start = bars["date"].iloc[-holdout_bars].date()
+ *             st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")
+ *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)             # <<<<<<<<<<<<<<
+ *         fee_column, slip_column = st.columns(2)
+ *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
+*/
+          __pyx_t_5 = NULL;
+          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 74, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_31);
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_number_input); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 74, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_2);
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_DEFAULT_HOLDOUT_SHARE); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 65, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_4);
+          __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
+          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_DEFAULT_CAPITAL); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 74, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_31);
           __pyx_t_6 = 1;
           #if CYTHON_UNPACK_METHODS
           if (unlikely(PyMethod_Check(__pyx_t_2))) {
-            __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_2);
-            assert(__pyx_t_10);
+            __pyx_t_5 = PyMethod_GET_SELF(__pyx_t_2);
+            assert(__pyx_t_5);
             PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
-            __Pyx_INCREF(__pyx_t_10);
+            __Pyx_INCREF(__pyx_t_5);
             __Pyx_INCREF(__pyx__function);
             __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
             __pyx_t_6 = 0;
           }
           #endif
           {
-            PyObject *__pyx_callargs[5 + ((CYTHON_VECTORCALL) ? 2 : 0)] = {__pyx_t_10, __pyx_mstate_global->__pyx_kp_u_Holdout_share, __pyx_mstate_global->__pyx_int_10, __pyx_mstate_global->__pyx_int_50, __pyx_t_4};
-            __pyx_t_5 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 65, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_5);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_step, __pyx_mstate_global->__pyx_int_5, __pyx_t_5, __pyx_callargs+5, 0) < 0) __PYX_ERR(0, 65, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_format, __pyx_mstate_global->__pyx_kp_u_d, __pyx_t_5, __pyx_callargs+5, 1) < 0) __PYX_ERR(0, 65, __pyx_L7_error)
-            __pyx_t_18 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_2, __pyx_callargs+__pyx_t_6, (5-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_5);
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_5, __pyx_mstate_global->__pyx_kp_u_Starting_capital};
+            __pyx_t_4 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 74, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_float_1_0, __pyx_t_4, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 74, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, __pyx_t_31, __pyx_t_4, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 74, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_step, __pyx_mstate_global->__pyx_float_1000_0, __pyx_t_4, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 74, __pyx_L7_error)
+            __pyx_t_18 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_2, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_4);
+            __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
+            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 65, __pyx_L7_error)
+            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 74, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_18);
           }
-          __pyx_v_holdout = __pyx_t_18;
+          __pyx_v_capital = __pyx_t_18;
           __pyx_t_18 = 0;
 
-          /* "workbench/ui/single.pyx":66
- * 
- *         holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
- *         holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))             # <<<<<<<<<<<<<<
- *         holdout_start = bars["date"].iloc[-holdout_bars].date()
- *         st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")
+          /* "workbench/ui/single.pyx":75
+ *             st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")
+ *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
+ *         fee_column, slip_column = st.columns(2)             # <<<<<<<<<<<<<<
+ *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
+ *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
 */
           __pyx_t_2 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_math); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_5);
-          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_ceil); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 66, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 75, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_4);
-          __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-          __pyx_t_28 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 66, __pyx_L7_error)
-          __pyx_t_5 = PyLong_FromSsize_t(__pyx_t_28); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_5);
-          __pyx_t_10 = PyNumber_Multiply(__pyx_t_5, __pyx_v_holdout); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_10);
-          __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-          __pyx_t_5 = __Pyx_PyLong_TrueDivideObjC(__pyx_t_10, __pyx_mstate_global->__pyx_int_100, 0x64, 0, 0); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_5);
-          __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+          __pyx_t_31 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 75, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_31);
+          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+          __pyx_t_6 = 1;
+          #if CYTHON_UNPACK_METHODS
+          if (unlikely(PyMethod_Check(__pyx_t_31))) {
+            __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_31);
+            assert(__pyx_t_2);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_31);
+            __Pyx_INCREF(__pyx_t_2);
+            __Pyx_INCREF(__pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_31, __pyx__function);
+            __pyx_t_6 = 0;
+          }
+          #endif
+          {
+            PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_mstate_global->__pyx_int_2};
+            __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_31, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
+            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 75, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_18);
+          }
+          if ((likely(PyTuple_CheckExact(__pyx_t_18))) || (PyList_CheckExact(__pyx_t_18))) {
+            PyObject* sequence = __pyx_t_18;
+            Py_ssize_t size = __Pyx_PySequence_SIZE(sequence);
+            if (unlikely(size != 2)) {
+              if (size > 2) __Pyx_RaiseTooManyValuesError(2);
+              else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
+              __PYX_ERR(0, 75, __pyx_L7_error)
+            }
+            #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
+            if (likely(PyTuple_CheckExact(sequence))) {
+              __pyx_t_31 = PyTuple_GET_ITEM(sequence, 0);
+              __Pyx_INCREF(__pyx_t_31);
+              __pyx_t_2 = PyTuple_GET_ITEM(sequence, 1);
+              __Pyx_INCREF(__pyx_t_2);
+            } else {
+              __pyx_t_31 = __Pyx_PyList_GetItemRef(sequence, 0);
+              if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 75, __pyx_L7_error)
+              __Pyx_XGOTREF(__pyx_t_31);
+              __pyx_t_2 = __Pyx_PyList_GetItemRef(sequence, 1);
+              if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 75, __pyx_L7_error)
+              __Pyx_XGOTREF(__pyx_t_2);
+            }
+            #else
+            __pyx_t_31 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 75, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_31);
+            __pyx_t_2 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 75, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_2);
+            #endif
+            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+          } else {
+            Py_ssize_t index = -1;
+            __pyx_t_4 = PyObject_GetIter(__pyx_t_18); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 75, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+            __pyx_t_29 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_4);
+            index = 0; __pyx_t_31 = __pyx_t_29(__pyx_t_4); if (unlikely(!__pyx_t_31)) goto __pyx_L35_unpacking_failed;
+            __Pyx_GOTREF(__pyx_t_31);
+            index = 1; __pyx_t_2 = __pyx_t_29(__pyx_t_4); if (unlikely(!__pyx_t_2)) goto __pyx_L35_unpacking_failed;
+            __Pyx_GOTREF(__pyx_t_2);
+            if (__Pyx_IternextUnpackEndCheck(__pyx_t_29(__pyx_t_4), 2) < 0) __PYX_ERR(0, 75, __pyx_L7_error)
+            __pyx_t_29 = NULL;
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            goto __pyx_L36_unpacking_done;
+            __pyx_L35_unpacking_failed:;
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __pyx_t_29 = NULL;
+            if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
+            __PYX_ERR(0, 75, __pyx_L7_error)
+            __pyx_L36_unpacking_done:;
+          }
+          __pyx_v_fee_column = __pyx_t_31;
+          __pyx_t_31 = 0;
+          __pyx_v_slip_column = __pyx_t_2;
+          __pyx_t_2 = 0;
+
+          /* "workbench/ui/single.pyx":76
+ *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
+ *         fee_column, slip_column = st.columns(2)
+ *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)             # <<<<<<<<<<<<<<
+ *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
+ *         volume_percent = st.number_input(
+*/
+          __pyx_t_2 = __pyx_v_fee_column;
+          __Pyx_INCREF(__pyx_t_2);
+          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_DEFAULT_FEE_BPS); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 76, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_31);
+          __pyx_t_6 = 0;
+          {
+            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_2, __pyx_mstate_global->__pyx_kp_u_Fee_bps};
+            __pyx_t_4 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 76, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_float_0_0, __pyx_t_4, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 76, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_max_value, __pyx_mstate_global->__pyx_float_1000_0, __pyx_t_4, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 76, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, __pyx_t_31, __pyx_t_4, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 76, __pyx_L7_error)
+            __pyx_t_18 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_number_input, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_4);
+            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 76, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_18);
+          }
+          __pyx_v_fee = __pyx_t_18;
+          __pyx_t_18 = 0;
+
+          /* "workbench/ui/single.pyx":77
+ *         fee_column, slip_column = st.columns(2)
+ *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
+ *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)             # <<<<<<<<<<<<<<
+ *         volume_percent = st.number_input(
+ *             "Max fill (% of signal-day volume)", min_value=0.0, max_value=100.0, value=None,
+*/
+          __pyx_t_4 = __pyx_v_slip_column;
+          __Pyx_INCREF(__pyx_t_4);
+          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_DEFAULT_SLIPPAGE_BPS); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 77, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_31);
+          __pyx_t_6 = 0;
+          {
+            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Slip_bps};
+            __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 77, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_2);
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_float_0_0, __pyx_t_2, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 77, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_max_value, __pyx_mstate_global->__pyx_float_1000_0, __pyx_t_2, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 77, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, __pyx_t_31, __pyx_t_2, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 77, __pyx_L7_error)
+            __pyx_t_18 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_number_input, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_2);
+            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 77, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_18);
+          }
+          __pyx_v_slippage = __pyx_t_18;
+          __pyx_t_18 = 0;
+
+          /* "workbench/ui/single.pyx":78
+ *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
+ *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
+ *         volume_percent = st.number_input(             # <<<<<<<<<<<<<<
+ *             "Max fill (% of signal-day volume)", min_value=0.0, max_value=100.0, value=None,
+ *             help="Leave blank for unrestricted fills. The cap uses the volume of the signal session.",
+*/
+          __pyx_t_2 = NULL;
+          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 78, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_31);
+          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_number_input); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 78, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_4);
+          __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
+
+          /* "workbench/ui/single.pyx":79
+ *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
+ *         volume_percent = st.number_input(
+ *             "Max fill (% of signal-day volume)", min_value=0.0, max_value=100.0, value=None,             # <<<<<<<<<<<<<<
+ *             help="Leave blank for unrestricted fills. The cap uses the volume of the signal session.",
+ *         )
+*/
           __pyx_t_6 = 1;
           #if CYTHON_UNPACK_METHODS
           if (unlikely(PyMethod_Check(__pyx_t_4))) {
@@ -5141,385 +5680,24 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
           }
           #endif
           {
-            PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_t_5};
-            __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 66, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_18);
-          }
-          __pyx_t_34 = 1;
-          __pyx_t_5 = __Pyx_PyLong_From_long(__pyx_t_34); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_5);
-          __pyx_t_2 = PyObject_RichCompare(__pyx_t_18, __pyx_t_5, Py_GT); __Pyx_XGOTREF(__pyx_t_2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-          __pyx_t_33 = __Pyx_PyObject_IsTrue(__pyx_t_2); if (unlikely((__pyx_t_33 < 0))) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          if (__pyx_t_33) {
-            __Pyx_INCREF(__pyx_t_18);
-            __pyx_t_4 = __pyx_t_18;
-          } else {
-            __pyx_t_2 = __Pyx_PyLong_From_long(__pyx_t_34); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 66, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_2);
-            __pyx_t_4 = __pyx_t_2;
-            __pyx_t_2 = 0;
-          }
-          __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-          __Pyx_INCREF(__pyx_t_4);
-          __pyx_t_18 = __pyx_t_4;
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_t_28 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_28 == ((Py_ssize_t)-1))) __PYX_ERR(0, 66, __pyx_L7_error)
-          __pyx_t_35 = (__pyx_t_28 - 1);
-          __pyx_t_2 = PyLong_FromSsize_t(__pyx_t_35); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_2);
-          __pyx_t_5 = PyObject_RichCompare(__pyx_t_18, __pyx_t_2, Py_LT); __Pyx_XGOTREF(__pyx_t_5); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          __pyx_t_33 = __Pyx_PyObject_IsTrue(__pyx_t_5); if (unlikely((__pyx_t_33 < 0))) __PYX_ERR(0, 66, __pyx_L7_error)
-          __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-          if (__pyx_t_33) {
-            __Pyx_INCREF(__pyx_t_18);
-            __pyx_t_4 = __pyx_t_18;
-          } else {
-            __pyx_t_5 = PyLong_FromSsize_t(__pyx_t_35); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 66, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_5);
-            __pyx_t_4 = __pyx_t_5;
-            __pyx_t_5 = 0;
-          }
-          __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-          __pyx_t_18 = __pyx_t_4;
-          __Pyx_INCREF(__pyx_t_18);
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_v_holdout_bars = __pyx_t_18;
-          __pyx_t_18 = 0;
-
-          /* "workbench/ui/single.pyx":67
- *         holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
- *         holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
- *         holdout_start = bars["date"].iloc[-holdout_bars].date()             # <<<<<<<<<<<<<<
- *         st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")
- *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
-*/
-          __pyx_t_5 = __Pyx_PyObject_Dict_GetItem(__pyx_v_bars, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 67, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_5);
-          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 67, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_2);
-          __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-          __pyx_t_5 = PyNumber_Negative(__pyx_v_holdout_bars); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 67, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_5);
-          __pyx_t_10 = __Pyx_PyObject_GetItem(__pyx_t_2, __pyx_t_5); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 67, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_10);
-          __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-          __pyx_t_4 = __pyx_t_10;
-          __Pyx_INCREF(__pyx_t_4);
-          __pyx_t_6 = 0;
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
-            __pyx_t_18 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_date, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 67, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_18);
-          }
-          __pyx_v_holdout_start = __pyx_t_18;
-          __pyx_t_18 = 0;
-
-          /* "workbench/ui/single.pyx":68
- *         holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
- *         holdout_start = bars["date"].iloc[-holdout_bars].date()
- *         st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")             # <<<<<<<<<<<<<<
- *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
- *         fee_column, slip_column = st.columns(2)
-*/
-          __pyx_t_10 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 68, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 68, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_5);
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_t_35 = PyObject_Length(__pyx_v_bars); if (unlikely(__pyx_t_35 == ((Py_ssize_t)-1))) __PYX_ERR(0, 68, __pyx_L7_error)
-          __pyx_t_4 = PyLong_FromSsize_t(__pyx_t_35); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 68, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __pyx_t_2 = __Pyx_PyObject_Format(__pyx_t_4, __pyx_mstate_global->__pyx_kp_u__2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 68, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_2);
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_t_4 = __Pyx_PyObject_Format(__pyx_v_holdout_start, __pyx_mstate_global->__pyx_kp_u_d_b_Y); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 68, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __pyx_t_36[0] = __pyx_t_2;
-          __pyx_t_36[1] = __pyx_mstate_global->__pyx_kp_u_bars_Holdout_starts;
-          __pyx_t_36[2] = __pyx_t_4;
-          __pyx_t_31 = __Pyx_PyUnicode_Join(__pyx_t_36, 3, __Pyx_PyUnicode_GET_LENGTH(__pyx_t_2) + 23 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_4), 255 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_2) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_4));
-          if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 68, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_31);
-          __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_t_6 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_5))) {
-            __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_5);
-            assert(__pyx_t_10);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_5);
-            __Pyx_INCREF(__pyx_t_10);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_5, __pyx__function);
-            __pyx_t_6 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_10, __pyx_t_31};
-            __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_5, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-            __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 68, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_18);
-          }
-          __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-
-          /* "workbench/ui/single.pyx":69
- *         holdout_start = bars["date"].iloc[-holdout_bars].date()
- *         st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")
- *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)             # <<<<<<<<<<<<<<
- *         fee_column, slip_column = st.columns(2)
- *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
-*/
-          __pyx_t_5 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 69, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_31);
-          __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_number_input); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 69, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_10);
-          __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_DEFAULT_CAPITAL); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 69, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_31);
-          __pyx_t_6 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_10))) {
-            __pyx_t_5 = PyMethod_GET_SELF(__pyx_t_10);
-            assert(__pyx_t_5);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_10);
-            __Pyx_INCREF(__pyx_t_5);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_10, __pyx__function);
-            __pyx_t_6 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_5, __pyx_mstate_global->__pyx_kp_u_Starting_capital};
-            __pyx_t_4 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 69, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_4);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_float_1_0, __pyx_t_4, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 69, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, __pyx_t_31, __pyx_t_4, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 69, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_step, __pyx_mstate_global->__pyx_float_1000_0, __pyx_t_4, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 69, __pyx_L7_error)
-            __pyx_t_18 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_10, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_4);
-            __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
-            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 69, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_18);
-          }
-          __pyx_v_capital = __pyx_t_18;
-          __pyx_t_18 = 0;
-
-          /* "workbench/ui/single.pyx":70
- *         st.caption(f"{len(bars):,} bars  Holdout starts {holdout_start:%d %b %Y}")
- *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
- *         fee_column, slip_column = st.columns(2)             # <<<<<<<<<<<<<<
- *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
- *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
-*/
-          __pyx_t_10 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 70, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __pyx_t_31 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 70, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_31);
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_t_6 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_31))) {
-            __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_31);
-            assert(__pyx_t_10);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_31);
-            __Pyx_INCREF(__pyx_t_10);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_31, __pyx__function);
-            __pyx_t_6 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_10, __pyx_mstate_global->__pyx_int_2};
-            __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_31, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 70, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_18);
-          }
-          if ((likely(PyTuple_CheckExact(__pyx_t_18))) || (PyList_CheckExact(__pyx_t_18))) {
-            PyObject* sequence = __pyx_t_18;
-            Py_ssize_t size = __Pyx_PySequence_SIZE(sequence);
-            if (unlikely(size != 2)) {
-              if (size > 2) __Pyx_RaiseTooManyValuesError(2);
-              else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-              __PYX_ERR(0, 70, __pyx_L7_error)
-            }
-            #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
-            if (likely(PyTuple_CheckExact(sequence))) {
-              __pyx_t_31 = PyTuple_GET_ITEM(sequence, 0);
-              __Pyx_INCREF(__pyx_t_31);
-              __pyx_t_10 = PyTuple_GET_ITEM(sequence, 1);
-              __Pyx_INCREF(__pyx_t_10);
-            } else {
-              __pyx_t_31 = __Pyx_PyList_GetItemRef(sequence, 0);
-              if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 70, __pyx_L7_error)
-              __Pyx_XGOTREF(__pyx_t_31);
-              __pyx_t_10 = __Pyx_PyList_GetItemRef(sequence, 1);
-              if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 70, __pyx_L7_error)
-              __Pyx_XGOTREF(__pyx_t_10);
-            }
-            #else
-            __pyx_t_31 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 70, __pyx_L7_error)
+            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 4 : 0)] = {__pyx_t_2, __pyx_mstate_global->__pyx_kp_u_Max_fill_of_signal_day_volume};
+            __pyx_t_31 = __Pyx_MakeVectorcallBuilderKwds(4); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 78, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_31);
-            __pyx_t_10 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 70, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_10);
-            #endif
-            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-          } else {
-            Py_ssize_t index = -1;
-            __pyx_t_4 = PyObject_GetIter(__pyx_t_18); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 70, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_4);
-            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-            __pyx_t_29 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_4);
-            index = 0; __pyx_t_31 = __pyx_t_29(__pyx_t_4); if (unlikely(!__pyx_t_31)) goto __pyx_L34_unpacking_failed;
-            __Pyx_GOTREF(__pyx_t_31);
-            index = 1; __pyx_t_10 = __pyx_t_29(__pyx_t_4); if (unlikely(!__pyx_t_10)) goto __pyx_L34_unpacking_failed;
-            __Pyx_GOTREF(__pyx_t_10);
-            if (__Pyx_IternextUnpackEndCheck(__pyx_t_29(__pyx_t_4), 2) < 0) __PYX_ERR(0, 70, __pyx_L7_error)
-            __pyx_t_29 = NULL;
-            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            goto __pyx_L35_unpacking_done;
-            __pyx_L34_unpacking_failed:;
-            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __pyx_t_29 = NULL;
-            if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-            __PYX_ERR(0, 70, __pyx_L7_error)
-            __pyx_L35_unpacking_done:;
-          }
-          __pyx_v_fee_column = __pyx_t_31;
-          __pyx_t_31 = 0;
-          __pyx_v_slip_column = __pyx_t_10;
-          __pyx_t_10 = 0;
-
-          /* "workbench/ui/single.pyx":71
- *         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
- *         fee_column, slip_column = st.columns(2)
- *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)             # <<<<<<<<<<<<<<
- *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
- *         volume_percent = st.number_input(
-*/
-          __pyx_t_10 = __pyx_v_fee_column;
-          __Pyx_INCREF(__pyx_t_10);
-          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_DEFAULT_FEE_BPS); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 71, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_31);
-          __pyx_t_6 = 0;
-          {
-            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_10, __pyx_mstate_global->__pyx_kp_u_Fee_bps};
-            __pyx_t_4 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 71, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_4);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_float_0_0, __pyx_t_4, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 71, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_max_value, __pyx_mstate_global->__pyx_float_1000_0, __pyx_t_4, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 71, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, __pyx_t_31, __pyx_t_4, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 71, __pyx_L7_error)
-            __pyx_t_18 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_number_input, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_4);
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 71, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_18);
-          }
-          __pyx_v_fee = __pyx_t_18;
-          __pyx_t_18 = 0;
-
-          /* "workbench/ui/single.pyx":72
- *         fee_column, slip_column = st.columns(2)
- *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
- *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)             # <<<<<<<<<<<<<<
- *         volume_percent = st.number_input(
- *             "Max fill (% of signal-day volume)", min_value=0.0, max_value=100.0, value=None,
-*/
-          __pyx_t_4 = __pyx_v_slip_column;
-          __Pyx_INCREF(__pyx_t_4);
-          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_DEFAULT_SLIPPAGE_BPS); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 72, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_31);
-          __pyx_t_6 = 0;
-          {
-            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Slip_bps};
-            __pyx_t_10 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 72, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_10);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_float_0_0, __pyx_t_10, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 72, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_max_value, __pyx_mstate_global->__pyx_float_1000_0, __pyx_t_10, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 72, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, __pyx_t_31, __pyx_t_10, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 72, __pyx_L7_error)
-            __pyx_t_18 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_number_input, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_10);
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 72, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_18);
-          }
-          __pyx_v_slippage = __pyx_t_18;
-          __pyx_t_18 = 0;
-
-          /* "workbench/ui/single.pyx":73
- *         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
- *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
- *         volume_percent = st.number_input(             # <<<<<<<<<<<<<<
- *             "Max fill (% of signal-day volume)", min_value=0.0, max_value=100.0, value=None,
- *             help="Leave blank for unrestricted fills. The cap uses the volume of the signal session.",
-*/
-          __pyx_t_10 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 73, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_31);
-          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_number_input); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 73, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-
-          /* "workbench/ui/single.pyx":74
- *         slippage = slip_column.number_input("Slip (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_SLIPPAGE_BPS)
- *         volume_percent = st.number_input(
- *             "Max fill (% of signal-day volume)", min_value=0.0, max_value=100.0, value=None,             # <<<<<<<<<<<<<<
- *             help="Leave blank for unrestricted fills. The cap uses the volume of the signal session.",
- *         )
-*/
-          __pyx_t_6 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_4))) {
-            __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_4);
-            assert(__pyx_t_10);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-            __Pyx_INCREF(__pyx_t_10);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
-            __pyx_t_6 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 4 : 0)] = {__pyx_t_10, __pyx_mstate_global->__pyx_kp_u_Max_fill_of_signal_day_volume};
-            __pyx_t_31 = __Pyx_MakeVectorcallBuilderKwds(4); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 73, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_31);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_float_0_0, __pyx_t_31, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 73, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_max_value, __pyx_mstate_global->__pyx_float_100_0, __pyx_t_31, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 73, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, Py_None, __pyx_t_31, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 73, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_help, __pyx_mstate_global->__pyx_kp_u_Leave_blank_for_unrestricted_fil, __pyx_t_31, __pyx_callargs+2, 3) < 0) __PYX_ERR(0, 73, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_float_0_0, __pyx_t_31, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 78, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_max_value, __pyx_mstate_global->__pyx_float_100_0, __pyx_t_31, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 78, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, Py_None, __pyx_t_31, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 78, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_help, __pyx_mstate_global->__pyx_kp_u_Leave_blank_for_unrestricted_fil, __pyx_t_31, __pyx_callargs+2, 3) < 0) __PYX_ERR(0, 78, __pyx_L7_error)
             __pyx_t_18 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_4, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_31);
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
             __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 73, __pyx_L7_error)
+            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 78, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_18);
           }
           __pyx_v_volume_percent = __pyx_t_18;
           __pyx_t_18 = 0;
 
-          /* "workbench/ui/single.pyx":77
+          /* "workbench/ui/single.pyx":82
  *             help="Leave blank for unrestricted fills. The cap uses the volume of the signal session.",
  *         )
  *         delay = st.number_input("Execution delay (sessions)", min_value=1, value=1, step=1,             # <<<<<<<<<<<<<<
@@ -5527,42 +5705,42 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  *         volume_share = None if volume_percent is None else volume_percent / 100
 */
           __pyx_t_4 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 77, __pyx_L7_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 82, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_31);
-          __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_number_input); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 77, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_10);
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_number_input); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 82, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_2);
           __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
           __pyx_t_6 = 1;
           #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_10))) {
-            __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_10);
+          if (unlikely(PyMethod_Check(__pyx_t_2))) {
+            __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_2);
             assert(__pyx_t_4);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_10);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
             __Pyx_INCREF(__pyx_t_4);
             __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_10, __pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
             __pyx_t_6 = 0;
           }
           #endif
           {
             PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 4 : 0)] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Execution_delay_sessions};
-            __pyx_t_31 = __Pyx_MakeVectorcallBuilderKwds(4); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 77, __pyx_L7_error)
+            __pyx_t_31 = __Pyx_MakeVectorcallBuilderKwds(4); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 82, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_31);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_int_1, __pyx_t_31, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 77, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, __pyx_mstate_global->__pyx_int_1, __pyx_t_31, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 77, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_step, __pyx_mstate_global->__pyx_int_1, __pyx_t_31, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 77, __pyx_L7_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_help, __pyx_mstate_global->__pyx_kp_u_One_session_is_the_next_open_aft, __pyx_t_31, __pyx_callargs+2, 3) < 0) __PYX_ERR(0, 77, __pyx_L7_error)
-            __pyx_t_18 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_10, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_31);
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_min_value, __pyx_mstate_global->__pyx_int_1, __pyx_t_31, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 82, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_value, __pyx_mstate_global->__pyx_int_1, __pyx_t_31, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 82, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_step, __pyx_mstate_global->__pyx_int_1, __pyx_t_31, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 82, __pyx_L7_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_help, __pyx_mstate_global->__pyx_kp_u_One_session_is_the_next_open_aft, __pyx_t_31, __pyx_callargs+2, 3) < 0) __PYX_ERR(0, 82, __pyx_L7_error)
+            __pyx_t_18 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_2, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_31);
             __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
             __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 77, __pyx_L7_error)
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 82, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_18);
           }
           __pyx_v_delay = __pyx_t_18;
           __pyx_t_18 = 0;
 
-          /* "workbench/ui/single.pyx":79
+          /* "workbench/ui/single.pyx":84
  *         delay = st.number_input("Execution delay (sessions)", min_value=1, value=1, step=1,
  *                                 help="One session is the next open after the signal close.")
  *         volume_share = None if volume_percent is None else volume_percent / 100             # <<<<<<<<<<<<<<
@@ -5574,48 +5752,48 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
             __Pyx_INCREF(Py_None);
             __pyx_t_18 = Py_None;
           } else {
-            __pyx_t_10 = __Pyx_PyLong_TrueDivideObjC(__pyx_v_volume_percent, __pyx_mstate_global->__pyx_int_100, 0x64, 0, 0); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 79, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_10);
-            __pyx_t_18 = __pyx_t_10;
-            __pyx_t_10 = 0;
+            __pyx_t_2 = __Pyx_PyLong_TrueDivideObjC(__pyx_v_volume_percent, __pyx_mstate_global->__pyx_int_100, 0x64, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 84, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_2);
+            __pyx_t_18 = __pyx_t_2;
+            __pyx_t_2 = 0;
           }
           __pyx_v_volume_share = __pyx_t_18;
           __pyx_t_18 = 0;
 
-          /* "workbench/ui/single.pyx":80
+          /* "workbench/ui/single.pyx":85
  *                                 help="One session is the next open after the signal close.")
  *         volume_share = None if volume_percent is None else volume_percent / 100
  *         gaps = weekday_gaps(bars)             # <<<<<<<<<<<<<<
  *         with st.expander("Data preview"):
  *             if len(gaps):
 */
-          __pyx_t_10 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_weekday_gaps); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 80, __pyx_L7_error)
+          __pyx_t_2 = NULL;
+          __Pyx_GetModuleGlobalName(__pyx_t_31, __pyx_mstate_global->__pyx_n_u_weekday_gaps); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 85, __pyx_L7_error)
           __Pyx_GOTREF(__pyx_t_31);
           __pyx_t_6 = 1;
           #if CYTHON_UNPACK_METHODS
           if (unlikely(PyMethod_Check(__pyx_t_31))) {
-            __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_31);
-            assert(__pyx_t_10);
+            __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_31);
+            assert(__pyx_t_2);
             PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_31);
-            __Pyx_INCREF(__pyx_t_10);
+            __Pyx_INCREF(__pyx_t_2);
             __Pyx_INCREF(__pyx__function);
             __Pyx_DECREF_SET(__pyx_t_31, __pyx__function);
             __pyx_t_6 = 0;
           }
           #endif
           {
-            PyObject *__pyx_callargs[2] = {__pyx_t_10, __pyx_v_bars};
+            PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_v_bars};
             __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_31, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
             __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 80, __pyx_L7_error)
+            if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 85, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_18);
           }
           __pyx_v_gaps = __pyx_t_18;
           __pyx_t_18 = 0;
 
-          /* "workbench/ui/single.pyx":81
+          /* "workbench/ui/single.pyx":86
  *         volume_share = None if volume_percent is None else volume_percent / 100
  *         gaps = weekday_gaps(bars)
  *         with st.expander("Data preview"):             # <<<<<<<<<<<<<<
@@ -5624,11 +5802,11 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
 */
           /*with:*/ {
             __pyx_t_31 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 81, __pyx_L7_error)
-            __Pyx_GOTREF(__pyx_t_10);
-            __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_expander); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 81, __pyx_L7_error)
+            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 86, __pyx_L7_error)
+            __Pyx_GOTREF(__pyx_t_2);
+            __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_expander); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 86, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_4);
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
             __pyx_t_6 = 1;
             #if CYTHON_UNPACK_METHODS
             if (unlikely(PyMethod_Check(__pyx_t_4))) {
@@ -5646,32 +5824,32 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
               __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
               __Pyx_XDECREF(__pyx_t_31); __pyx_t_31 = 0;
               __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 81, __pyx_L7_error)
+              if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 86, __pyx_L7_error)
               __Pyx_GOTREF(__pyx_t_18);
             }
-            __pyx_t_13 = __Pyx_PyObject_LookupSpecial(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 81, __pyx_L7_error)
+            __pyx_t_13 = __Pyx_PyObject_LookupSpecial(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 86, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_13);
             __pyx_t_31 = NULL;
-            __pyx_t_10 = __Pyx_PyObject_LookupSpecial(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 81, __pyx_L36_error)
-            __Pyx_GOTREF(__pyx_t_10);
+            __pyx_t_2 = __Pyx_PyObject_LookupSpecial(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 86, __pyx_L37_error)
+            __Pyx_GOTREF(__pyx_t_2);
             __pyx_t_6 = 1;
             #if CYTHON_UNPACK_METHODS
-            if (likely(PyMethod_Check(__pyx_t_10))) {
-              __pyx_t_31 = PyMethod_GET_SELF(__pyx_t_10);
+            if (likely(PyMethod_Check(__pyx_t_2))) {
+              __pyx_t_31 = PyMethod_GET_SELF(__pyx_t_2);
               assert(__pyx_t_31);
-              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_10);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
               __Pyx_INCREF(__pyx_t_31);
               __Pyx_INCREF(__pyx__function);
-              __Pyx_DECREF_SET(__pyx_t_10, __pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
               __pyx_t_6 = 0;
             }
             #endif
             {
               PyObject *__pyx_callargs[2] = {__pyx_t_31, NULL};
-              __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_10, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_6, (1-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
               __Pyx_XDECREF(__pyx_t_31); __pyx_t_31 = 0;
-              __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-              if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 81, __pyx_L36_error)
+              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+              if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 86, __pyx_L37_error)
               __Pyx_GOTREF(__pyx_t_4);
             }
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
@@ -5686,44 +5864,44 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                 __Pyx_XGOTREF(__pyx_t_26);
                 /*try:*/ {
 
-                  /* "workbench/ui/single.pyx":82
+                  /* "workbench/ui/single.pyx":87
  *         gaps = weekday_gaps(bars)
  *         with st.expander("Data preview"):
  *             if len(gaps):             # <<<<<<<<<<<<<<
  *                 example = ", ".join(gaps[:5].strftime("%Y-%m-%d"))
  *                 st.caption(f"{len(gaps):,} weekdays without bars, including possible holidays. Examples: {example}.")
 */
-                  __pyx_t_35 = PyObject_Length(__pyx_v_gaps); if (unlikely(__pyx_t_35 == ((Py_ssize_t)-1))) __PYX_ERR(0, 82, __pyx_L40_error)
+                  __pyx_t_35 = PyObject_Length(__pyx_v_gaps); if (unlikely(__pyx_t_35 == ((Py_ssize_t)-1))) __PYX_ERR(0, 87, __pyx_L41_error)
                   __pyx_t_33 = (__pyx_t_35 != 0);
                   if (__pyx_t_33) {
 
-                    /* "workbench/ui/single.pyx":83
+                    /* "workbench/ui/single.pyx":88
  *         with st.expander("Data preview"):
  *             if len(gaps):
  *                 example = ", ".join(gaps[:5].strftime("%Y-%m-%d"))             # <<<<<<<<<<<<<<
  *                 st.caption(f"{len(gaps):,} weekdays without bars, including possible holidays. Examples: {example}.")
  *             st.dataframe(bars.tail(10), hide_index=True)
 */
-                    __pyx_t_10 = __Pyx_PyObject_GetSlice(__pyx_v_gaps, 0, 5, NULL, NULL, &__pyx_mstate_global->__pyx_slice[1], 0, 1, 1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 83, __pyx_L40_error)
-                    __Pyx_GOTREF(__pyx_t_10);
-                    __pyx_t_4 = __pyx_t_10;
+                    __pyx_t_2 = __Pyx_PyObject_GetSlice(__pyx_v_gaps, 0, 5, NULL, NULL, &__pyx_mstate_global->__pyx_slice[1], 0, 1, 1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 88, __pyx_L41_error)
+                    __Pyx_GOTREF(__pyx_t_2);
+                    __pyx_t_4 = __pyx_t_2;
                     __Pyx_INCREF(__pyx_t_4);
                     __pyx_t_6 = 0;
                     {
                       PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Y_m_d};
                       __pyx_t_18 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_strftime, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
                       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-                      __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-                      if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 83, __pyx_L40_error)
+                      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+                      if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 88, __pyx_L41_error)
                       __Pyx_GOTREF(__pyx_t_18);
                     }
-                    __pyx_t_10 = PyUnicode_Join(__pyx_mstate_global->__pyx_kp_u__3, __pyx_t_18); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 83, __pyx_L40_error)
-                    __Pyx_GOTREF(__pyx_t_10);
+                    __pyx_t_2 = PyUnicode_Join(__pyx_mstate_global->__pyx_kp_u__3, __pyx_t_18); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 88, __pyx_L41_error)
+                    __Pyx_GOTREF(__pyx_t_2);
                     __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-                    __pyx_v_example = __pyx_t_10;
-                    __pyx_t_10 = 0;
+                    __pyx_v_example = __pyx_t_2;
+                    __pyx_t_2 = 0;
 
-                    /* "workbench/ui/single.pyx":84
+                    /* "workbench/ui/single.pyx":89
  *             if len(gaps):
  *                 example = ", ".join(gaps[:5].strftime("%Y-%m-%d"))
  *                 st.caption(f"{len(gaps):,} weekdays without bars, including possible holidays. Examples: {example}.")             # <<<<<<<<<<<<<<
@@ -5731,26 +5909,26 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  *         return dataset, bars, Settings(capital, fee, slippage, holdout_bars, volume_share, delay)
 */
                     __pyx_t_18 = NULL;
-                    __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 84, __pyx_L40_error)
+                    __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 89, __pyx_L41_error)
                     __Pyx_GOTREF(__pyx_t_4);
-                    __pyx_t_31 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 84, __pyx_L40_error)
+                    __pyx_t_31 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 89, __pyx_L41_error)
                     __Pyx_GOTREF(__pyx_t_31);
                     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-                    __pyx_t_35 = PyObject_Length(__pyx_v_gaps); if (unlikely(__pyx_t_35 == ((Py_ssize_t)-1))) __PYX_ERR(0, 84, __pyx_L40_error)
-                    __pyx_t_4 = PyLong_FromSsize_t(__pyx_t_35); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 84, __pyx_L40_error)
+                    __pyx_t_35 = PyObject_Length(__pyx_v_gaps); if (unlikely(__pyx_t_35 == ((Py_ssize_t)-1))) __PYX_ERR(0, 89, __pyx_L41_error)
+                    __pyx_t_4 = PyLong_FromSsize_t(__pyx_t_35); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 89, __pyx_L41_error)
                     __Pyx_GOTREF(__pyx_t_4);
-                    __pyx_t_5 = __Pyx_PyObject_Format(__pyx_t_4, __pyx_mstate_global->__pyx_kp_u__2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 84, __pyx_L40_error)
+                    __pyx_t_5 = __Pyx_PyObject_Format(__pyx_t_4, __pyx_mstate_global->__pyx_kp_u__2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 89, __pyx_L41_error)
                     __Pyx_GOTREF(__pyx_t_5);
                     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-                    __pyx_t_4 = __Pyx_PyObject_FormatSimple(__pyx_v_example, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 84, __pyx_L40_error)
+                    __pyx_t_4 = __Pyx_PyObject_FormatSimple(__pyx_v_example, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 89, __pyx_L41_error)
                     __Pyx_GOTREF(__pyx_t_4);
                     __pyx_t_27[0] = __pyx_t_5;
                     __pyx_t_27[1] = __pyx_mstate_global->__pyx_kp_u_weekdays_without_bars_including;
                     __pyx_t_27[2] = __pyx_t_4;
                     __pyx_t_27[3] = __pyx_mstate_global->__pyx_kp_u__4;
-                    __pyx_t_2 = __Pyx_PyUnicode_Join(__pyx_t_27, 4, __Pyx_PyUnicode_GET_LENGTH(__pyx_t_5) + 63 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_4) + 1, 127 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_5) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_4));
-                    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 84, __pyx_L40_error)
-                    __Pyx_GOTREF(__pyx_t_2);
+                    __pyx_t_10 = __Pyx_PyUnicode_Join(__pyx_t_27, 4, __Pyx_PyUnicode_GET_LENGTH(__pyx_t_5) + 63 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_4) + 1, 127 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_5) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_4));
+                    if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 89, __pyx_L41_error)
+                    __Pyx_GOTREF(__pyx_t_10);
                     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
                     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
                     __pyx_t_6 = 1;
@@ -5766,17 +5944,17 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                     }
                     #endif
                     {
-                      PyObject *__pyx_callargs[2] = {__pyx_t_18, __pyx_t_2};
-                      __pyx_t_10 = __Pyx_PyObject_FastCall(__pyx_t_31, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                      PyObject *__pyx_callargs[2] = {__pyx_t_18, __pyx_t_10};
+                      __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_31, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
                       __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
-                      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+                      __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
                       __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-                      if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 84, __pyx_L40_error)
-                      __Pyx_GOTREF(__pyx_t_10);
+                      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 89, __pyx_L41_error)
+                      __Pyx_GOTREF(__pyx_t_2);
                     }
-                    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+                    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-                    /* "workbench/ui/single.pyx":82
+                    /* "workbench/ui/single.pyx":87
  *         gaps = weekday_gaps(bars)
  *         with st.expander("Data preview"):
  *             if len(gaps):             # <<<<<<<<<<<<<<
@@ -5785,7 +5963,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
 */
                   }
 
-                  /* "workbench/ui/single.pyx":85
+                  /* "workbench/ui/single.pyx":90
  *                 example = ", ".join(gaps[:5].strftime("%Y-%m-%d"))
  *                 st.caption(f"{len(gaps):,} weekdays without bars, including possible holidays. Examples: {example}.")
  *             st.dataframe(bars.tail(10), hide_index=True)             # <<<<<<<<<<<<<<
@@ -5793,20 +5971,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
  * 
 */
                   __pyx_t_31 = NULL;
-                  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 85, __pyx_L40_error)
-                  __Pyx_GOTREF(__pyx_t_2);
-                  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_dataframe); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 85, __pyx_L40_error)
+                  __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 90, __pyx_L41_error)
+                  __Pyx_GOTREF(__pyx_t_10);
+                  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_dataframe); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 90, __pyx_L41_error)
                   __Pyx_GOTREF(__pyx_t_18);
-                  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+                  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
                   __pyx_t_4 = __pyx_v_bars;
                   __Pyx_INCREF(__pyx_t_4);
                   __pyx_t_6 = 0;
                   {
                     PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_int_10};
-                    __pyx_t_2 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_tail, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                    __pyx_t_10 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_tail, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
                     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-                    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 85, __pyx_L40_error)
-                    __Pyx_GOTREF(__pyx_t_2);
+                    if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 90, __pyx_L41_error)
+                    __Pyx_GOTREF(__pyx_t_10);
                   }
                   __pyx_t_6 = 1;
                   #if CYTHON_UNPACK_METHODS
@@ -5821,21 +5999,21 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                   }
                   #endif
                   {
-                    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_31, __pyx_t_2};
-                    __pyx_t_4 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 85, __pyx_L40_error)
+                    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_31, __pyx_t_10};
+                    __pyx_t_4 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 90, __pyx_L41_error)
                     __Pyx_GOTREF(__pyx_t_4);
-                    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_hide_index, Py_True, __pyx_t_4, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 85, __pyx_L40_error)
-                    __pyx_t_10 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_18, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_4);
+                    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_hide_index, Py_True, __pyx_t_4, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 90, __pyx_L41_error)
+                    __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_18, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_4);
                     __Pyx_XDECREF(__pyx_t_31); __pyx_t_31 = 0;
-                    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+                    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
                     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
                     __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-                    if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 85, __pyx_L40_error)
-                    __Pyx_GOTREF(__pyx_t_10);
+                    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 90, __pyx_L41_error)
+                    __Pyx_GOTREF(__pyx_t_2);
                   }
-                  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+                  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-                  /* "workbench/ui/single.pyx":81
+                  /* "workbench/ui/single.pyx":86
  *         volume_share = None if volume_percent is None else volume_percent / 100
  *         gaps = weekday_gaps(bars)
  *         with st.expander("Data preview"):             # <<<<<<<<<<<<<<
@@ -5846,8 +6024,8 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                 __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
                 __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
                 __Pyx_XDECREF(__pyx_t_26); __pyx_t_26 = 0;
-                goto __pyx_L45_try_end;
-                __pyx_L40_error:;
+                goto __pyx_L46_try_end;
+                __pyx_L41_error:;
                 __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
                 __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
                 __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
@@ -5861,46 +6039,46 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                 __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
                 /*except:*/ {
                   __Pyx_AddTraceback("workbench.ui.single.dataset_controls", __pyx_clineno, __pyx_lineno, __pyx_filename);
-                  if (__Pyx_GetException(&__pyx_t_10, &__pyx_t_18, &__pyx_t_4) < 0) __PYX_ERR(0, 81, __pyx_L42_except_error)
-                  __Pyx_XGOTREF(__pyx_t_10);
+                  if (__Pyx_GetException(&__pyx_t_2, &__pyx_t_18, &__pyx_t_4) < 0) __PYX_ERR(0, 86, __pyx_L43_except_error)
+                  __Pyx_XGOTREF(__pyx_t_2);
                   __Pyx_XGOTREF(__pyx_t_18);
                   __Pyx_XGOTREF(__pyx_t_4);
-                  __pyx_t_2 = PyTuple_Pack(3, __pyx_t_10, __pyx_t_18, __pyx_t_4); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 81, __pyx_L42_except_error)
-                  __Pyx_GOTREF(__pyx_t_2);
-                  __pyx_t_25 = __Pyx_PyObject_Call(__pyx_t_13, __pyx_t_2, NULL);
+                  __pyx_t_10 = PyTuple_Pack(3, __pyx_t_2, __pyx_t_18, __pyx_t_4); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 86, __pyx_L43_except_error)
+                  __Pyx_GOTREF(__pyx_t_10);
+                  __pyx_t_25 = __Pyx_PyObject_Call(__pyx_t_13, __pyx_t_10, NULL);
                   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-                  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-                  if (unlikely(!__pyx_t_25)) __PYX_ERR(0, 81, __pyx_L42_except_error)
+                  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+                  if (unlikely(!__pyx_t_25)) __PYX_ERR(0, 86, __pyx_L43_except_error)
                   __Pyx_GOTREF(__pyx_t_25);
                   __pyx_t_33 = __Pyx_PyObject_IsTrue(__pyx_t_25);
                   __Pyx_DECREF(__pyx_t_25); __pyx_t_25 = 0;
-                  if (__pyx_t_33 < 0) __PYX_ERR(0, 81, __pyx_L42_except_error)
+                  if (__pyx_t_33 < 0) __PYX_ERR(0, 86, __pyx_L43_except_error)
                   __pyx_t_14 = (!__pyx_t_33);
                   if (unlikely(__pyx_t_14)) {
-                    __Pyx_GIVEREF(__pyx_t_10);
+                    __Pyx_GIVEREF(__pyx_t_2);
                     __Pyx_GIVEREF(__pyx_t_18);
                     __Pyx_XGIVEREF(__pyx_t_4);
-                    __Pyx_ErrRestoreWithState(__pyx_t_10, __pyx_t_18, __pyx_t_4);
-                    __pyx_t_10 = 0;  __pyx_t_18 = 0;  __pyx_t_4 = 0; 
-                    __PYX_ERR(0, 81, __pyx_L42_except_error)
+                    __Pyx_ErrRestoreWithState(__pyx_t_2, __pyx_t_18, __pyx_t_4);
+                    __pyx_t_2 = 0;  __pyx_t_18 = 0;  __pyx_t_4 = 0; 
+                    __PYX_ERR(0, 86, __pyx_L43_except_error)
                   }
-                  __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+                  __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
                   __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
                   __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-                  goto __pyx_L41_exception_handled;
+                  goto __pyx_L42_exception_handled;
                 }
-                __pyx_L42_except_error:;
+                __pyx_L43_except_error:;
                 __Pyx_XGIVEREF(__pyx_t_12);
                 __Pyx_XGIVEREF(__pyx_t_11);
                 __Pyx_XGIVEREF(__pyx_t_26);
                 __Pyx_ExceptionReset(__pyx_t_12, __pyx_t_11, __pyx_t_26);
                 goto __pyx_L7_error;
-                __pyx_L41_exception_handled:;
+                __pyx_L42_exception_handled:;
                 __Pyx_XGIVEREF(__pyx_t_12);
                 __Pyx_XGIVEREF(__pyx_t_11);
                 __Pyx_XGIVEREF(__pyx_t_26);
                 __Pyx_ExceptionReset(__pyx_t_12, __pyx_t_11, __pyx_t_26);
-                __pyx_L45_try_end:;
+                __pyx_L46_try_end:;
               }
             }
             /*finally:*/ {
@@ -5908,22 +6086,22 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
                 if (__pyx_t_13) {
                   __pyx_t_26 = __Pyx_PyObject_Call(__pyx_t_13, __pyx_mstate_global->__pyx_tuple[0], NULL);
                   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-                  if (unlikely(!__pyx_t_26)) __PYX_ERR(0, 81, __pyx_L7_error)
+                  if (unlikely(!__pyx_t_26)) __PYX_ERR(0, 86, __pyx_L7_error)
                   __Pyx_GOTREF(__pyx_t_26);
                   __Pyx_DECREF(__pyx_t_26); __pyx_t_26 = 0;
                 }
-                goto __pyx_L39;
+                goto __pyx_L40;
               }
-              __pyx_L39:;
+              __pyx_L40:;
             }
-            goto __pyx_L50;
-            __pyx_L36_error:;
+            goto __pyx_L51;
+            __pyx_L37_error:;
             __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
             goto __pyx_L7_error;
-            __pyx_L50:;
+            __pyx_L51:;
           }
 
-          /* "workbench/ui/single.pyx":86
+          /* "workbench/ui/single.pyx":91
  *                 st.caption(f"{len(gaps):,} weekdays without bars, including possible holidays. Examples: {example}.")
  *             st.dataframe(bars.tail(10), hide_index=True)
  *         return dataset, bars, Settings(capital, fee, slippage, holdout_bars, volume_share, delay)             # <<<<<<<<<<<<<<
@@ -5932,46 +6110,46 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
 */
           __Pyx_XDECREF(__pyx_r);
           __pyx_t_18 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_Settings); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 86, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_10);
+          __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_Settings); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 91, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_2);
           __pyx_t_6 = 1;
           #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_10))) {
-            __pyx_t_18 = PyMethod_GET_SELF(__pyx_t_10);
+          if (unlikely(PyMethod_Check(__pyx_t_2))) {
+            __pyx_t_18 = PyMethod_GET_SELF(__pyx_t_2);
             assert(__pyx_t_18);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_10);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
             __Pyx_INCREF(__pyx_t_18);
             __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_10, __pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
             __pyx_t_6 = 0;
           }
           #endif
           {
             PyObject *__pyx_callargs[7] = {__pyx_t_18, __pyx_v_capital, __pyx_v_fee, __pyx_v_slippage, __pyx_v_holdout_bars, __pyx_v_volume_share, __pyx_v_delay};
-            __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_10, __pyx_callargs+__pyx_t_6, (7-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_6, (7-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 86, __pyx_L7_error)
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+            if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 91, __pyx_L7_error)
             __Pyx_GOTREF(__pyx_t_4);
           }
-          __pyx_t_10 = PyTuple_New(3); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 86, __pyx_L7_error)
-          __Pyx_GOTREF(__pyx_t_10);
+          __pyx_t_2 = PyTuple_New(3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 91, __pyx_L7_error)
+          __Pyx_GOTREF(__pyx_t_2);
           __Pyx_INCREF(__pyx_v_dataset);
           __Pyx_GIVEREF(__pyx_v_dataset);
-          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 0, __pyx_v_dataset) != (0)) __PYX_ERR(0, 86, __pyx_L7_error);
+          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 0, __pyx_v_dataset) != (0)) __PYX_ERR(0, 91, __pyx_L7_error);
           __Pyx_INCREF(__pyx_v_bars);
           __Pyx_GIVEREF(__pyx_v_bars);
-          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 1, __pyx_v_bars) != (0)) __PYX_ERR(0, 86, __pyx_L7_error);
+          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 1, __pyx_v_bars) != (0)) __PYX_ERR(0, 91, __pyx_L7_error);
           __Pyx_GIVEREF(__pyx_t_4);
-          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_10, 2, __pyx_t_4) != (0)) __PYX_ERR(0, 86, __pyx_L7_error);
+          if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 2, __pyx_t_4) != (0)) __PYX_ERR(0, 91, __pyx_L7_error);
           __pyx_t_4 = 0;
-          __pyx_r = __pyx_t_10;
-          __pyx_t_10 = 0;
+          __pyx_r = __pyx_t_2;
+          __pyx_t_2 = 0;
           goto __pyx_L11_try_return;
 
-          /* "workbench/ui/single.pyx":36
+          /* "workbench/ui/single.pyx":37
  * 
- * def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:
+ * def dataset_controls(*, walk_forward=False) -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:
  *     with st.sidebar:             # <<<<<<<<<<<<<<
  *         st.header("Backtest setup")
  *         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")
@@ -5991,30 +6169,30 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
         __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
         /*except:*/ {
           __Pyx_AddTraceback("workbench.ui.single.dataset_controls", __pyx_clineno, __pyx_lineno, __pyx_filename);
-          if (__Pyx_GetException(&__pyx_t_10, &__pyx_t_4, &__pyx_t_18) < 0) __PYX_ERR(0, 36, __pyx_L9_except_error)
-          __Pyx_XGOTREF(__pyx_t_10);
+          if (__Pyx_GetException(&__pyx_t_2, &__pyx_t_4, &__pyx_t_18) < 0) __PYX_ERR(0, 37, __pyx_L9_except_error)
+          __Pyx_XGOTREF(__pyx_t_2);
           __Pyx_XGOTREF(__pyx_t_4);
           __Pyx_XGOTREF(__pyx_t_18);
-          __pyx_t_2 = PyTuple_Pack(3, __pyx_t_10, __pyx_t_4, __pyx_t_18); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 36, __pyx_L9_except_error)
-          __Pyx_GOTREF(__pyx_t_2);
-          __pyx_t_13 = __Pyx_PyObject_Call(__pyx_t_3, __pyx_t_2, NULL);
+          __pyx_t_10 = PyTuple_Pack(3, __pyx_t_2, __pyx_t_4, __pyx_t_18); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 37, __pyx_L9_except_error)
+          __Pyx_GOTREF(__pyx_t_10);
+          __pyx_t_13 = __Pyx_PyObject_Call(__pyx_t_3, __pyx_t_10, NULL);
           __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-          __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-          if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 36, __pyx_L9_except_error)
+          __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+          if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 37, __pyx_L9_except_error)
           __Pyx_GOTREF(__pyx_t_13);
           __pyx_t_14 = __Pyx_PyObject_IsTrue(__pyx_t_13);
           __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-          if (__pyx_t_14 < 0) __PYX_ERR(0, 36, __pyx_L9_except_error)
+          if (__pyx_t_14 < 0) __PYX_ERR(0, 37, __pyx_L9_except_error)
           __pyx_t_33 = (!__pyx_t_14);
           if (unlikely(__pyx_t_33)) {
-            __Pyx_GIVEREF(__pyx_t_10);
+            __Pyx_GIVEREF(__pyx_t_2);
             __Pyx_GIVEREF(__pyx_t_4);
             __Pyx_XGIVEREF(__pyx_t_18);
-            __Pyx_ErrRestoreWithState(__pyx_t_10, __pyx_t_4, __pyx_t_18);
-            __pyx_t_10 = 0;  __pyx_t_4 = 0;  __pyx_t_18 = 0; 
-            __PYX_ERR(0, 36, __pyx_L9_except_error)
+            __Pyx_ErrRestoreWithState(__pyx_t_2, __pyx_t_4, __pyx_t_18);
+            __pyx_t_2 = 0;  __pyx_t_4 = 0;  __pyx_t_18 = 0; 
+            __PYX_ERR(0, 37, __pyx_L9_except_error)
           }
-          __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+          __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
           __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
           __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
           goto __pyx_L8_exception_handled;
@@ -6043,7 +6221,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
         if (__pyx_t_3) {
           __pyx_t_9 = __Pyx_PyObject_Call(__pyx_t_3, __pyx_mstate_global->__pyx_tuple[0], NULL);
           __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-          if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 36, __pyx_L1_error)
+          if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 37, __pyx_L1_error)
           __Pyx_GOTREF(__pyx_t_9);
           __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
         }
@@ -6055,7 +6233,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
         if (__pyx_t_3) {
           __pyx_t_8 = __Pyx_PyObject_Call(__pyx_t_3, __pyx_mstate_global->__pyx_tuple[0], NULL);
           __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-          if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 36, __pyx_L1_error)
+          if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 37, __pyx_L1_error)
           __Pyx_GOTREF(__pyx_t_8);
           __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
         }
@@ -6065,17 +6243,17 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
       }
       __pyx_L6:;
     }
-    goto __pyx_L54;
+    goto __pyx_L55;
     __pyx_L3_error:;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     goto __pyx_L1_error;
-    __pyx_L54:;
+    __pyx_L55:;
   }
 
-  /* "workbench/ui/single.pyx":35
+  /* "workbench/ui/single.pyx":36
  * 
  * 
- * def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:             # <<<<<<<<<<<<<<
+ * def dataset_controls(*, walk_forward=False) -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:             # <<<<<<<<<<<<<<
  *     with st.sidebar:
  *         st.header("Backtest setup")
 */
@@ -6109,8 +6287,8 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
   __Pyx_XDECREF(__pyx_v_start);
   __Pyx_XDECREF(__pyx_v_end);
   __Pyx_XDECREF(__pyx_v_bars);
-  __Pyx_XDECREF(__pyx_v_holdout);
   __Pyx_XDECREF(__pyx_v_holdout_bars);
+  __Pyx_XDECREF(__pyx_v_holdout);
   __Pyx_XDECREF(__pyx_v_holdout_start);
   __Pyx_XDECREF(__pyx_v_capital);
   __Pyx_XDECREF(__pyx_v_fee_column);
@@ -6127,7 +6305,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_2dataset_controls(CYTHON_UNUSED
   return __pyx_r;
 }
 
-/* "workbench/ui/single.pyx":89
+/* "workbench/ui/single.pyx":94
  * 
  * 
  * def overview(run: Experiment) -> None:             # <<<<<<<<<<<<<<
@@ -6174,32 +6352,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_run,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 89, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 94, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 89, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 94, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "overview", 0) < 0) __PYX_ERR(0, 89, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "overview", 0) < 0) __PYX_ERR(0, 94, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("overview", 1, 1, 1, i); __PYX_ERR(0, 89, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("overview", 1, 1, 1, i); __PYX_ERR(0, 94, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 89, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 94, __pyx_L3_error)
     }
     __pyx_v_run = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("overview", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 89, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("overview", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 94, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -6259,23 +6437,23 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("overview", 0);
 
-  /* "workbench/ui/single.pyx":90
+  /* "workbench/ui/single.pyx":95
  * 
  * def overview(run: Experiment) -> None:
  *     result, settings = run.result, run.settings             # <<<<<<<<<<<<<<
  *     full = performance(result, settings)
  *     names = ["Net return", "Benchmark return", "Max drawdown", "Sharpe ratio", "Trading costs", "Fills"]
 */
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_result); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 90, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_result); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 95, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_settings); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 90, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_settings); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 95, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_v_result = __pyx_t_1;
   __pyx_t_1 = 0;
   __pyx_v_settings = __pyx_t_2;
   __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":91
+  /* "workbench/ui/single.pyx":96
  * def overview(run: Experiment) -> None:
  *     result, settings = run.result, run.settings
  *     full = performance(result, settings)             # <<<<<<<<<<<<<<
@@ -6283,7 +6461,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *     for column, name in zip(st.columns(len(names)), names):
 */
   __pyx_t_1 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_performance); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 91, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_performance); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 96, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __pyx_t_4 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -6302,43 +6480,43 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_4, (3-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 91, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 96, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
   __pyx_v_full = __pyx_t_2;
   __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":92
+  /* "workbench/ui/single.pyx":97
  *     result, settings = run.result, run.settings
  *     full = performance(result, settings)
  *     names = ["Net return", "Benchmark return", "Max drawdown", "Sharpe ratio", "Trading costs", "Fills"]             # <<<<<<<<<<<<<<
  *     for column, name in zip(st.columns(len(names)), names):
  *         column.metric(name, format_metric(name, full[name]))
 */
-  __pyx_t_2 = PyList_New(6); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 92, __pyx_L1_error)
+  __pyx_t_2 = PyList_New(6); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 97, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Net_return);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Net_return);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 0, __pyx_mstate_global->__pyx_kp_u_Net_return) != (0)) __PYX_ERR(0, 92, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 0, __pyx_mstate_global->__pyx_kp_u_Net_return) != (0)) __PYX_ERR(0, 97, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Benchmark_return);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Benchmark_return);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 1, __pyx_mstate_global->__pyx_kp_u_Benchmark_return) != (0)) __PYX_ERR(0, 92, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 1, __pyx_mstate_global->__pyx_kp_u_Benchmark_return) != (0)) __PYX_ERR(0, 97, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Max_drawdown);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Max_drawdown);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 2, __pyx_mstate_global->__pyx_kp_u_Max_drawdown) != (0)) __PYX_ERR(0, 92, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 2, __pyx_mstate_global->__pyx_kp_u_Max_drawdown) != (0)) __PYX_ERR(0, 97, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Sharpe_ratio);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Sharpe_ratio);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 3, __pyx_mstate_global->__pyx_kp_u_Sharpe_ratio) != (0)) __PYX_ERR(0, 92, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 3, __pyx_mstate_global->__pyx_kp_u_Sharpe_ratio) != (0)) __PYX_ERR(0, 97, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Trading_costs);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Trading_costs);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 4, __pyx_mstate_global->__pyx_kp_u_Trading_costs) != (0)) __PYX_ERR(0, 92, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 4, __pyx_mstate_global->__pyx_kp_u_Trading_costs) != (0)) __PYX_ERR(0, 97, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_Fills);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_Fills);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 5, __pyx_mstate_global->__pyx_n_u_Fills) != (0)) __PYX_ERR(0, 92, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 5, __pyx_mstate_global->__pyx_n_u_Fills) != (0)) __PYX_ERR(0, 97, __pyx_L1_error);
   __pyx_v_names = __pyx_t_2;
   __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":93
+  /* "workbench/ui/single.pyx":98
  *     full = performance(result, settings)
  *     names = ["Net return", "Benchmark return", "Max drawdown", "Sharpe ratio", "Trading costs", "Fills"]
  *     for column, name in zip(st.columns(len(names)), names):             # <<<<<<<<<<<<<<
@@ -6349,13 +6527,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
   __Pyx_INCREF(__pyx_builtin_zip);
   __pyx_t_1 = __pyx_builtin_zip; 
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 93, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 98, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_8 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 93, __pyx_L1_error)
+  __pyx_t_8 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 98, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_8);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_9 = PyObject_Length(__pyx_v_names); if (unlikely(__pyx_t_9 == ((Py_ssize_t)-1))) __PYX_ERR(0, 93, __pyx_L1_error)
-  __pyx_t_7 = PyLong_FromSsize_t(__pyx_t_9); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 93, __pyx_L1_error)
+  __pyx_t_9 = PyObject_Length(__pyx_v_names); if (unlikely(__pyx_t_9 == ((Py_ssize_t)-1))) __PYX_ERR(0, 98, __pyx_L1_error)
+  __pyx_t_7 = PyLong_FromSsize_t(__pyx_t_9); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 98, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __pyx_t_4 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -6375,7 +6553,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 93, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 98, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
   __pyx_t_4 = 1;
@@ -6385,7 +6563,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 93, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 98, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
   if (likely(PyList_CheckExact(__pyx_t_2)) || PyTuple_CheckExact(__pyx_t_2)) {
@@ -6393,9 +6571,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __pyx_t_9 = 0;
     __pyx_t_10 = NULL;
   } else {
-    __pyx_t_9 = -1; __pyx_t_1 = PyObject_GetIter(__pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 93, __pyx_L1_error)
+    __pyx_t_9 = -1; __pyx_t_1 = PyObject_GetIter(__pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 98, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_10 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 93, __pyx_L1_error)
+    __pyx_t_10 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 98, __pyx_L1_error)
   }
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   for (;;) {
@@ -6404,7 +6582,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         {
           Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_1);
           #if !CYTHON_ASSUME_SAFE_SIZE
-          if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 93, __pyx_L1_error)
+          if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 98, __pyx_L1_error)
           #endif
           if (__pyx_t_9 >= __pyx_temp) break;
         }
@@ -6414,7 +6592,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         {
           Py_ssize_t __pyx_temp = __Pyx_PyTuple_GET_SIZE(__pyx_t_1);
           #if !CYTHON_ASSUME_SAFE_SIZE
-          if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 93, __pyx_L1_error)
+          if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 98, __pyx_L1_error)
           #endif
           if (__pyx_t_9 >= __pyx_temp) break;
         }
@@ -6425,13 +6603,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         #endif
         ++__pyx_t_9;
       }
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 93, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 98, __pyx_L1_error)
     } else {
       __pyx_t_2 = __pyx_t_10(__pyx_t_1);
       if (unlikely(!__pyx_t_2)) {
         PyObject* exc_type = PyErr_Occurred();
         if (exc_type) {
-          if (unlikely(!__Pyx_PyErr_GivenExceptionMatches(exc_type, PyExc_StopIteration))) __PYX_ERR(0, 93, __pyx_L1_error)
+          if (unlikely(!__Pyx_PyErr_GivenExceptionMatches(exc_type, PyExc_StopIteration))) __PYX_ERR(0, 98, __pyx_L1_error)
           PyErr_Clear();
         }
         break;
@@ -6444,7 +6622,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       if (unlikely(size != 2)) {
         if (size > 2) __Pyx_RaiseTooManyValuesError(2);
         else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-        __PYX_ERR(0, 93, __pyx_L1_error)
+        __PYX_ERR(0, 98, __pyx_L1_error)
       }
       #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
       if (likely(PyTuple_CheckExact(sequence))) {
@@ -6454,22 +6632,22 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         __Pyx_INCREF(__pyx_t_3);
       } else {
         __pyx_t_5 = __Pyx_PyList_GetItemRef(sequence, 0);
-        if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 93, __pyx_L1_error)
+        if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 98, __pyx_L1_error)
         __Pyx_XGOTREF(__pyx_t_5);
         __pyx_t_3 = __Pyx_PyList_GetItemRef(sequence, 1);
-        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 93, __pyx_L1_error)
+        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 98, __pyx_L1_error)
         __Pyx_XGOTREF(__pyx_t_3);
       }
       #else
-      __pyx_t_5 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 93, __pyx_L1_error)
+      __pyx_t_5 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 98, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_3 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 93, __pyx_L1_error)
+      __pyx_t_3 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 98, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
       #endif
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     } else {
       Py_ssize_t index = -1;
-      __pyx_t_8 = PyObject_GetIter(__pyx_t_2); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 93, __pyx_L1_error)
+      __pyx_t_8 = PyObject_GetIter(__pyx_t_2); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 98, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_8);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
       __pyx_t_11 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_8);
@@ -6477,7 +6655,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __Pyx_GOTREF(__pyx_t_5);
       index = 1; __pyx_t_3 = __pyx_t_11(__pyx_t_8); if (unlikely(!__pyx_t_3)) goto __pyx_L5_unpacking_failed;
       __Pyx_GOTREF(__pyx_t_3);
-      if (__Pyx_IternextUnpackEndCheck(__pyx_t_11(__pyx_t_8), 2) < 0) __PYX_ERR(0, 93, __pyx_L1_error)
+      if (__Pyx_IternextUnpackEndCheck(__pyx_t_11(__pyx_t_8), 2) < 0) __PYX_ERR(0, 98, __pyx_L1_error)
       __pyx_t_11 = NULL;
       __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
       goto __pyx_L6_unpacking_done;
@@ -6485,7 +6663,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
       __pyx_t_11 = NULL;
       if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-      __PYX_ERR(0, 93, __pyx_L1_error)
+      __PYX_ERR(0, 98, __pyx_L1_error)
       __pyx_L6_unpacking_done:;
     }
     __Pyx_XDECREF_SET(__pyx_v_column, __pyx_t_5);
@@ -6493,7 +6671,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __Pyx_XDECREF_SET(__pyx_v_name, __pyx_t_3);
     __pyx_t_3 = 0;
 
-    /* "workbench/ui/single.pyx":94
+    /* "workbench/ui/single.pyx":99
  *     names = ["Net return", "Benchmark return", "Max drawdown", "Sharpe ratio", "Trading costs", "Fills"]
  *     for column, name in zip(st.columns(len(names)), names):
  *         column.metric(name, format_metric(name, full[name]))             # <<<<<<<<<<<<<<
@@ -6503,9 +6681,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __pyx_t_3 = __pyx_v_column;
     __Pyx_INCREF(__pyx_t_3);
     __pyx_t_8 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_format_metric); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 94, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_format_metric); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 99, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
-    __pyx_t_6 = __Pyx_PyObject_GetItem(__pyx_v_full, __pyx_v_name); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 94, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyObject_GetItem(__pyx_v_full, __pyx_v_name); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 99, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __pyx_t_4 = 1;
     #if CYTHON_UNPACK_METHODS
@@ -6525,7 +6703,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 94, __pyx_L1_error)
+      if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 99, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_5);
     }
     __pyx_t_4 = 0;
@@ -6534,12 +6712,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __pyx_t_2 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_metric, __pyx_callargs+__pyx_t_4, (3-__pyx_t_4) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 94, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 99, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-    /* "workbench/ui/single.pyx":93
+    /* "workbench/ui/single.pyx":98
  *     full = performance(result, settings)
  *     names = ["Net return", "Benchmark return", "Max drawdown", "Sharpe ratio", "Trading costs", "Fills"]
  *     for column, name in zip(st.columns(len(names)), names):             # <<<<<<<<<<<<<<
@@ -6549,7 +6727,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
   }
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "workbench/ui/single.pyx":96
+  /* "workbench/ui/single.pyx":101
  *         column.metric(name, format_metric(name, full[name]))
  * 
  *     chart_col, risk_col = st.columns([1.65, 1])             # <<<<<<<<<<<<<<
@@ -6557,19 +6735,19 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *         st.subheader("Equity vs. benchmark")
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 96, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 101, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 96, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 101, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __pyx_t_5 = PyList_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 96, __pyx_L1_error)
+  __pyx_t_5 = PyList_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 101, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_float_1_65);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_float_1_65);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 0, __pyx_mstate_global->__pyx_float_1_65) != (0)) __PYX_ERR(0, 96, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 0, __pyx_mstate_global->__pyx_float_1_65) != (0)) __PYX_ERR(0, 101, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 96, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 101, __pyx_L1_error);
   __pyx_t_4 = 1;
   #if CYTHON_UNPACK_METHODS
   if (unlikely(PyMethod_Check(__pyx_t_3))) {
@@ -6588,7 +6766,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 96, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 101, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   if ((likely(PyTuple_CheckExact(__pyx_t_1))) || (PyList_CheckExact(__pyx_t_1))) {
@@ -6597,7 +6775,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     if (unlikely(size != 2)) {
       if (size > 2) __Pyx_RaiseTooManyValuesError(2);
       else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-      __PYX_ERR(0, 96, __pyx_L1_error)
+      __PYX_ERR(0, 101, __pyx_L1_error)
     }
     #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
     if (likely(PyTuple_CheckExact(sequence))) {
@@ -6607,22 +6785,22 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __Pyx_INCREF(__pyx_t_5);
     } else {
       __pyx_t_3 = __Pyx_PyList_GetItemRef(sequence, 0);
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 96, __pyx_L1_error)
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 101, __pyx_L1_error)
       __Pyx_XGOTREF(__pyx_t_3);
       __pyx_t_5 = __Pyx_PyList_GetItemRef(sequence, 1);
-      if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 96, __pyx_L1_error)
+      if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 101, __pyx_L1_error)
       __Pyx_XGOTREF(__pyx_t_5);
     }
     #else
-    __pyx_t_3 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 96, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 101, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_5 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 96, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 101, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
     #endif
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   } else {
     Py_ssize_t index = -1;
-    __pyx_t_2 = PyObject_GetIter(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 96, __pyx_L1_error)
+    __pyx_t_2 = PyObject_GetIter(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 101, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
     __pyx_t_11 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_2);
@@ -6630,7 +6808,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __Pyx_GOTREF(__pyx_t_3);
     index = 1; __pyx_t_5 = __pyx_t_11(__pyx_t_2); if (unlikely(!__pyx_t_5)) goto __pyx_L8_unpacking_failed;
     __Pyx_GOTREF(__pyx_t_5);
-    if (__Pyx_IternextUnpackEndCheck(__pyx_t_11(__pyx_t_2), 2) < 0) __PYX_ERR(0, 96, __pyx_L1_error)
+    if (__Pyx_IternextUnpackEndCheck(__pyx_t_11(__pyx_t_2), 2) < 0) __PYX_ERR(0, 101, __pyx_L1_error)
     __pyx_t_11 = NULL;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     goto __pyx_L9_unpacking_done;
@@ -6638,7 +6816,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     __pyx_t_11 = NULL;
     if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-    __PYX_ERR(0, 96, __pyx_L1_error)
+    __PYX_ERR(0, 101, __pyx_L1_error)
     __pyx_L9_unpacking_done:;
   }
   __pyx_v_chart_col = __pyx_t_3;
@@ -6646,7 +6824,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
   __pyx_v_risk_col = __pyx_t_5;
   __pyx_t_5 = 0;
 
-  /* "workbench/ui/single.pyx":97
+  /* "workbench/ui/single.pyx":102
  * 
  *     chart_col, risk_col = st.columns([1.65, 1])
  *     with chart_col:             # <<<<<<<<<<<<<<
@@ -6654,10 +6832,10 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *         st.plotly_chart(equity_chart(run), theme=None, config=PLOT_CONFIG, key=f"equity-{run.id}")
 */
   /*with:*/ {
-    __pyx_t_12 = __Pyx_PyObject_LookupSpecial(__pyx_v_chart_col, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 97, __pyx_L1_error)
+    __pyx_t_12 = __Pyx_PyObject_LookupSpecial(__pyx_v_chart_col, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 102, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_12);
     __pyx_t_5 = NULL;
-    __pyx_t_3 = __Pyx_PyObject_LookupSpecial(__pyx_v_chart_col, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 97, __pyx_L10_error)
+    __pyx_t_3 = __Pyx_PyObject_LookupSpecial(__pyx_v_chart_col, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 102, __pyx_L10_error)
     __Pyx_GOTREF(__pyx_t_3);
     __pyx_t_4 = 1;
     #if CYTHON_UNPACK_METHODS
@@ -6676,7 +6854,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_4, (1-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 97, __pyx_L10_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 102, __pyx_L10_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
@@ -6690,7 +6868,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         __Pyx_XGOTREF(__pyx_t_15);
         /*try:*/ {
 
-          /* "workbench/ui/single.pyx":98
+          /* "workbench/ui/single.pyx":103
  *     chart_col, risk_col = st.columns([1.65, 1])
  *     with chart_col:
  *         st.subheader("Equity vs. benchmark")             # <<<<<<<<<<<<<<
@@ -6698,9 +6876,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *     with risk_col:
 */
           __pyx_t_3 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 98, __pyx_L14_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 103, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_5);
-          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_subheader); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 98, __pyx_L14_error)
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_subheader); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 103, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_2);
           __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
           __pyx_t_4 = 1;
@@ -6720,12 +6898,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
             __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 98, __pyx_L14_error)
+            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 103, __pyx_L14_error)
             __Pyx_GOTREF(__pyx_t_1);
           }
           __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-          /* "workbench/ui/single.pyx":99
+          /* "workbench/ui/single.pyx":104
  *     with chart_col:
  *         st.subheader("Equity vs. benchmark")
  *         st.plotly_chart(equity_chart(run), theme=None, config=PLOT_CONFIG, key=f"equity-{run.id}")             # <<<<<<<<<<<<<<
@@ -6733,13 +6911,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *         st.subheader("Drawdown & exposure")
 */
           __pyx_t_2 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 99, __pyx_L14_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 104, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_3);
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_plotly_chart); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 99, __pyx_L14_error)
+          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_plotly_chart); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 104, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_5);
           __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
           __pyx_t_7 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_equity_chart); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 99, __pyx_L14_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_equity_chart); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 104, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_6);
           __pyx_t_4 = 1;
           #if CYTHON_UNPACK_METHODS
@@ -6758,17 +6936,17 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
             __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
             __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-            if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 99, __pyx_L14_error)
+            if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 104, __pyx_L14_error)
             __Pyx_GOTREF(__pyx_t_3);
           }
-          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_PLOT_CONFIG); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 99, __pyx_L14_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_PLOT_CONFIG); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 104, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_6);
-          __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 99, __pyx_L14_error)
+          __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 104, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_7);
-          __pyx_t_8 = __Pyx_PyObject_FormatSimple(__pyx_t_7, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 99, __pyx_L14_error)
+          __pyx_t_8 = __Pyx_PyObject_FormatSimple(__pyx_t_7, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 104, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_8);
           __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-          __pyx_t_7 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_equity, __pyx_t_8); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 99, __pyx_L14_error)
+          __pyx_t_7 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_equity, __pyx_t_8); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 104, __pyx_L14_error)
           __Pyx_GOTREF(__pyx_t_7);
           __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
           __pyx_t_4 = 1;
@@ -6785,11 +6963,11 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
           #endif
           {
             PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_2, __pyx_t_3};
-            __pyx_t_8 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 99, __pyx_L14_error)
+            __pyx_t_8 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 104, __pyx_L14_error)
             __Pyx_GOTREF(__pyx_t_8);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_theme, Py_None, __pyx_t_8, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 99, __pyx_L14_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_config, __pyx_t_6, __pyx_t_8, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 99, __pyx_L14_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_7, __pyx_t_8, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 99, __pyx_L14_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_theme, Py_None, __pyx_t_8, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 104, __pyx_L14_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_config, __pyx_t_6, __pyx_t_8, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 104, __pyx_L14_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_7, __pyx_t_8, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 104, __pyx_L14_error)
             __pyx_t_1 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_5, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_8);
             __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
             __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
@@ -6797,12 +6975,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
             __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
             __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
             __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 99, __pyx_L14_error)
+            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 104, __pyx_L14_error)
             __Pyx_GOTREF(__pyx_t_1);
           }
           __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-          /* "workbench/ui/single.pyx":97
+          /* "workbench/ui/single.pyx":102
  * 
  *     chart_col, risk_col = st.columns([1.65, 1])
  *     with chart_col:             # <<<<<<<<<<<<<<
@@ -6824,20 +7002,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
         /*except:*/ {
           __Pyx_AddTraceback("workbench.ui.single.overview", __pyx_clineno, __pyx_lineno, __pyx_filename);
-          if (__Pyx_GetException(&__pyx_t_1, &__pyx_t_5, &__pyx_t_8) < 0) __PYX_ERR(0, 97, __pyx_L16_except_error)
+          if (__Pyx_GetException(&__pyx_t_1, &__pyx_t_5, &__pyx_t_8) < 0) __PYX_ERR(0, 102, __pyx_L16_except_error)
           __Pyx_XGOTREF(__pyx_t_1);
           __Pyx_XGOTREF(__pyx_t_5);
           __Pyx_XGOTREF(__pyx_t_8);
-          __pyx_t_7 = PyTuple_Pack(3, __pyx_t_1, __pyx_t_5, __pyx_t_8); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 97, __pyx_L16_except_error)
+          __pyx_t_7 = PyTuple_Pack(3, __pyx_t_1, __pyx_t_5, __pyx_t_8); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 102, __pyx_L16_except_error)
           __Pyx_GOTREF(__pyx_t_7);
           __pyx_t_16 = __Pyx_PyObject_Call(__pyx_t_12, __pyx_t_7, NULL);
           __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
           __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-          if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 97, __pyx_L16_except_error)
+          if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 102, __pyx_L16_except_error)
           __Pyx_GOTREF(__pyx_t_16);
           __pyx_t_17 = __Pyx_PyObject_IsTrue(__pyx_t_16);
           __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
-          if (__pyx_t_17 < 0) __PYX_ERR(0, 97, __pyx_L16_except_error)
+          if (__pyx_t_17 < 0) __PYX_ERR(0, 102, __pyx_L16_except_error)
           __pyx_t_18 = (!__pyx_t_17);
           if (unlikely(__pyx_t_18)) {
             __Pyx_GIVEREF(__pyx_t_1);
@@ -6845,7 +7023,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
             __Pyx_XGIVEREF(__pyx_t_8);
             __Pyx_ErrRestoreWithState(__pyx_t_1, __pyx_t_5, __pyx_t_8);
             __pyx_t_1 = 0;  __pyx_t_5 = 0;  __pyx_t_8 = 0; 
-            __PYX_ERR(0, 97, __pyx_L16_except_error)
+            __PYX_ERR(0, 102, __pyx_L16_except_error)
           }
           __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
           __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
@@ -6871,7 +7049,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         if (__pyx_t_12) {
           __pyx_t_15 = __Pyx_PyObject_Call(__pyx_t_12, __pyx_mstate_global->__pyx_tuple[0], NULL);
           __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-          if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 97, __pyx_L1_error)
+          if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 102, __pyx_L1_error)
           __Pyx_GOTREF(__pyx_t_15);
           __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
         }
@@ -6886,7 +7064,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __pyx_L23:;
   }
 
-  /* "workbench/ui/single.pyx":100
+  /* "workbench/ui/single.pyx":105
  *         st.subheader("Equity vs. benchmark")
  *         st.plotly_chart(equity_chart(run), theme=None, config=PLOT_CONFIG, key=f"equity-{run.id}")
  *     with risk_col:             # <<<<<<<<<<<<<<
@@ -6894,10 +7072,10 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *         st.plotly_chart(risk_chart(run), theme=None, config=PLOT_CONFIG, key=f"risk-{run.id}")
 */
   /*with:*/ {
-    __pyx_t_12 = __Pyx_PyObject_LookupSpecial(__pyx_v_risk_col, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 100, __pyx_L1_error)
+    __pyx_t_12 = __Pyx_PyObject_LookupSpecial(__pyx_v_risk_col, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 105, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_12);
     __pyx_t_5 = NULL;
-    __pyx_t_1 = __Pyx_PyObject_LookupSpecial(__pyx_v_risk_col, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 100, __pyx_L24_error)
+    __pyx_t_1 = __Pyx_PyObject_LookupSpecial(__pyx_v_risk_col, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 105, __pyx_L24_error)
     __Pyx_GOTREF(__pyx_t_1);
     __pyx_t_4 = 1;
     #if CYTHON_UNPACK_METHODS
@@ -6916,7 +7094,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __pyx_t_8 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+__pyx_t_4, (1-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
       __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-      if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 100, __pyx_L24_error)
+      if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 105, __pyx_L24_error)
       __Pyx_GOTREF(__pyx_t_8);
     }
     __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
@@ -6930,7 +7108,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         __Pyx_XGOTREF(__pyx_t_13);
         /*try:*/ {
 
-          /* "workbench/ui/single.pyx":101
+          /* "workbench/ui/single.pyx":106
  *         st.plotly_chart(equity_chart(run), theme=None, config=PLOT_CONFIG, key=f"equity-{run.id}")
  *     with risk_col:
  *         st.subheader("Drawdown & exposure")             # <<<<<<<<<<<<<<
@@ -6938,9 +7116,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *     st.caption("Shading marks the chronological holdout. Benchmark is frictionless buy-and-hold from the first open.")
 */
           __pyx_t_1 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 101, __pyx_L28_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 106, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_5);
-          __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_subheader); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 101, __pyx_L28_error)
+          __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_subheader); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 106, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_7);
           __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
           __pyx_t_4 = 1;
@@ -6960,12 +7138,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
             __pyx_t_8 = __Pyx_PyObject_FastCall(__pyx_t_7, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
             __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-            if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 101, __pyx_L28_error)
+            if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 106, __pyx_L28_error)
             __Pyx_GOTREF(__pyx_t_8);
           }
           __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
 
-          /* "workbench/ui/single.pyx":102
+          /* "workbench/ui/single.pyx":107
  *     with risk_col:
  *         st.subheader("Drawdown & exposure")
  *         st.plotly_chart(risk_chart(run), theme=None, config=PLOT_CONFIG, key=f"risk-{run.id}")             # <<<<<<<<<<<<<<
@@ -6973,13 +7151,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  * 
 */
           __pyx_t_7 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 102, __pyx_L28_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 107, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_1);
-          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_plotly_chart); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 102, __pyx_L28_error)
+          __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_plotly_chart); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 107, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_5);
           __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
           __pyx_t_6 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_risk_chart); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 102, __pyx_L28_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_risk_chart); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 107, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_3);
           __pyx_t_4 = 1;
           #if CYTHON_UNPACK_METHODS
@@ -6998,17 +7176,17 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
             __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
             __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 102, __pyx_L28_error)
+            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 107, __pyx_L28_error)
             __Pyx_GOTREF(__pyx_t_1);
           }
-          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_PLOT_CONFIG); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 102, __pyx_L28_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_PLOT_CONFIG); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 107, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_3);
-          __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 102, __pyx_L28_error)
+          __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 107, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_6);
-          __pyx_t_2 = __Pyx_PyObject_FormatSimple(__pyx_t_6, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 102, __pyx_L28_error)
+          __pyx_t_2 = __Pyx_PyObject_FormatSimple(__pyx_t_6, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 107, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_2);
           __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-          __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_risk, __pyx_t_2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 102, __pyx_L28_error)
+          __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_risk, __pyx_t_2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 107, __pyx_L28_error)
           __Pyx_GOTREF(__pyx_t_6);
           __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
           __pyx_t_4 = 1;
@@ -7025,11 +7203,11 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
           #endif
           {
             PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_7, __pyx_t_1};
-            __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 102, __pyx_L28_error)
+            __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 107, __pyx_L28_error)
             __Pyx_GOTREF(__pyx_t_2);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_theme, Py_None, __pyx_t_2, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 102, __pyx_L28_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_config, __pyx_t_3, __pyx_t_2, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 102, __pyx_L28_error)
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_6, __pyx_t_2, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 102, __pyx_L28_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_theme, Py_None, __pyx_t_2, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 107, __pyx_L28_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_config, __pyx_t_3, __pyx_t_2, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 107, __pyx_L28_error)
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_6, __pyx_t_2, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 107, __pyx_L28_error)
             __pyx_t_8 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_5, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_2);
             __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
             __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
@@ -7037,12 +7215,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
             __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
             __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
             __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-            if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 102, __pyx_L28_error)
+            if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 107, __pyx_L28_error)
             __Pyx_GOTREF(__pyx_t_8);
           }
           __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
 
-          /* "workbench/ui/single.pyx":100
+          /* "workbench/ui/single.pyx":105
  *         st.subheader("Equity vs. benchmark")
  *         st.plotly_chart(equity_chart(run), theme=None, config=PLOT_CONFIG, key=f"equity-{run.id}")
  *     with risk_col:             # <<<<<<<<<<<<<<
@@ -7064,20 +7242,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
         /*except:*/ {
           __Pyx_AddTraceback("workbench.ui.single.overview", __pyx_clineno, __pyx_lineno, __pyx_filename);
-          if (__Pyx_GetException(&__pyx_t_8, &__pyx_t_5, &__pyx_t_2) < 0) __PYX_ERR(0, 100, __pyx_L30_except_error)
+          if (__Pyx_GetException(&__pyx_t_8, &__pyx_t_5, &__pyx_t_2) < 0) __PYX_ERR(0, 105, __pyx_L30_except_error)
           __Pyx_XGOTREF(__pyx_t_8);
           __Pyx_XGOTREF(__pyx_t_5);
           __Pyx_XGOTREF(__pyx_t_2);
-          __pyx_t_6 = PyTuple_Pack(3, __pyx_t_8, __pyx_t_5, __pyx_t_2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 100, __pyx_L30_except_error)
+          __pyx_t_6 = PyTuple_Pack(3, __pyx_t_8, __pyx_t_5, __pyx_t_2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 105, __pyx_L30_except_error)
           __Pyx_GOTREF(__pyx_t_6);
           __pyx_t_16 = __Pyx_PyObject_Call(__pyx_t_12, __pyx_t_6, NULL);
           __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
           __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-          if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 100, __pyx_L30_except_error)
+          if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 105, __pyx_L30_except_error)
           __Pyx_GOTREF(__pyx_t_16);
           __pyx_t_18 = __Pyx_PyObject_IsTrue(__pyx_t_16);
           __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
-          if (__pyx_t_18 < 0) __PYX_ERR(0, 100, __pyx_L30_except_error)
+          if (__pyx_t_18 < 0) __PYX_ERR(0, 105, __pyx_L30_except_error)
           __pyx_t_17 = (!__pyx_t_18);
           if (unlikely(__pyx_t_17)) {
             __Pyx_GIVEREF(__pyx_t_8);
@@ -7085,7 +7263,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
             __Pyx_XGIVEREF(__pyx_t_2);
             __Pyx_ErrRestoreWithState(__pyx_t_8, __pyx_t_5, __pyx_t_2);
             __pyx_t_8 = 0;  __pyx_t_5 = 0;  __pyx_t_2 = 0; 
-            __PYX_ERR(0, 100, __pyx_L30_except_error)
+            __PYX_ERR(0, 105, __pyx_L30_except_error)
           }
           __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
           __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
@@ -7111,7 +7289,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
         if (__pyx_t_12) {
           __pyx_t_13 = __Pyx_PyObject_Call(__pyx_t_12, __pyx_mstate_global->__pyx_tuple[0], NULL);
           __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-          if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 100, __pyx_L1_error)
+          if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 105, __pyx_L1_error)
           __Pyx_GOTREF(__pyx_t_13);
           __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
         }
@@ -7126,7 +7304,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __pyx_L37:;
   }
 
-  /* "workbench/ui/single.pyx":103
+  /* "workbench/ui/single.pyx":108
  *         st.subheader("Drawdown & exposure")
  *         st.plotly_chart(risk_chart(run), theme=None, config=PLOT_CONFIG, key=f"risk-{run.id}")
  *     st.caption("Shading marks the chronological holdout. Benchmark is frictionless buy-and-hold from the first open.")             # <<<<<<<<<<<<<<
@@ -7134,9 +7312,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *     if st.checkbox("Compare with executable cash and buy-and-hold controls", key=f"controls-{run.id}"):
 */
   __pyx_t_5 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 103, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 108, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_8);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 103, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 108, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
   __pyx_t_4 = 1;
@@ -7156,12 +7334,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 103, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 108, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":105
+  /* "workbench/ui/single.pyx":110
  *     st.caption("Shading marks the chronological holdout. Benchmark is frictionless buy-and-hold from the first open.")
  * 
  *     if st.checkbox("Compare with executable cash and buy-and-hold controls", key=f"controls-{run.id}"):             # <<<<<<<<<<<<<<
@@ -7169,17 +7347,17 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *                      hide_index=True)
 */
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 105, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 110, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_8 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_checkbox); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 105, __pyx_L1_error)
+  __pyx_t_8 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_checkbox); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 110, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_8);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 105, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 110, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_3 = __Pyx_PyObject_FormatSimple(__pyx_t_5, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 105, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyObject_FormatSimple(__pyx_t_5, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 110, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __pyx_t_5 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_controls, __pyx_t_3); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 105, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_controls, __pyx_t_3); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 110, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_t_4 = 1;
@@ -7196,22 +7374,22 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_6, __pyx_mstate_global->__pyx_kp_u_Compare_with_executable_cash_and};
-    __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 105, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 110, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_5, __pyx_t_3, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 105, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_5, __pyx_t_3, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 110, __pyx_L1_error)
     __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_8, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 105, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 110, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
-  __pyx_t_17 = __Pyx_PyObject_IsTrue(__pyx_t_2); if (unlikely((__pyx_t_17 < 0))) __PYX_ERR(0, 105, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_IsTrue(__pyx_t_2); if (unlikely((__pyx_t_17 < 0))) __PYX_ERR(0, 110, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   if (__pyx_t_17) {
 
-    /* "workbench/ui/single.pyx":106
+    /* "workbench/ui/single.pyx":111
  * 
  *     if st.checkbox("Compare with executable cash and buy-and-hold controls", key=f"controls-{run.id}"):
  *         st.dataframe(single_controls(run).style.format({"net_return": "{:.2%}", "max_drawdown": "{:.2%}"}),             # <<<<<<<<<<<<<<
@@ -7219,13 +7397,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *         st.caption("The controls share this run's capital, order delay, participation cap, fees and slippage. Holdout positions carry forward.")
 */
     __pyx_t_8 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 106, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 111, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dataframe); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 106, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dataframe); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 111, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_t_7 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_19, __pyx_mstate_global->__pyx_n_u_single_controls); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 106, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_19, __pyx_mstate_global->__pyx_n_u_single_controls); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 111, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_19);
     __pyx_t_4 = 1;
     #if CYTHON_UNPACK_METHODS
@@ -7244,18 +7422,18 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_19, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
       __Pyx_DECREF(__pyx_t_19); __pyx_t_19 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 106, __pyx_L1_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 111, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
-    __pyx_t_19 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_style); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 106, __pyx_L1_error)
+    __pyx_t_19 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_style); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 111, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_19);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
     __pyx_t_6 = __pyx_t_19;
     __Pyx_INCREF(__pyx_t_6);
-    __pyx_t_1 = __Pyx_PyDict_NewPresized(2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 106, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_PyDict_NewPresized(2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 111, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
-    if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_net_return, __pyx_mstate_global->__pyx_kp_u_2) < 0) __PYX_ERR(0, 106, __pyx_L1_error)
-    if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_max_drawdown, __pyx_mstate_global->__pyx_kp_u_2) < 0) __PYX_ERR(0, 106, __pyx_L1_error)
+    if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_net_return, __pyx_mstate_global->__pyx_kp_u_2) < 0) __PYX_ERR(0, 111, __pyx_L1_error)
+    if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_max_drawdown, __pyx_mstate_global->__pyx_kp_u_2) < 0) __PYX_ERR(0, 111, __pyx_L1_error)
     __pyx_t_4 = 0;
     {
       PyObject *__pyx_callargs[2] = {__pyx_t_6, __pyx_t_1};
@@ -7263,11 +7441,11 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
       __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
       __Pyx_DECREF(__pyx_t_19); __pyx_t_19 = 0;
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 106, __pyx_L1_error)
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 111, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
     }
 
-    /* "workbench/ui/single.pyx":107
+    /* "workbench/ui/single.pyx":112
  *     if st.checkbox("Compare with executable cash and buy-and-hold controls", key=f"controls-{run.id}"):
  *         st.dataframe(single_controls(run).style.format({"net_return": "{:.2%}", "max_drawdown": "{:.2%}"}),
  *                      hide_index=True)             # <<<<<<<<<<<<<<
@@ -7288,20 +7466,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     #endif
     {
       PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_8, __pyx_t_3};
-      __pyx_t_19 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 106, __pyx_L1_error)
+      __pyx_t_19 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 111, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_19);
-      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_hide_index, Py_True, __pyx_t_19, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 106, __pyx_L1_error)
+      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_hide_index, Py_True, __pyx_t_19, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 111, __pyx_L1_error)
       __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_5, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_19);
       __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_19); __pyx_t_19 = 0;
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 106, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 111, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-    /* "workbench/ui/single.pyx":108
+    /* "workbench/ui/single.pyx":113
  *         st.dataframe(single_controls(run).style.format({"net_return": "{:.2%}", "max_drawdown": "{:.2%}"}),
  *                      hide_index=True)
  *         st.caption("The controls share this run's capital, order delay, participation cap, fees and slippage. Holdout positions carry forward.")             # <<<<<<<<<<<<<<
@@ -7309,9 +7487,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *     st.subheader("Performance by window")
 */
     __pyx_t_5 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_19, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 108, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_19, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 113, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_19);
-    __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_19, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 108, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_19, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 113, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     __Pyx_DECREF(__pyx_t_19); __pyx_t_19 = 0;
     __pyx_t_4 = 1;
@@ -7331,12 +7509,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
       __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 108, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 113, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-    /* "workbench/ui/single.pyx":105
+    /* "workbench/ui/single.pyx":110
  *     st.caption("Shading marks the chronological holdout. Benchmark is frictionless buy-and-hold from the first open.")
  * 
  *     if st.checkbox("Compare with executable cash and buy-and-hold controls", key=f"controls-{run.id}"):             # <<<<<<<<<<<<<<
@@ -7345,7 +7523,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
 */
   }
 
-  /* "workbench/ui/single.pyx":110
+  /* "workbench/ui/single.pyx":115
  *         st.caption("The controls share this run's capital, order delay, participation cap, fees and slippage. Holdout positions carry forward.")
  * 
  *     st.subheader("Performance by window")             # <<<<<<<<<<<<<<
@@ -7353,9 +7531,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *         "Full run": full,
 */
   __pyx_t_3 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 110, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 115, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_19 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_subheader); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 110, __pyx_L1_error)
+  __pyx_t_19 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_subheader); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 115, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_19);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __pyx_t_4 = 1;
@@ -7375,12 +7553,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_19, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_19); __pyx_t_19 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 110, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 115, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":111
+  /* "workbench/ui/single.pyx":116
  * 
  *     st.subheader("Performance by window")
  *     st.dataframe(metric_table({             # <<<<<<<<<<<<<<
@@ -7388,27 +7566,27 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *         "Development": performance(result, settings, stop=run.holdout_index),
 */
   __pyx_t_19 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 111, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 116, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dataframe); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 111, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dataframe); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 116, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_t_8 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_metric_table); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 111, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_metric_table); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 116, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
 
-  /* "workbench/ui/single.pyx":112
+  /* "workbench/ui/single.pyx":117
  *     st.subheader("Performance by window")
  *     st.dataframe(metric_table({
  *         "Full run": full,             # <<<<<<<<<<<<<<
  *         "Development": performance(result, settings, stop=run.holdout_index),
  *         "Holdout": performance(result, settings, start=run.holdout_index),
 */
-  __pyx_t_6 = __Pyx_PyDict_NewPresized(3); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 112, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyDict_NewPresized(3); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 117, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  if (PyDict_SetItem(__pyx_t_6, __pyx_mstate_global->__pyx_kp_u_Full_run, __pyx_v_full) < 0) __PYX_ERR(0, 112, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_6, __pyx_mstate_global->__pyx_kp_u_Full_run, __pyx_v_full) < 0) __PYX_ERR(0, 117, __pyx_L1_error)
 
-  /* "workbench/ui/single.pyx":113
+  /* "workbench/ui/single.pyx":118
  *     st.dataframe(metric_table({
  *         "Full run": full,
  *         "Development": performance(result, settings, stop=run.holdout_index),             # <<<<<<<<<<<<<<
@@ -7416,9 +7594,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *     }))
 */
   __pyx_t_20 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_21, __pyx_mstate_global->__pyx_n_u_performance); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 113, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_21, __pyx_mstate_global->__pyx_n_u_performance); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 118, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_21);
-  __pyx_t_22 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_holdout_index); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 113, __pyx_L1_error)
+  __pyx_t_22 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_holdout_index); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 118, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_22);
   __pyx_t_4 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -7434,21 +7612,21 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
   #endif
   {
     PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_20, __pyx_v_result, __pyx_v_settings};
-    __pyx_t_23 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 113, __pyx_L1_error)
+    __pyx_t_23 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 118, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_23);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_stop, __pyx_t_22, __pyx_t_23, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 113, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_stop, __pyx_t_22, __pyx_t_23, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 118, __pyx_L1_error)
     __pyx_t_7 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_21, __pyx_callargs+__pyx_t_4, (3-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_23);
     __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
     __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
     __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
     __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
-    if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 113, __pyx_L1_error)
+    if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 118, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
   }
-  if (PyDict_SetItem(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_Development, __pyx_t_7) < 0) __PYX_ERR(0, 112, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_Development, __pyx_t_7) < 0) __PYX_ERR(0, 117, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
 
-  /* "workbench/ui/single.pyx":114
+  /* "workbench/ui/single.pyx":119
  *         "Full run": full,
  *         "Development": performance(result, settings, stop=run.holdout_index),
  *         "Holdout": performance(result, settings, start=run.holdout_index),             # <<<<<<<<<<<<<<
@@ -7456,9 +7634,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  *     st.caption("The holdout carries positions forward. Annualized metrics assume 252 bars per year and a zero risk-free rate.")
 */
   __pyx_t_21 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_23, __pyx_mstate_global->__pyx_n_u_performance); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 114, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_23, __pyx_mstate_global->__pyx_n_u_performance); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 119, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_23);
-  __pyx_t_22 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_holdout_index); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 114, __pyx_L1_error)
+  __pyx_t_22 = __Pyx_PyObject_GetAttrStr(__pyx_v_run, __pyx_mstate_global->__pyx_n_u_holdout_index); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 119, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_22);
   __pyx_t_4 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -7474,18 +7652,18 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
   #endif
   {
     PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_21, __pyx_v_result, __pyx_v_settings};
-    __pyx_t_20 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_20)) __PYX_ERR(0, 114, __pyx_L1_error)
+    __pyx_t_20 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_20)) __PYX_ERR(0, 119, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_20);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_start, __pyx_t_22, __pyx_t_20, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 114, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_start, __pyx_t_22, __pyx_t_20, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 119, __pyx_L1_error)
     __pyx_t_7 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_23, __pyx_callargs+__pyx_t_4, (3-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_20);
     __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
     __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
     __Pyx_DECREF(__pyx_t_20); __pyx_t_20 = 0;
     __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-    if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 114, __pyx_L1_error)
+    if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 119, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
   }
-  if (PyDict_SetItem(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_Holdout, __pyx_t_7) < 0) __PYX_ERR(0, 112, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_Holdout, __pyx_t_7) < 0) __PYX_ERR(0, 117, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __pyx_t_4 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -7505,7 +7683,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 111, __pyx_L1_error)
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 116, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
   }
   __pyx_t_4 = 1;
@@ -7526,12 +7704,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 111, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 116, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":116
+  /* "workbench/ui/single.pyx":121
  *         "Holdout": performance(result, settings, start=run.holdout_index),
  *     }))
  *     st.caption("The holdout carries positions forward. Annualized metrics assume 252 bars per year and a zero risk-free rate.")             # <<<<<<<<<<<<<<
@@ -7539,9 +7717,9 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
  * 
 */
   __pyx_t_5 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 116, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 121, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_19 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 116, __pyx_L1_error)
+  __pyx_t_19 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 121, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_19);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_t_4 = 1;
@@ -7561,12 +7739,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
     __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_19, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_19); __pyx_t_19 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 116, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 121, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":89
+  /* "workbench/ui/single.pyx":94
  * 
  * 
  * def overview(run: Experiment) -> None:             # <<<<<<<<<<<<<<
@@ -7606,12 +7784,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_4overview(CYTHON_UNUSED PyObjec
   return __pyx_r;
 }
 
-/* "workbench/ui/single.pyx":119
+/* "workbench/ui/single.pyx":124
  * 
  * 
  * def single_workbench() -> None:             # <<<<<<<<<<<<<<
  *     st.caption("Daily strategy research, backtesting, and trade analysis")
- *     dataset, bars, settings = dataset_controls()
+ *     workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])
 */
 
 /* Python wrapper */
@@ -7630,7 +7808,7 @@ static PyObject *__pyx_pw_9workbench_2ui_6single_7single_workbench(PyObject *__p
   return __pyx_r;
 }
 
-/* "workbench/ui/single.pyx":170
+/* "workbench/ui/single.pyx":181
  *     if run_id:
  *         download, rerun, _ = st.columns([1, 1, 3])
  *         download.download_button("Export experiment", lambda: export(active), file_name=f"backtest-{active.id[:8]}.zip",             # <<<<<<<<<<<<<<
@@ -7671,9 +7849,9 @@ static PyObject *__pyx_lambda_funcdef_lambda(PyObject *__pyx_self) {
   __pyx_cur_scope = __pyx_outer_scope;
   __Pyx_XDECREF(__pyx_r);
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_export); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 170, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_export); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 181, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  if (unlikely(!__pyx_cur_scope->__pyx_v_active)) { __Pyx_RaiseClosureNameError("active"); __PYX_ERR(0, 170, __pyx_L1_error) }
+  if (unlikely(!__pyx_cur_scope->__pyx_v_active)) { __Pyx_RaiseClosureNameError("active"); __PYX_ERR(0, 181, __pyx_L1_error) }
   __pyx_t_4 = 1;
   #if CYTHON_UNPACK_METHODS
   if (unlikely(PyMethod_Check(__pyx_t_3))) {
@@ -7691,7 +7869,7 @@ static PyObject *__pyx_lambda_funcdef_lambda(PyObject *__pyx_self) {
     __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 170, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 181, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __pyx_r = __pyx_t_1;
@@ -7711,26 +7889,27 @@ static PyObject *__pyx_lambda_funcdef_lambda(PyObject *__pyx_self) {
   return __pyx_r;
 }
 
-/* "workbench/ui/single.pyx":119
+/* "workbench/ui/single.pyx":124
  * 
  * 
  * def single_workbench() -> None:             # <<<<<<<<<<<<<<
  *     st.caption("Daily strategy research, backtesting, and trade analysis")
- *     dataset, bars, settings = dataset_controls()
+ *     workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])
 */
 
 static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED PyObject *__pyx_self) {
   struct __pyx_obj_9workbench_2ui_6single___pyx_scope_struct__single_workbench *__pyx_cur_scope;
+  PyObject *__pyx_v_workflow = 0;
   PyObject *__pyx_v_dataset = 0;
   PyObject *__pyx_v_bars = 0;
   PyObject *__pyx_v_settings = 0;
-  PyObject *__pyx_v_saved_runs = 0;
-  PyObject *__pyx_v_demo = 0;
   PyObject *__pyx_v_name = 0;
   PyObject *__pyx_v_code_column = 0;
   PyObject *__pyx_v_params_column = 0;
   PyObject *__pyx_v_code = 0;
   PyObject *__pyx_v_params_text = 0;
+  PyObject *__pyx_v_saved_runs = 0;
+  PyObject *__pyx_v_demo = 0;
   PyObject *__pyx_v_button = 0;
   PyObject *__pyx_v_history = 0;
   CYTHON_UNUSED PyObject *__pyx_v__ = 0;
@@ -7758,27 +7937,27 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
   size_t __pyx_t_5;
   PyObject *__pyx_t_6 = NULL;
   PyObject *(*__pyx_t_7)(PyObject *);
-  int __pyx_t_8;
+  PyObject *__pyx_t_8 = NULL;
   PyObject *__pyx_t_9 = NULL;
   PyObject *__pyx_t_10 = NULL;
   PyObject *__pyx_t_11 = NULL;
   PyObject *__pyx_t_12 = NULL;
   PyObject *__pyx_t_13 = NULL;
   PyObject *__pyx_t_14 = NULL;
-  PyObject *__pyx_t_15 = NULL;
-  PyObject *__pyx_t_16 = NULL;
+  int __pyx_t_15;
+  int __pyx_t_16;
   PyObject *__pyx_t_17 = NULL;
   PyObject *__pyx_t_18 = NULL;
   PyObject *__pyx_t_19 = NULL;
-  Py_ssize_t __pyx_t_20;
+  PyObject *__pyx_t_20 = NULL;
   PyObject *__pyx_t_21 = NULL;
   PyObject *__pyx_t_22 = NULL;
   PyObject *__pyx_t_23 = NULL;
   PyObject *__pyx_t_24 = NULL;
   PyObject *__pyx_t_25 = NULL;
-  PyObject *__pyx_t_26 = NULL;
+  Py_ssize_t __pyx_t_26;
   PyObject *__pyx_t_27 = NULL;
-  int __pyx_t_28;
+  PyObject *__pyx_t_28 = NULL;
   PyObject *__pyx_t_29 = NULL;
   PyObject *__pyx_t_30 = NULL;
   PyObject *__pyx_t_31 = NULL;
@@ -7797,22 +7976,22 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
   if (unlikely(!__pyx_cur_scope)) {
     __pyx_cur_scope = ((struct __pyx_obj_9workbench_2ui_6single___pyx_scope_struct__single_workbench *)Py_None);
     __Pyx_INCREF(Py_None);
-    __PYX_ERR(0, 119, __pyx_L1_error)
+    __PYX_ERR(0, 124, __pyx_L1_error)
   } else {
     __Pyx_GOTREF((PyObject *)__pyx_cur_scope);
   }
 
-  /* "workbench/ui/single.pyx":120
+  /* "workbench/ui/single.pyx":125
  * 
  * def single_workbench() -> None:
  *     st.caption("Daily strategy research, backtesting, and trade analysis")             # <<<<<<<<<<<<<<
- *     dataset, bars, settings = dataset_controls()
- * 
+ *     workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])
+ *     dataset, bars, settings = dataset_controls(walk_forward=workflow == "Walk-forward")
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 120, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 125, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 120, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 125, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_t_5 = 1;
@@ -7832,39 +8011,80 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
     __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 120, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 125, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "workbench/ui/single.pyx":121
+  /* "workbench/ui/single.pyx":126
  * def single_workbench() -> None:
  *     st.caption("Daily strategy research, backtesting, and trade analysis")
- *     dataset, bars, settings = dataset_controls()             # <<<<<<<<<<<<<<
+ *     workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])             # <<<<<<<<<<<<<<
+ *     dataset, bars, settings = dataset_controls(walk_forward=workflow == "Walk-forward")
  * 
- *     saved_runs = list_runs()
 */
-  __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_dataset_controls); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 121, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 126, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_sidebar); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  __pyx_t_4 = __pyx_t_3;
+  __Pyx_INCREF(__pyx_t_4);
+  __pyx_t_2 = PyList_New(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_Backtest);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_Backtest);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 0, __pyx_mstate_global->__pyx_n_u_Backtest) != (0)) __PYX_ERR(0, 126, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Walk_forward);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Walk_forward);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 1, __pyx_mstate_global->__pyx_kp_u_Walk_forward) != (0)) __PYX_ERR(0, 126, __pyx_L1_error);
+  __pyx_t_5 = 0;
+  {
+    PyObject *__pyx_callargs[3] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_Evaluation, __pyx_t_2};
+    __pyx_t_1 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_radio, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 126, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
+  }
+  __pyx_v_workflow = __pyx_t_1;
+  __pyx_t_1 = 0;
+
+  /* "workbench/ui/single.pyx":127
+ *     st.caption("Daily strategy research, backtesting, and trade analysis")
+ *     workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])
+ *     dataset, bars, settings = dataset_controls(walk_forward=workflow == "Walk-forward")             # <<<<<<<<<<<<<<
+ * 
+ *     with st.expander("Strategy editor"):
+*/
+  __pyx_t_3 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_dataset_controls); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 127, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_4 = PyObject_RichCompare(__pyx_v_workflow, __pyx_mstate_global->__pyx_kp_u_Walk_forward, Py_EQ); __Pyx_XGOTREF(__pyx_t_4); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 127, __pyx_L1_error)
   __pyx_t_5 = 1;
   #if CYTHON_UNPACK_METHODS
   if (unlikely(PyMethod_Check(__pyx_t_2))) {
-    __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_2);
-    assert(__pyx_t_4);
+    __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_2);
+    assert(__pyx_t_3);
     PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
-    __Pyx_INCREF(__pyx_t_4);
+    __Pyx_INCREF(__pyx_t_3);
     __Pyx_INCREF(__pyx__function);
     __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
     __pyx_t_5 = 0;
   }
   #endif
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
-    __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_3, NULL};
+    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 127, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_walk_forward, __pyx_t_4, __pyx_t_6, __pyx_callargs+1, 0) < 0) __PYX_ERR(0, 127, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_2, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_6);
+    __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 121, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 127, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   if ((likely(PyTuple_CheckExact(__pyx_t_1))) || (PyList_CheckExact(__pyx_t_1))) {
@@ -7873,315 +8093,68 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
     if (unlikely(size != 3)) {
       if (size > 3) __Pyx_RaiseTooManyValuesError(3);
       else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-      __PYX_ERR(0, 121, __pyx_L1_error)
+      __PYX_ERR(0, 127, __pyx_L1_error)
     }
     #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
     if (likely(PyTuple_CheckExact(sequence))) {
       __pyx_t_2 = PyTuple_GET_ITEM(sequence, 0);
       __Pyx_INCREF(__pyx_t_2);
-      __pyx_t_4 = PyTuple_GET_ITEM(sequence, 1);
+      __pyx_t_6 = PyTuple_GET_ITEM(sequence, 1);
+      __Pyx_INCREF(__pyx_t_6);
+      __pyx_t_4 = PyTuple_GET_ITEM(sequence, 2);
       __Pyx_INCREF(__pyx_t_4);
-      __pyx_t_3 = PyTuple_GET_ITEM(sequence, 2);
-      __Pyx_INCREF(__pyx_t_3);
     } else {
       __pyx_t_2 = __Pyx_PyList_GetItemRef(sequence, 0);
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 121, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 127, __pyx_L1_error)
       __Pyx_XGOTREF(__pyx_t_2);
-      __pyx_t_4 = __Pyx_PyList_GetItemRef(sequence, 1);
-      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 121, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_PyList_GetItemRef(sequence, 1);
+      if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 127, __pyx_L1_error)
+      __Pyx_XGOTREF(__pyx_t_6);
+      __pyx_t_4 = __Pyx_PyList_GetItemRef(sequence, 2);
+      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 127, __pyx_L1_error)
       __Pyx_XGOTREF(__pyx_t_4);
-      __pyx_t_3 = __Pyx_PyList_GetItemRef(sequence, 2);
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 121, __pyx_L1_error)
-      __Pyx_XGOTREF(__pyx_t_3);
     }
     #else
-    __pyx_t_2 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 121, __pyx_L1_error)
+    __pyx_t_2 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 127, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
-    __pyx_t_4 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 121, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 127, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    __pyx_t_4 = __Pyx_PySequence_ITEM(sequence, 2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 127, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_4);
-    __pyx_t_3 = __Pyx_PySequence_ITEM(sequence, 2); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 121, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
     #endif
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   } else {
     Py_ssize_t index = -1;
-    __pyx_t_6 = PyObject_GetIter(__pyx_t_1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 121, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_6);
-    index = 0; __pyx_t_2 = __pyx_t_7(__pyx_t_6); if (unlikely(!__pyx_t_2)) goto __pyx_L3_unpacking_failed;
-    __Pyx_GOTREF(__pyx_t_2);
-    index = 1; __pyx_t_4 = __pyx_t_7(__pyx_t_6); if (unlikely(!__pyx_t_4)) goto __pyx_L3_unpacking_failed;
-    __Pyx_GOTREF(__pyx_t_4);
-    index = 2; __pyx_t_3 = __pyx_t_7(__pyx_t_6); if (unlikely(!__pyx_t_3)) goto __pyx_L3_unpacking_failed;
+    __pyx_t_3 = PyObject_GetIter(__pyx_t_1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 127, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_6), 3) < 0) __PYX_ERR(0, 121, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_3);
+    index = 0; __pyx_t_2 = __pyx_t_7(__pyx_t_3); if (unlikely(!__pyx_t_2)) goto __pyx_L3_unpacking_failed;
+    __Pyx_GOTREF(__pyx_t_2);
+    index = 1; __pyx_t_6 = __pyx_t_7(__pyx_t_3); if (unlikely(!__pyx_t_6)) goto __pyx_L3_unpacking_failed;
+    __Pyx_GOTREF(__pyx_t_6);
+    index = 2; __pyx_t_4 = __pyx_t_7(__pyx_t_3); if (unlikely(!__pyx_t_4)) goto __pyx_L3_unpacking_failed;
+    __Pyx_GOTREF(__pyx_t_4);
+    if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_3), 3) < 0) __PYX_ERR(0, 127, __pyx_L1_error)
     __pyx_t_7 = NULL;
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     goto __pyx_L4_unpacking_done;
     __pyx_L3_unpacking_failed:;
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_t_7 = NULL;
     if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-    __PYX_ERR(0, 121, __pyx_L1_error)
+    __PYX_ERR(0, 127, __pyx_L1_error)
     __pyx_L4_unpacking_done:;
   }
   __pyx_v_dataset = __pyx_t_2;
   __pyx_t_2 = 0;
-  __pyx_v_bars = __pyx_t_4;
+  __pyx_v_bars = __pyx_t_6;
+  __pyx_t_6 = 0;
+  __pyx_v_settings = __pyx_t_4;
   __pyx_t_4 = 0;
-  __pyx_v_settings = __pyx_t_3;
-  __pyx_t_3 = 0;
 
-  /* "workbench/ui/single.pyx":123
- *     dataset, bars, settings = dataset_controls()
- * 
- *     saved_runs = list_runs()             # <<<<<<<<<<<<<<
- *     if "preview" not in st.session_state:
- *         demo = example_data()
-*/
-  __pyx_t_3 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_list_runs); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 123, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_5 = 1;
-  #if CYTHON_UNPACK_METHODS
-  if (unlikely(PyMethod_Check(__pyx_t_4))) {
-    __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_4);
-    assert(__pyx_t_3);
-    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-    __Pyx_INCREF(__pyx_t_3);
-    __Pyx_INCREF(__pyx__function);
-    __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
-    __pyx_t_5 = 0;
-  }
-  #endif
-  {
-    PyObject *__pyx_callargs[2] = {__pyx_t_3, NULL};
-    __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 123, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-  }
-  __pyx_v_saved_runs = __pyx_t_1;
-  __pyx_t_1 = 0;
-
-  /* "workbench/ui/single.pyx":124
- * 
- *     saved_runs = list_runs()
- *     if "preview" not in st.session_state:             # <<<<<<<<<<<<<<
- *         demo = example_data()
- *         st.session_state.preview = make_run(
-*/
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 124, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 124, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_8 = (__Pyx_PySequence_ContainsTF(__pyx_mstate_global->__pyx_n_u_preview, __pyx_t_4, Py_NE)); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 124, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  if (__pyx_t_8) {
-
-    /* "workbench/ui/single.pyx":125
- *     saved_runs = list_runs()
- *     if "preview" not in st.session_state:
- *         demo = example_data()             # <<<<<<<<<<<<<<
- *         st.session_state.preview = make_run(
- *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
-*/
-    __pyx_t_1 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_example_data); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 125, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_5 = 1;
-    #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_3))) {
-      __pyx_t_1 = PyMethod_GET_SELF(__pyx_t_3);
-      assert(__pyx_t_1);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_3);
-      __Pyx_INCREF(__pyx_t_1);
-      __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_3, __pyx__function);
-      __pyx_t_5 = 0;
-    }
-    #endif
-    {
-      PyObject *__pyx_callargs[2] = {__pyx_t_1, NULL};
-      __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 125, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_4);
-    }
-    __pyx_v_demo = __pyx_t_4;
-    __pyx_t_4 = 0;
-
-    /* "workbench/ui/single.pyx":126
- *     if "preview" not in st.session_state:
- *         demo = example_data()
- *         st.session_state.preview = make_run(             # <<<<<<<<<<<<<<
- *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
- *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
-*/
-    __pyx_t_3 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_make_run); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 126, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-
-    /* "workbench/ui/single.pyx":127
- *         demo = example_data()
- *         st.session_state.preview = make_run(
- *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,             # <<<<<<<<<<<<<<
- *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
- *                      math.ceil(len(demo.bars) * DEFAULT_HOLDOUT_SHARE / 100)),
-*/
-    __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_v_demo, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 127, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_STARTER_CODE); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 127, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_GetModuleGlobalName(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_STARTER_PARAMETERS); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 127, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-
-    /* "workbench/ui/single.pyx":128
- *         st.session_state.preview = make_run(
- *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
- *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,             # <<<<<<<<<<<<<<
- *                      math.ceil(len(demo.bars) * DEFAULT_HOLDOUT_SHARE / 100)),
- *         )
-*/
-    __pyx_t_11 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_Settings); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 128, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_12);
-    __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_DEFAULT_CAPITAL); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 128, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_13);
-    __Pyx_GetModuleGlobalName(__pyx_t_14, __pyx_mstate_global->__pyx_n_u_DEFAULT_FEE_BPS); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 128, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_14);
-    __Pyx_GetModuleGlobalName(__pyx_t_15, __pyx_mstate_global->__pyx_n_u_DEFAULT_SLIPPAGE_BPS); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 128, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_15);
-
-    /* "workbench/ui/single.pyx":129
- *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
- *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
- *                      math.ceil(len(demo.bars) * DEFAULT_HOLDOUT_SHARE / 100)),             # <<<<<<<<<<<<<<
- *         )
- * 
-*/
-    __pyx_t_17 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_math); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 129, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_18);
-    __pyx_t_19 = __Pyx_PyObject_GetAttrStr(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_ceil); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 129, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_19);
-    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-    __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_v_demo, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 129, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_18);
-    __pyx_t_20 = PyObject_Length(__pyx_t_18); if (unlikely(__pyx_t_20 == ((Py_ssize_t)-1))) __PYX_ERR(0, 129, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-    __pyx_t_18 = PyLong_FromSsize_t(__pyx_t_20); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 129, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_18);
-    __Pyx_GetModuleGlobalName(__pyx_t_21, __pyx_mstate_global->__pyx_n_u_DEFAULT_HOLDOUT_SHARE); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 129, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_21);
-    __pyx_t_22 = PyNumber_Multiply(__pyx_t_18, __pyx_t_21); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 129, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_22);
-    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
-    __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
-    __pyx_t_21 = __Pyx_PyLong_TrueDivideObjC(__pyx_t_22, __pyx_mstate_global->__pyx_int_100, 0x64, 0, 0); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 129, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_21);
-    __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
-    __pyx_t_5 = 1;
-    #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_19))) {
-      __pyx_t_17 = PyMethod_GET_SELF(__pyx_t_19);
-      assert(__pyx_t_17);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_19);
-      __Pyx_INCREF(__pyx_t_17);
-      __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_19, __pyx__function);
-      __pyx_t_5 = 0;
-    }
-    #endif
-    {
-      PyObject *__pyx_callargs[2] = {__pyx_t_17, __pyx_t_21};
-      __pyx_t_16 = __Pyx_PyObject_FastCall(__pyx_t_19, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
-      __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
-      __Pyx_DECREF(__pyx_t_19); __pyx_t_19 = 0;
-      if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 129, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_16);
-    }
-    __pyx_t_5 = 1;
-    #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_12))) {
-      __pyx_t_11 = PyMethod_GET_SELF(__pyx_t_12);
-      assert(__pyx_t_11);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_12);
-      __Pyx_INCREF(__pyx_t_11);
-      __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_12, __pyx__function);
-      __pyx_t_5 = 0;
-    }
-    #endif
-    {
-      PyObject *__pyx_callargs[5] = {__pyx_t_11, __pyx_t_13, __pyx_t_14, __pyx_t_15, __pyx_t_16};
-      __pyx_t_10 = __Pyx_PyObject_FastCall(__pyx_t_12, __pyx_callargs+__pyx_t_5, (5-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-      __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
-      __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-      __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
-      __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-      if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 128, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_10);
-    }
-    __pyx_t_5 = 1;
-    #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_1))) {
-      __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_1);
-      assert(__pyx_t_3);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_1);
-      __Pyx_INCREF(__pyx_t_3);
-      __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_1, __pyx__function);
-      __pyx_t_5 = 0;
-    }
-    #endif
-    {
-      PyObject *__pyx_callargs[7] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_Moving_average_crossover, __pyx_v_demo, __pyx_t_2, __pyx_t_6, __pyx_t_9, __pyx_t_10};
-      __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+__pyx_t_5, (7-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-      __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 126, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_4);
-    }
-
-    /* "workbench/ui/single.pyx":126
- *     if "preview" not in st.session_state:
- *         demo = example_data()
- *         st.session_state.preview = make_run(             # <<<<<<<<<<<<<<
- *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
- *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
-*/
-    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 126, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 126, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_10);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    if (__Pyx_PyObject_SetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_preview, __pyx_t_4) < 0) __PYX_ERR(0, 126, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-
-    /* "workbench/ui/single.pyx":124
- * 
- *     saved_runs = list_runs()
- *     if "preview" not in st.session_state:             # <<<<<<<<<<<<<<
- *         demo = example_data()
- *         st.session_state.preview = make_run(
-*/
-  }
-
-  /* "workbench/ui/single.pyx":132
- *         )
+  /* "workbench/ui/single.pyx":129
+ *     dataset, bars, settings = dataset_controls(walk_forward=workflow == "Walk-forward")
  * 
  *     with st.expander("Strategy editor"):             # <<<<<<<<<<<<<<
  *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
@@ -8189,1079 +8162,80 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
   /*with:*/ {
     __pyx_t_4 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 132, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_expander); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 132, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 129, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_expander); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 129, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_2);
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __pyx_t_5 = 1;
     #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_9))) {
-      __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_9);
+    if (unlikely(PyMethod_Check(__pyx_t_2))) {
+      __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_2);
       assert(__pyx_t_4);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
       __Pyx_INCREF(__pyx_t_4);
       __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
       __pyx_t_5 = 0;
     }
     #endif
     {
       PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Strategy_editor};
-      __pyx_t_10 = __Pyx_PyObject_FastCall(__pyx_t_9, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-      __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-      if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 132, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_10);
+      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 129, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_1);
     }
-    __pyx_t_23 = __Pyx_PyObject_LookupSpecial(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 132, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_23);
+    __pyx_t_8 = __Pyx_PyObject_LookupSpecial(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 129, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_8);
     __pyx_t_4 = NULL;
-    __pyx_t_1 = __Pyx_PyObject_LookupSpecial(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 132, __pyx_L6_error)
-    __Pyx_GOTREF(__pyx_t_1);
+    __pyx_t_6 = __Pyx_PyObject_LookupSpecial(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 129, __pyx_L5_error)
+    __Pyx_GOTREF(__pyx_t_6);
     __pyx_t_5 = 1;
     #if CYTHON_UNPACK_METHODS
-    if (likely(PyMethod_Check(__pyx_t_1))) {
-      __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_1);
+    if (likely(PyMethod_Check(__pyx_t_6))) {
+      __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_6);
       assert(__pyx_t_4);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_1);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
       __Pyx_INCREF(__pyx_t_4);
       __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_1, __pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
       __pyx_t_5 = 0;
     }
     #endif
     {
       PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
-      __pyx_t_9 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-      if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 132, __pyx_L6_error)
-      __Pyx_GOTREF(__pyx_t_9);
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 129, __pyx_L5_error)
+      __Pyx_GOTREF(__pyx_t_2);
     }
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
     /*try:*/ {
       {
         __Pyx_PyThreadState_declare
         __Pyx_PyThreadState_assign
-        __Pyx_ExceptionSave(&__pyx_t_24, &__pyx_t_25, &__pyx_t_26);
-        __Pyx_XGOTREF(__pyx_t_24);
-        __Pyx_XGOTREF(__pyx_t_25);
-        __Pyx_XGOTREF(__pyx_t_26);
+        __Pyx_ExceptionSave(&__pyx_t_9, &__pyx_t_10, &__pyx_t_11);
+        __Pyx_XGOTREF(__pyx_t_9);
+        __Pyx_XGOTREF(__pyx_t_10);
+        __Pyx_XGOTREF(__pyx_t_11);
         /*try:*/ {
 
-          /* "workbench/ui/single.pyx":133
+          /* "workbench/ui/single.pyx":130
  * 
  *     with st.expander("Strategy editor"):
  *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")             # <<<<<<<<<<<<<<
  *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
  *         code_column, params_column = st.columns([2, 1])
 */
-          __pyx_t_9 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 133, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_1);
-          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 133, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-          __pyx_t_5 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_4))) {
-            __pyx_t_9 = PyMethod_GET_SELF(__pyx_t_4);
-            assert(__pyx_t_9);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-            __Pyx_INCREF(__pyx_t_9);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
-            __pyx_t_5 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_9, __pyx_mstate_global->__pyx_kp_u_Local_Python_on_bar_history_para};
-            __pyx_t_10 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 133, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_10);
-          }
-          __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-
-          /* "workbench/ui/single.pyx":134
- *     with st.expander("Strategy editor"):
- *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
- *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)             # <<<<<<<<<<<<<<
- *         code_column, params_column = st.columns([2, 1])
- *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
-*/
-          __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 134, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_10);
-          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_text_input); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 134, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-          __pyx_t_10 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 134, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_10);
-          if (PyDict_SetItem(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_max_chars, __pyx_mstate_global->__pyx_int_100) < 0) __PYX_ERR(0, 134, __pyx_L10_error)
-          __pyx_t_9 = __Pyx_PyObject_Call(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[1], __pyx_t_10); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 134, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_9);
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-          __pyx_v_name = __pyx_t_9;
-          __pyx_t_9 = 0;
-
-          /* "workbench/ui/single.pyx":135
- *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
- *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
- *         code_column, params_column = st.columns([2, 1])             # <<<<<<<<<<<<<<
- *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
- *         params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
-*/
-          __pyx_t_10 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 135, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 135, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_1);
-          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __pyx_t_4 = PyList_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 135, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __Pyx_INCREF(__pyx_mstate_global->__pyx_int_2);
-          __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_2);
-          if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 0, __pyx_mstate_global->__pyx_int_2) != (0)) __PYX_ERR(0, 135, __pyx_L10_error);
-          __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-          __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-          if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 135, __pyx_L10_error);
-          __pyx_t_5 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_1))) {
-            __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_1);
-            assert(__pyx_t_10);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_1);
-            __Pyx_INCREF(__pyx_t_10);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_1, __pyx__function);
-            __pyx_t_5 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_10, __pyx_t_4};
-            __pyx_t_9 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-            if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 135, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_9);
-          }
-          if ((likely(PyTuple_CheckExact(__pyx_t_9))) || (PyList_CheckExact(__pyx_t_9))) {
-            PyObject* sequence = __pyx_t_9;
-            Py_ssize_t size = __Pyx_PySequence_SIZE(sequence);
-            if (unlikely(size != 2)) {
-              if (size > 2) __Pyx_RaiseTooManyValuesError(2);
-              else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-              __PYX_ERR(0, 135, __pyx_L10_error)
-            }
-            #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
-            if (likely(PyTuple_CheckExact(sequence))) {
-              __pyx_t_1 = PyTuple_GET_ITEM(sequence, 0);
-              __Pyx_INCREF(__pyx_t_1);
-              __pyx_t_4 = PyTuple_GET_ITEM(sequence, 1);
-              __Pyx_INCREF(__pyx_t_4);
-            } else {
-              __pyx_t_1 = __Pyx_PyList_GetItemRef(sequence, 0);
-              if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 135, __pyx_L10_error)
-              __Pyx_XGOTREF(__pyx_t_1);
-              __pyx_t_4 = __Pyx_PyList_GetItemRef(sequence, 1);
-              if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 135, __pyx_L10_error)
-              __Pyx_XGOTREF(__pyx_t_4);
-            }
-            #else
-            __pyx_t_1 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 135, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_1);
-            __pyx_t_4 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 135, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_4);
-            #endif
-            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-          } else {
-            Py_ssize_t index = -1;
-            __pyx_t_10 = PyObject_GetIter(__pyx_t_9); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 135, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_10);
-            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-            __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_10);
-            index = 0; __pyx_t_1 = __pyx_t_7(__pyx_t_10); if (unlikely(!__pyx_t_1)) goto __pyx_L16_unpacking_failed;
-            __Pyx_GOTREF(__pyx_t_1);
-            index = 1; __pyx_t_4 = __pyx_t_7(__pyx_t_10); if (unlikely(!__pyx_t_4)) goto __pyx_L16_unpacking_failed;
-            __Pyx_GOTREF(__pyx_t_4);
-            if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_10), 2) < 0) __PYX_ERR(0, 135, __pyx_L10_error)
-            __pyx_t_7 = NULL;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            goto __pyx_L17_unpacking_done;
-            __pyx_L16_unpacking_failed:;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __pyx_t_7 = NULL;
-            if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-            __PYX_ERR(0, 135, __pyx_L10_error)
-            __pyx_L17_unpacking_done:;
-          }
-          __pyx_v_code_column = __pyx_t_1;
-          __pyx_t_1 = 0;
-          __pyx_v_params_column = __pyx_t_4;
-          __pyx_t_4 = 0;
-
-          /* "workbench/ui/single.pyx":136
- *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
- *         code_column, params_column = st.columns([2, 1])
- *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)             # <<<<<<<<<<<<<<
- *         params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
- *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
-*/
-          __pyx_t_4 = __pyx_v_code_column;
-          __Pyx_INCREF(__pyx_t_4);
-          __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_STARTER_CODE); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 136, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_1);
-          __pyx_t_5 = 0;
-          {
-            PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Python_strategy, __pyx_t_1};
-            __pyx_t_10 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 136, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_10);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_height, __pyx_mstate_global->__pyx_int_300, __pyx_t_10, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 136, __pyx_L10_error)
-            __pyx_t_9 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_text_area, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_10);
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 136, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_9);
-          }
-          __pyx_v_code = __pyx_t_9;
-          __pyx_t_9 = 0;
-
-          /* "workbench/ui/single.pyx":137
- *         code_column, params_column = st.columns([2, 1])
- *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
- *         params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)             # <<<<<<<<<<<<<<
- *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
- * 
-*/
-          __pyx_t_10 = __pyx_v_params_column;
-          __Pyx_INCREF(__pyx_t_10);
-          __pyx_t_4 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_6);
-          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_dumps); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 137, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_2);
-          __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_STARTER_PARAMETERS); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L10_error)
-          __Pyx_GOTREF(__pyx_t_6);
-          __pyx_t_5 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_2))) {
-            __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_2);
-            assert(__pyx_t_4);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
-            __Pyx_INCREF(__pyx_t_4);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
-            __pyx_t_5 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_t_6};
-            __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 137, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_3);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_indent, __pyx_mstate_global->__pyx_int_2, __pyx_t_3, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 137, __pyx_L10_error)
-            __pyx_t_1 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 137, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_1);
-          }
-          __pyx_t_5 = 0;
-          {
-            PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_10, __pyx_mstate_global->__pyx_kp_u_Parameters_JSON, __pyx_t_1};
-            __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 137, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_2);
-            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_height, __pyx_mstate_global->__pyx_int_210, __pyx_t_2, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 137, __pyx_L10_error)
-            __pyx_t_9 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_text_area, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_2);
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-            if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 137, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_9);
-          }
-          __pyx_v_params_text = __pyx_t_9;
-          __pyx_t_9 = 0;
-
-          /* "workbench/ui/single.pyx":138
- *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
- *         params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
- *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")             # <<<<<<<<<<<<<<
- * 
- *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
-*/
-          __pyx_t_2 = __pyx_v_params_column;
-          __Pyx_INCREF(__pyx_t_2);
-          __pyx_t_5 = 0;
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_mstate_global->__pyx_kp_u_Signals_are_evaluated_at_the_clo};
-            __pyx_t_9 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_caption, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-            if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 138, __pyx_L10_error)
-            __Pyx_GOTREF(__pyx_t_9);
-          }
-          __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-
-          /* "workbench/ui/single.pyx":132
- *         )
- * 
- *     with st.expander("Strategy editor"):             # <<<<<<<<<<<<<<
- *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
- *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
-*/
-        }
-        __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
-        __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
-        __Pyx_XDECREF(__pyx_t_26); __pyx_t_26 = 0;
-        goto __pyx_L15_try_end;
-        __pyx_L10_error:;
-        __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-        __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-        __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
-        __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-        __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-        __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-        __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-        __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
-        __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
-        __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
-        __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
-        __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-        __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
-        __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
-        __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-        __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-        __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-        __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-        /*except:*/ {
-          __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-          if (__Pyx_GetException(&__pyx_t_9, &__pyx_t_2, &__pyx_t_1) < 0) __PYX_ERR(0, 132, __pyx_L12_except_error)
-          __Pyx_XGOTREF(__pyx_t_9);
-          __Pyx_XGOTREF(__pyx_t_2);
-          __Pyx_XGOTREF(__pyx_t_1);
-          __pyx_t_10 = PyTuple_Pack(3, __pyx_t_9, __pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 132, __pyx_L12_except_error)
-          __Pyx_GOTREF(__pyx_t_10);
-          __pyx_t_27 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_t_10, NULL);
-          __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-          __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-          if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 132, __pyx_L12_except_error)
-          __Pyx_GOTREF(__pyx_t_27);
-          __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_27);
-          __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
-          if (__pyx_t_8 < 0) __PYX_ERR(0, 132, __pyx_L12_except_error)
-          __pyx_t_28 = (!__pyx_t_8);
-          if (unlikely(__pyx_t_28)) {
-            __Pyx_GIVEREF(__pyx_t_9);
-            __Pyx_GIVEREF(__pyx_t_2);
-            __Pyx_XGIVEREF(__pyx_t_1);
-            __Pyx_ErrRestoreWithState(__pyx_t_9, __pyx_t_2, __pyx_t_1);
-            __pyx_t_9 = 0;  __pyx_t_2 = 0;  __pyx_t_1 = 0; 
-            __PYX_ERR(0, 132, __pyx_L12_except_error)
-          }
-          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-          __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-          goto __pyx_L11_exception_handled;
-        }
-        __pyx_L12_except_error:;
-        __Pyx_XGIVEREF(__pyx_t_24);
-        __Pyx_XGIVEREF(__pyx_t_25);
-        __Pyx_XGIVEREF(__pyx_t_26);
-        __Pyx_ExceptionReset(__pyx_t_24, __pyx_t_25, __pyx_t_26);
-        goto __pyx_L1_error;
-        __pyx_L11_exception_handled:;
-        __Pyx_XGIVEREF(__pyx_t_24);
-        __Pyx_XGIVEREF(__pyx_t_25);
-        __Pyx_XGIVEREF(__pyx_t_26);
-        __Pyx_ExceptionReset(__pyx_t_24, __pyx_t_25, __pyx_t_26);
-        __pyx_L15_try_end:;
-      }
-    }
-    /*finally:*/ {
-      /*normal exit:*/{
-        if (__pyx_t_23) {
-          __pyx_t_26 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_mstate_global->__pyx_tuple[0], NULL);
-          __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-          if (unlikely(!__pyx_t_26)) __PYX_ERR(0, 132, __pyx_L1_error)
-          __Pyx_GOTREF(__pyx_t_26);
-          __Pyx_DECREF(__pyx_t_26); __pyx_t_26 = 0;
-        }
-        goto __pyx_L9;
-      }
-      __pyx_L9:;
-    }
-    goto __pyx_L21;
-    __pyx_L6_error:;
-    __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-    goto __pyx_L1_error;
-    __pyx_L21:;
-  }
-
-  /* "workbench/ui/single.pyx":140
- *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
- * 
- *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")             # <<<<<<<<<<<<<<
- *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
- *         try:
-*/
-  __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 140, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 140, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __pyx_t_9 = PyList_New(3); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 140, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_9, 0, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 140, __pyx_L1_error);
-  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_2);
-  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_2);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_9, 1, __pyx_mstate_global->__pyx_int_2) != (0)) __PYX_ERR(0, 140, __pyx_L1_error);
-  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_9, 2, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 140, __pyx_L1_error);
-  __pyx_t_5 = 1;
-  #if CYTHON_UNPACK_METHODS
-  if (unlikely(PyMethod_Check(__pyx_t_10))) {
-    __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_10);
-    assert(__pyx_t_2);
-    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_10);
-    __Pyx_INCREF(__pyx_t_2);
-    __Pyx_INCREF(__pyx__function);
-    __Pyx_DECREF_SET(__pyx_t_10, __pyx__function);
-    __pyx_t_5 = 0;
-  }
-  #endif
-  {
-    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_2, __pyx_t_9};
-    __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 140, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_vertical_alignment, __pyx_mstate_global->__pyx_n_u_bottom, __pyx_t_3, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 140, __pyx_L1_error)
-    __pyx_t_1 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_10, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
-    __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 140, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-  }
-  if ((likely(PyTuple_CheckExact(__pyx_t_1))) || (PyList_CheckExact(__pyx_t_1))) {
-    PyObject* sequence = __pyx_t_1;
-    Py_ssize_t size = __Pyx_PySequence_SIZE(sequence);
-    if (unlikely(size != 3)) {
-      if (size > 3) __Pyx_RaiseTooManyValuesError(3);
-      else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-      __PYX_ERR(0, 140, __pyx_L1_error)
-    }
-    #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
-    if (likely(PyTuple_CheckExact(sequence))) {
-      __pyx_t_10 = PyTuple_GET_ITEM(sequence, 0);
-      __Pyx_INCREF(__pyx_t_10);
-      __pyx_t_3 = PyTuple_GET_ITEM(sequence, 1);
-      __Pyx_INCREF(__pyx_t_3);
-      __pyx_t_9 = PyTuple_GET_ITEM(sequence, 2);
-      __Pyx_INCREF(__pyx_t_9);
-    } else {
-      __pyx_t_10 = __Pyx_PyList_GetItemRef(sequence, 0);
-      if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 140, __pyx_L1_error)
-      __Pyx_XGOTREF(__pyx_t_10);
-      __pyx_t_3 = __Pyx_PyList_GetItemRef(sequence, 1);
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 140, __pyx_L1_error)
-      __Pyx_XGOTREF(__pyx_t_3);
-      __pyx_t_9 = __Pyx_PyList_GetItemRef(sequence, 2);
-      if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 140, __pyx_L1_error)
-      __Pyx_XGOTREF(__pyx_t_9);
-    }
-    #else
-    __pyx_t_10 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 140, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_10);
-    __pyx_t_3 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 140, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_9 = __Pyx_PySequence_ITEM(sequence, 2); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 140, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    #endif
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  } else {
-    Py_ssize_t index = -1;
-    __pyx_t_2 = PyObject_GetIter(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 140, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_2);
-    index = 0; __pyx_t_10 = __pyx_t_7(__pyx_t_2); if (unlikely(!__pyx_t_10)) goto __pyx_L22_unpacking_failed;
-    __Pyx_GOTREF(__pyx_t_10);
-    index = 1; __pyx_t_3 = __pyx_t_7(__pyx_t_2); if (unlikely(!__pyx_t_3)) goto __pyx_L22_unpacking_failed;
-    __Pyx_GOTREF(__pyx_t_3);
-    index = 2; __pyx_t_9 = __pyx_t_7(__pyx_t_2); if (unlikely(!__pyx_t_9)) goto __pyx_L22_unpacking_failed;
-    __Pyx_GOTREF(__pyx_t_9);
-    if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_2), 3) < 0) __PYX_ERR(0, 140, __pyx_L1_error)
-    __pyx_t_7 = NULL;
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    goto __pyx_L23_unpacking_done;
-    __pyx_L22_unpacking_failed:;
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __pyx_t_7 = NULL;
-    if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-    __PYX_ERR(0, 140, __pyx_L1_error)
-    __pyx_L23_unpacking_done:;
-  }
-  __pyx_v_button = __pyx_t_10;
-  __pyx_t_10 = 0;
-  __pyx_v_history = __pyx_t_3;
-  __pyx_t_3 = 0;
-  __pyx_v__ = __pyx_t_9;
-  __pyx_t_9 = 0;
-
-  /* "workbench/ui/single.pyx":141
- * 
- *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
- *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):             # <<<<<<<<<<<<<<
- *         try:
- *             params = json.loads(params_text)
-*/
-  __pyx_t_9 = __pyx_v_button;
-  __Pyx_INCREF(__pyx_t_9);
-  __pyx_t_28 = (__pyx_v_settings == Py_None);
-  __pyx_t_3 = __Pyx_PyBool_FromLong(__pyx_t_28); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 141, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_5 = 0;
-  {
-    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_9, __pyx_mstate_global->__pyx_kp_u_Run_save_backtest};
-    __pyx_t_10 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 141, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_10);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_type, __pyx_mstate_global->__pyx_n_u_primary, __pyx_t_10, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 141, __pyx_L1_error)
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_disabled, __pyx_t_3, __pyx_t_10, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 141, __pyx_L1_error)
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_width, __pyx_mstate_global->__pyx_n_u_stretch, __pyx_t_10, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 141, __pyx_L1_error)
-    __pyx_t_1 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_button, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_10);
-    __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 141, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-  }
-  __pyx_t_28 = __Pyx_PyObject_IsTrue(__pyx_t_1); if (unlikely((__pyx_t_28 < 0))) __PYX_ERR(0, 141, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  if (__pyx_t_28) {
-
-    /* "workbench/ui/single.pyx":142
- *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
- *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
- *         try:             # <<<<<<<<<<<<<<
- *             params = json.loads(params_text)
- *             json.dumps(params, allow_nan=False)
-*/
-    {
-      __Pyx_PyThreadState_declare
-      __Pyx_PyThreadState_assign
-      __Pyx_ExceptionSave(&__pyx_t_23, &__pyx_t_26, &__pyx_t_25);
-      __Pyx_XGOTREF(__pyx_t_23);
-      __Pyx_XGOTREF(__pyx_t_26);
-      __Pyx_XGOTREF(__pyx_t_25);
-      /*try:*/ {
-
-        /* "workbench/ui/single.pyx":143
- *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
- *         try:
- *             params = json.loads(params_text)             # <<<<<<<<<<<<<<
- *             json.dumps(params, allow_nan=False)
- *             if not isinstance(params, dict):
-*/
-        __pyx_t_10 = NULL;
-        __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 143, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_3);
-        __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_loads); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 143, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_9);
-        __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-        if (unlikely(!__pyx_v_params_text)) { __Pyx_RaiseUnboundLocalError("params_text"); __PYX_ERR(0, 143, __pyx_L25_error) }
-        __pyx_t_5 = 1;
-        #if CYTHON_UNPACK_METHODS
-        if (unlikely(PyMethod_Check(__pyx_t_9))) {
-          __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_9);
-          assert(__pyx_t_10);
-          PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
-          __Pyx_INCREF(__pyx_t_10);
-          __Pyx_INCREF(__pyx__function);
-          __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
-          __pyx_t_5 = 0;
-        }
-        #endif
-        {
-          PyObject *__pyx_callargs[2] = {__pyx_t_10, __pyx_v_params_text};
-          __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_9, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-          __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-          __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-          if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 143, __pyx_L25_error)
-          __Pyx_GOTREF(__pyx_t_1);
-        }
-        __pyx_v_params = __pyx_t_1;
-        __pyx_t_1 = 0;
-
-        /* "workbench/ui/single.pyx":144
- *         try:
- *             params = json.loads(params_text)
- *             json.dumps(params, allow_nan=False)             # <<<<<<<<<<<<<<
- *             if not isinstance(params, dict):
- *                 raise ValueError("Parameters must be a JSON object.")
-*/
-        __pyx_t_9 = NULL;
-        __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 144, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_10);
-        __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_dumps); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 144, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_3);
-        __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-        __pyx_t_5 = 1;
-        #if CYTHON_UNPACK_METHODS
-        if (unlikely(PyMethod_Check(__pyx_t_3))) {
-          __pyx_t_9 = PyMethod_GET_SELF(__pyx_t_3);
-          assert(__pyx_t_9);
-          PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_3);
-          __Pyx_INCREF(__pyx_t_9);
-          __Pyx_INCREF(__pyx__function);
-          __Pyx_DECREF_SET(__pyx_t_3, __pyx__function);
-          __pyx_t_5 = 0;
-        }
-        #endif
-        {
-          PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_9, __pyx_v_params};
-          __pyx_t_10 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 144, __pyx_L25_error)
-          __Pyx_GOTREF(__pyx_t_10);
-          if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_allow_nan, Py_False, __pyx_t_10, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 144, __pyx_L25_error)
-          __pyx_t_1 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_3, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_10);
-          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-          __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-          __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-          if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 144, __pyx_L25_error)
-          __Pyx_GOTREF(__pyx_t_1);
-        }
-        __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-        /* "workbench/ui/single.pyx":145
- *             params = json.loads(params_text)
- *             json.dumps(params, allow_nan=False)
- *             if not isinstance(params, dict):             # <<<<<<<<<<<<<<
- *                 raise ValueError("Parameters must be a JSON object.")
- *             with st.spinner("Running backtest"):
-*/
-        __pyx_t_28 = PyDict_Check(__pyx_v_params); 
-        __pyx_t_8 = (!__pyx_t_28);
-        if (unlikely(__pyx_t_8)) {
-
-          /* "workbench/ui/single.pyx":146
- *             json.dumps(params, allow_nan=False)
- *             if not isinstance(params, dict):
- *                 raise ValueError("Parameters must be a JSON object.")             # <<<<<<<<<<<<<<
- *             with st.spinner("Running backtest"):
- *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
-*/
-          __pyx_t_3 = NULL;
-          __Pyx_INCREF(__pyx_builtin_ValueError);
-          __pyx_t_10 = __pyx_builtin_ValueError; 
-          __pyx_t_5 = 1;
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_Parameters_must_be_a_JSON_object};
-            __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_10, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 146, __pyx_L25_error)
-            __Pyx_GOTREF(__pyx_t_1);
-          }
-          __Pyx_Raise(__pyx_t_1, 0, 0, 0);
-          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-          __PYX_ERR(0, 146, __pyx_L25_error)
-
-          /* "workbench/ui/single.pyx":145
- *             params = json.loads(params_text)
- *             json.dumps(params, allow_nan=False)
- *             if not isinstance(params, dict):             # <<<<<<<<<<<<<<
- *                 raise ValueError("Parameters must be a JSON object.")
- *             with st.spinner("Running backtest"):
-*/
-        }
-
-        /* "workbench/ui/single.pyx":147
- *             if not isinstance(params, dict):
- *                 raise ValueError("Parameters must be a JSON object.")
- *             with st.spinner("Running backtest"):             # <<<<<<<<<<<<<<
- *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
- *                 save(current)
-*/
-        /*with:*/ {
-          __pyx_t_10 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 147, __pyx_L25_error)
-          __Pyx_GOTREF(__pyx_t_3);
-          __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_spinner); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 147, __pyx_L25_error)
-          __Pyx_GOTREF(__pyx_t_9);
-          __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-          __pyx_t_5 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_9))) {
-            __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_9);
-            assert(__pyx_t_10);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
-            __Pyx_INCREF(__pyx_t_10);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
-            __pyx_t_5 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_10, __pyx_mstate_global->__pyx_kp_u_Running_backtest};
-            __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_9, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 147, __pyx_L25_error)
-            __Pyx_GOTREF(__pyx_t_1);
-          }
-          __pyx_t_24 = __Pyx_PyObject_LookupSpecial(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_24)) __PYX_ERR(0, 147, __pyx_L25_error)
-          __Pyx_GOTREF(__pyx_t_24);
-          __pyx_t_10 = NULL;
-          __pyx_t_3 = __Pyx_PyObject_LookupSpecial(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 147, __pyx_L32_error)
-          __Pyx_GOTREF(__pyx_t_3);
-          __pyx_t_5 = 1;
-          #if CYTHON_UNPACK_METHODS
-          if (likely(PyMethod_Check(__pyx_t_3))) {
-            __pyx_t_10 = PyMethod_GET_SELF(__pyx_t_3);
-            assert(__pyx_t_10);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_3);
-            __Pyx_INCREF(__pyx_t_10);
-            __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_3, __pyx__function);
-            __pyx_t_5 = 0;
-          }
-          #endif
-          {
-            PyObject *__pyx_callargs[2] = {__pyx_t_10, NULL};
-            __pyx_t_9 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-            if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 147, __pyx_L32_error)
-            __Pyx_GOTREF(__pyx_t_9);
-          }
-          __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-          /*try:*/ {
-            {
-              __Pyx_PyThreadState_declare
-              __Pyx_PyThreadState_assign
-              __Pyx_ExceptionSave(&__pyx_t_27, &__pyx_t_29, &__pyx_t_30);
-              __Pyx_XGOTREF(__pyx_t_27);
-              __Pyx_XGOTREF(__pyx_t_29);
-              __Pyx_XGOTREF(__pyx_t_30);
-              /*try:*/ {
-
-                /* "workbench/ui/single.pyx":148
- *                 raise ValueError("Parameters must be a JSON object.")
- *             with st.spinner("Running backtest"):
- *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)             # <<<<<<<<<<<<<<
- *                 save(current)
- *             st.session_state.pending_run = current.id
-*/
-                __pyx_t_9 = NULL;
-                __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_make_run); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 148, __pyx_L36_error)
-                __Pyx_GOTREF(__pyx_t_3);
-                if (unlikely(!__pyx_v_name)) { __Pyx_RaiseUnboundLocalError("name"); __PYX_ERR(0, 148, __pyx_L36_error) }
-                __pyx_t_6 = __pyx_v_name;
-                __Pyx_INCREF(__pyx_t_6);
-                __pyx_t_5 = 0;
-                {
-                  PyObject *__pyx_callargs[2] = {__pyx_t_6, NULL};
-                  __pyx_t_2 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_strip, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-                  __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-                  if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 148, __pyx_L36_error)
-                  __Pyx_GOTREF(__pyx_t_2);
-                }
-                __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_2); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 148, __pyx_L36_error)
-                if (!__pyx_t_8) {
-                  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-                } else {
-                  __Pyx_INCREF(__pyx_t_2);
-                  __pyx_t_10 = __pyx_t_2;
-                  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-                  goto __pyx_L42_bool_binop_done;
-                }
-                __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Untitled_strategy);
-                __pyx_t_10 = __pyx_mstate_global->__pyx_kp_u_Untitled_strategy;
-                __pyx_L42_bool_binop_done:;
-                if (unlikely(!__pyx_v_code)) { __Pyx_RaiseUnboundLocalError("code"); __PYX_ERR(0, 148, __pyx_L36_error) }
-                __pyx_t_5 = 1;
-                #if CYTHON_UNPACK_METHODS
-                if (unlikely(PyMethod_Check(__pyx_t_3))) {
-                  __pyx_t_9 = PyMethod_GET_SELF(__pyx_t_3);
-                  assert(__pyx_t_9);
-                  PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_3);
-                  __Pyx_INCREF(__pyx_t_9);
-                  __Pyx_INCREF(__pyx__function);
-                  __Pyx_DECREF_SET(__pyx_t_3, __pyx__function);
-                  __pyx_t_5 = 0;
-                }
-                #endif
-                {
-                  PyObject *__pyx_callargs[7] = {__pyx_t_9, __pyx_t_10, __pyx_v_dataset, __pyx_v_bars, __pyx_v_code, __pyx_v_params, __pyx_v_settings};
-                  __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_5, (7-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-                  __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-                  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-                  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-                  if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 148, __pyx_L36_error)
-                  __Pyx_GOTREF(__pyx_t_1);
-                }
-                __pyx_v_current = __pyx_t_1;
-                __pyx_t_1 = 0;
-
-                /* "workbench/ui/single.pyx":149
- *             with st.spinner("Running backtest"):
- *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
- *                 save(current)             # <<<<<<<<<<<<<<
- *             st.session_state.pending_run = current.id
- *             st.rerun()
-*/
-                __pyx_t_3 = NULL;
-                __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_save); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 149, __pyx_L36_error)
-                __Pyx_GOTREF(__pyx_t_10);
-                __pyx_t_5 = 1;
-                #if CYTHON_UNPACK_METHODS
-                if (unlikely(PyMethod_Check(__pyx_t_10))) {
-                  __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_10);
-                  assert(__pyx_t_3);
-                  PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_10);
-                  __Pyx_INCREF(__pyx_t_3);
-                  __Pyx_INCREF(__pyx__function);
-                  __Pyx_DECREF_SET(__pyx_t_10, __pyx__function);
-                  __pyx_t_5 = 0;
-                }
-                #endif
-                {
-                  PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_v_current};
-                  __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_10, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-                  __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-                  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-                  if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 149, __pyx_L36_error)
-                  __Pyx_GOTREF(__pyx_t_1);
-                }
-                __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-                /* "workbench/ui/single.pyx":147
- *             if not isinstance(params, dict):
- *                 raise ValueError("Parameters must be a JSON object.")
- *             with st.spinner("Running backtest"):             # <<<<<<<<<<<<<<
- *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
- *                 save(current)
-*/
-              }
-              __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
-              __Pyx_XDECREF(__pyx_t_29); __pyx_t_29 = 0;
-              __Pyx_XDECREF(__pyx_t_30); __pyx_t_30 = 0;
-              goto __pyx_L41_try_end;
-              __pyx_L36_error:;
-              __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-              __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-              __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
-              __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-              __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-              __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-              __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-              __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
-              __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
-              __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
-              __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
-              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-              __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
-              __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
-              __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-              __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-              __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-              __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-              /*except:*/ {
-                __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-                if (__Pyx_GetException(&__pyx_t_1, &__pyx_t_10, &__pyx_t_3) < 0) __PYX_ERR(0, 147, __pyx_L38_except_error)
-                __Pyx_XGOTREF(__pyx_t_1);
-                __Pyx_XGOTREF(__pyx_t_10);
-                __Pyx_XGOTREF(__pyx_t_3);
-                __pyx_t_9 = PyTuple_Pack(3, __pyx_t_1, __pyx_t_10, __pyx_t_3); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 147, __pyx_L38_except_error)
-                __Pyx_GOTREF(__pyx_t_9);
-                __pyx_t_31 = __Pyx_PyObject_Call(__pyx_t_24, __pyx_t_9, NULL);
-                __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
-                __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-                if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 147, __pyx_L38_except_error)
-                __Pyx_GOTREF(__pyx_t_31);
-                __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_31);
-                __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-                if (__pyx_t_8 < 0) __PYX_ERR(0, 147, __pyx_L38_except_error)
-                __pyx_t_28 = (!__pyx_t_8);
-                if (unlikely(__pyx_t_28)) {
-                  __Pyx_GIVEREF(__pyx_t_1);
-                  __Pyx_GIVEREF(__pyx_t_10);
-                  __Pyx_XGIVEREF(__pyx_t_3);
-                  __Pyx_ErrRestoreWithState(__pyx_t_1, __pyx_t_10, __pyx_t_3);
-                  __pyx_t_1 = 0;  __pyx_t_10 = 0;  __pyx_t_3 = 0; 
-                  __PYX_ERR(0, 147, __pyx_L38_except_error)
-                }
-                __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-                __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-                __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-                goto __pyx_L37_exception_handled;
-              }
-              __pyx_L38_except_error:;
-              __Pyx_XGIVEREF(__pyx_t_27);
-              __Pyx_XGIVEREF(__pyx_t_29);
-              __Pyx_XGIVEREF(__pyx_t_30);
-              __Pyx_ExceptionReset(__pyx_t_27, __pyx_t_29, __pyx_t_30);
-              goto __pyx_L25_error;
-              __pyx_L37_exception_handled:;
-              __Pyx_XGIVEREF(__pyx_t_27);
-              __Pyx_XGIVEREF(__pyx_t_29);
-              __Pyx_XGIVEREF(__pyx_t_30);
-              __Pyx_ExceptionReset(__pyx_t_27, __pyx_t_29, __pyx_t_30);
-              __pyx_L41_try_end:;
-            }
-          }
-          /*finally:*/ {
-            /*normal exit:*/{
-              if (__pyx_t_24) {
-                __pyx_t_30 = __Pyx_PyObject_Call(__pyx_t_24, __pyx_mstate_global->__pyx_tuple[0], NULL);
-                __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
-                if (unlikely(!__pyx_t_30)) __PYX_ERR(0, 147, __pyx_L25_error)
-                __Pyx_GOTREF(__pyx_t_30);
-                __Pyx_DECREF(__pyx_t_30); __pyx_t_30 = 0;
-              }
-              goto __pyx_L35;
-            }
-            __pyx_L35:;
-          }
-          goto __pyx_L47;
-          __pyx_L32_error:;
-          __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
-          goto __pyx_L25_error;
-          __pyx_L47:;
-        }
-
-        /* "workbench/ui/single.pyx":150
- *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
- *                 save(current)
- *             st.session_state.pending_run = current.id             # <<<<<<<<<<<<<<
- *             st.rerun()
- *         except (Exception, SystemExit) as error:
-*/
-        if (unlikely(!__pyx_v_current)) { __Pyx_RaiseUnboundLocalError("current"); __PYX_ERR(0, 150, __pyx_L25_error) }
-        __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_v_current, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 150, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_3);
-        __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 150, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_10);
-        __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 150, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_1);
-        __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-        if (__Pyx_PyObject_SetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_pending_run, __pyx_t_3) < 0) __PYX_ERR(0, 150, __pyx_L25_error)
-        __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-        __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-        /* "workbench/ui/single.pyx":151
- *                 save(current)
- *             st.session_state.pending_run = current.id
- *             st.rerun()             # <<<<<<<<<<<<<<
- *         except (Exception, SystemExit) as error:
- *             st.error(f"Backtest failed. {error}")
-*/
-        __pyx_t_3 = NULL;
-        __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 151, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_10);
-        __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_rerun); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 151, __pyx_L25_error)
-        __Pyx_GOTREF(__pyx_t_9);
-        __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-        __pyx_t_5 = 1;
-        #if CYTHON_UNPACK_METHODS
-        if (unlikely(PyMethod_Check(__pyx_t_9))) {
-          __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_9);
-          assert(__pyx_t_3);
-          PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
-          __Pyx_INCREF(__pyx_t_3);
-          __Pyx_INCREF(__pyx__function);
-          __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
-          __pyx_t_5 = 0;
-        }
-        #endif
-        {
-          PyObject *__pyx_callargs[2] = {__pyx_t_3, NULL};
-          __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_9, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-          __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-          __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-          if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 151, __pyx_L25_error)
-          __Pyx_GOTREF(__pyx_t_1);
-        }
-        __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-        /* "workbench/ui/single.pyx":142
- *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
- *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
- *         try:             # <<<<<<<<<<<<<<
- *             params = json.loads(params_text)
- *             json.dumps(params, allow_nan=False)
-*/
-      }
-      __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
-      __Pyx_XDECREF(__pyx_t_26); __pyx_t_26 = 0;
-      __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
-      goto __pyx_L30_try_end;
-      __pyx_L25_error:;
-      __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-      __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-      __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-      __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-      __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-      __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-      __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
-      __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
-      __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
-      __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
-      __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
-      __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
-      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-      __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-      __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-
-      /* "workbench/ui/single.pyx":152
- *             st.session_state.pending_run = current.id
- *             st.rerun()
- *         except (Exception, SystemExit) as error:             # <<<<<<<<<<<<<<
- *             st.error(f"Backtest failed. {error}")
- *             with st.expander("Error details"):
-*/
-      __pyx_t_32 = __Pyx_PyErr_ExceptionMatches2(((PyObject *)(((PyTypeObject*)PyExc_Exception))), __pyx_builtin_SystemExit);
-      if (__pyx_t_32) {
-        __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-        if (__Pyx_GetException(&__pyx_t_1, &__pyx_t_9, &__pyx_t_3) < 0) __PYX_ERR(0, 152, __pyx_L27_except_error)
-        __Pyx_XGOTREF(__pyx_t_1);
-        __Pyx_XGOTREF(__pyx_t_9);
-        __Pyx_XGOTREF(__pyx_t_3);
-        __Pyx_INCREF(__pyx_t_9);
-        __pyx_v_error = __pyx_t_9;
-        /*try:*/ {
-
-          /* "workbench/ui/single.pyx":153
- *             st.rerun()
- *         except (Exception, SystemExit) as error:
- *             st.error(f"Backtest failed. {error}")             # <<<<<<<<<<<<<<
- *             with st.expander("Error details"):
- *                 st.code(traceback.format_exc())
-*/
           __pyx_t_2 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 153, __pyx_L53_error)
+          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 130, __pyx_L9_error)
           __Pyx_GOTREF(__pyx_t_6);
-          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_error); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 153, __pyx_L53_error)
+          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 130, __pyx_L9_error)
           __Pyx_GOTREF(__pyx_t_4);
-          __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-          __pyx_t_6 = __Pyx_PyObject_FormatSimple(__pyx_v_error, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 153, __pyx_L53_error)
-          __Pyx_GOTREF(__pyx_t_6);
-          __pyx_t_12 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Backtest_failed, __pyx_t_6); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 153, __pyx_L53_error)
-          __Pyx_GOTREF(__pyx_t_12);
           __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
           __pyx_t_5 = 1;
           #if CYTHON_UNPACK_METHODS
@@ -9276,17 +8250,1336 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
           }
           #endif
           {
-            PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_t_12};
-            __pyx_t_10 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_mstate_global->__pyx_kp_u_Local_Python_on_bar_history_para};
+            __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
             __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-            __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
             __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 153, __pyx_L53_error)
-            __Pyx_GOTREF(__pyx_t_10);
+            if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 130, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_1);
           }
-          __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-          /* "workbench/ui/single.pyx":154
+          /* "workbench/ui/single.pyx":131
+ *     with st.expander("Strategy editor"):
+ *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
+ *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)             # <<<<<<<<<<<<<<
+ *         code_column, params_column = st.columns([2, 1])
+ *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
+*/
+          __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 131, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_1);
+          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_text_input); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 131, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_4);
+          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+          __pyx_t_1 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 131, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_1);
+          if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_max_chars, __pyx_mstate_global->__pyx_int_100) < 0) __PYX_ERR(0, 131, __pyx_L9_error)
+          __pyx_t_2 = __Pyx_PyObject_Call(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[1], __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 131, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_2);
+          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+          __pyx_v_name = __pyx_t_2;
+          __pyx_t_2 = 0;
+
+          /* "workbench/ui/single.pyx":132
+ *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
+ *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
+ *         code_column, params_column = st.columns([2, 1])             # <<<<<<<<<<<<<<
+ *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
+ *         params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
+*/
+          __pyx_t_1 = NULL;
+          __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 132, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_4);
+          __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 132, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_6);
+          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+          __pyx_t_4 = PyList_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 132, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_4);
+          __Pyx_INCREF(__pyx_mstate_global->__pyx_int_2);
+          __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_2);
+          if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 0, __pyx_mstate_global->__pyx_int_2) != (0)) __PYX_ERR(0, 132, __pyx_L9_error);
+          __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
+          __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
+          if (__Pyx_PyList_SET_ITEM(__pyx_t_4, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 132, __pyx_L9_error);
+          __pyx_t_5 = 1;
+          #if CYTHON_UNPACK_METHODS
+          if (unlikely(PyMethod_Check(__pyx_t_6))) {
+            __pyx_t_1 = PyMethod_GET_SELF(__pyx_t_6);
+            assert(__pyx_t_1);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
+            __Pyx_INCREF(__pyx_t_1);
+            __Pyx_INCREF(__pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
+            __pyx_t_5 = 0;
+          }
+          #endif
+          {
+            PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_t_4};
+            __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 132, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_2);
+          }
+          if ((likely(PyTuple_CheckExact(__pyx_t_2))) || (PyList_CheckExact(__pyx_t_2))) {
+            PyObject* sequence = __pyx_t_2;
+            Py_ssize_t size = __Pyx_PySequence_SIZE(sequence);
+            if (unlikely(size != 2)) {
+              if (size > 2) __Pyx_RaiseTooManyValuesError(2);
+              else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
+              __PYX_ERR(0, 132, __pyx_L9_error)
+            }
+            #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
+            if (likely(PyTuple_CheckExact(sequence))) {
+              __pyx_t_6 = PyTuple_GET_ITEM(sequence, 0);
+              __Pyx_INCREF(__pyx_t_6);
+              __pyx_t_4 = PyTuple_GET_ITEM(sequence, 1);
+              __Pyx_INCREF(__pyx_t_4);
+            } else {
+              __pyx_t_6 = __Pyx_PyList_GetItemRef(sequence, 0);
+              if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 132, __pyx_L9_error)
+              __Pyx_XGOTREF(__pyx_t_6);
+              __pyx_t_4 = __Pyx_PyList_GetItemRef(sequence, 1);
+              if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 132, __pyx_L9_error)
+              __Pyx_XGOTREF(__pyx_t_4);
+            }
+            #else
+            __pyx_t_6 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 132, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_6);
+            __pyx_t_4 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 132, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_4);
+            #endif
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+          } else {
+            Py_ssize_t index = -1;
+            __pyx_t_1 = PyObject_GetIter(__pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 132, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_1);
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_1);
+            index = 0; __pyx_t_6 = __pyx_t_7(__pyx_t_1); if (unlikely(!__pyx_t_6)) goto __pyx_L15_unpacking_failed;
+            __Pyx_GOTREF(__pyx_t_6);
+            index = 1; __pyx_t_4 = __pyx_t_7(__pyx_t_1); if (unlikely(!__pyx_t_4)) goto __pyx_L15_unpacking_failed;
+            __Pyx_GOTREF(__pyx_t_4);
+            if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_1), 2) < 0) __PYX_ERR(0, 132, __pyx_L9_error)
+            __pyx_t_7 = NULL;
+            __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+            goto __pyx_L16_unpacking_done;
+            __pyx_L15_unpacking_failed:;
+            __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+            __pyx_t_7 = NULL;
+            if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
+            __PYX_ERR(0, 132, __pyx_L9_error)
+            __pyx_L16_unpacking_done:;
+          }
+          __pyx_v_code_column = __pyx_t_6;
+          __pyx_t_6 = 0;
+          __pyx_v_params_column = __pyx_t_4;
+          __pyx_t_4 = 0;
+
+          /* "workbench/ui/single.pyx":133
+ *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
+ *         code_column, params_column = st.columns([2, 1])
+ *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)             # <<<<<<<<<<<<<<
+ *         params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
+ *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
+*/
+          __pyx_t_4 = __pyx_v_code_column;
+          __Pyx_INCREF(__pyx_t_4);
+          __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_STARTER_CODE); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 133, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_6);
+          __pyx_t_5 = 0;
+          {
+            PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Python_strategy, __pyx_t_6};
+            __pyx_t_1 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 133, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_1);
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_height, __pyx_mstate_global->__pyx_int_300, __pyx_t_1, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 133, __pyx_L9_error)
+            __pyx_t_2 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_text_area, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_1);
+            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 133, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_2);
+          }
+          __pyx_v_code = __pyx_t_2;
+          __pyx_t_2 = 0;
+
+          /* "workbench/ui/single.pyx":134
+ *         code_column, params_column = st.columns([2, 1])
+ *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
+ *         params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)             # <<<<<<<<<<<<<<
+ *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
+ * 
+*/
+          __pyx_t_1 = __pyx_v_params_column;
+          __Pyx_INCREF(__pyx_t_1);
+          __pyx_t_4 = NULL;
+          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 134, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_3);
+          __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dumps); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 134, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_12);
+          __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+          __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_STARTER_PARAMETERS); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 134, __pyx_L9_error)
+          __Pyx_GOTREF(__pyx_t_3);
+          __pyx_t_5 = 1;
+          #if CYTHON_UNPACK_METHODS
+          if (unlikely(PyMethod_Check(__pyx_t_12))) {
+            __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_12);
+            assert(__pyx_t_4);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_12);
+            __Pyx_INCREF(__pyx_t_4);
+            __Pyx_INCREF(__pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_12, __pyx__function);
+            __pyx_t_5 = 0;
+          }
+          #endif
+          {
+            PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_t_3};
+            __pyx_t_13 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 134, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_13);
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_indent, __pyx_mstate_global->__pyx_int_2, __pyx_t_13, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 134, __pyx_L9_error)
+            __pyx_t_6 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_12, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_13);
+            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+            __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+            __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+            if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 134, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_6);
+          }
+          __pyx_t_5 = 0;
+          {
+            PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_1, __pyx_mstate_global->__pyx_kp_u_Parameters_JSON, __pyx_t_6};
+            __pyx_t_12 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 134, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_12);
+            if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_height, __pyx_mstate_global->__pyx_int_210, __pyx_t_12, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 134, __pyx_L9_error)
+            __pyx_t_2 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_text_area, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_12);
+            __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 134, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_2);
+          }
+          __pyx_v_params_text = __pyx_t_2;
+          __pyx_t_2 = 0;
+
+          /* "workbench/ui/single.pyx":135
+ *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
+ *         params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
+ *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")             # <<<<<<<<<<<<<<
+ * 
+ *     if workflow == "Walk-forward":
+*/
+          __pyx_t_12 = __pyx_v_params_column;
+          __Pyx_INCREF(__pyx_t_12);
+          __pyx_t_5 = 0;
+          {
+            PyObject *__pyx_callargs[2] = {__pyx_t_12, __pyx_mstate_global->__pyx_kp_u_Signals_are_evaluated_at_the_clo};
+            __pyx_t_2 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_caption, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+            if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 135, __pyx_L9_error)
+            __Pyx_GOTREF(__pyx_t_2);
+          }
+          __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+
+          /* "workbench/ui/single.pyx":129
+ *     dataset, bars, settings = dataset_controls(walk_forward=workflow == "Walk-forward")
+ * 
+ *     with st.expander("Strategy editor"):             # <<<<<<<<<<<<<<
+ *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
+ *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
+*/
+        }
+        __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
+        __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+        __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+        goto __pyx_L14_try_end;
+        __pyx_L9_error:;
+        __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+        __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+        __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+        __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+        __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+        __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+        __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+        /*except:*/ {
+          __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
+          if (__Pyx_GetException(&__pyx_t_2, &__pyx_t_12, &__pyx_t_6) < 0) __PYX_ERR(0, 129, __pyx_L11_except_error)
+          __Pyx_XGOTREF(__pyx_t_2);
+          __Pyx_XGOTREF(__pyx_t_12);
+          __Pyx_XGOTREF(__pyx_t_6);
+          __pyx_t_1 = PyTuple_Pack(3, __pyx_t_2, __pyx_t_12, __pyx_t_6); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 129, __pyx_L11_except_error)
+          __Pyx_GOTREF(__pyx_t_1);
+          __pyx_t_14 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_t_1, NULL);
+          __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+          if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 129, __pyx_L11_except_error)
+          __Pyx_GOTREF(__pyx_t_14);
+          __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_14);
+          __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+          if (__pyx_t_15 < 0) __PYX_ERR(0, 129, __pyx_L11_except_error)
+          __pyx_t_16 = (!__pyx_t_15);
+          if (unlikely(__pyx_t_16)) {
+            __Pyx_GIVEREF(__pyx_t_2);
+            __Pyx_GIVEREF(__pyx_t_12);
+            __Pyx_XGIVEREF(__pyx_t_6);
+            __Pyx_ErrRestoreWithState(__pyx_t_2, __pyx_t_12, __pyx_t_6);
+            __pyx_t_2 = 0;  __pyx_t_12 = 0;  __pyx_t_6 = 0; 
+            __PYX_ERR(0, 129, __pyx_L11_except_error)
+          }
+          __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+          __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+          __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+          goto __pyx_L10_exception_handled;
+        }
+        __pyx_L11_except_error:;
+        __Pyx_XGIVEREF(__pyx_t_9);
+        __Pyx_XGIVEREF(__pyx_t_10);
+        __Pyx_XGIVEREF(__pyx_t_11);
+        __Pyx_ExceptionReset(__pyx_t_9, __pyx_t_10, __pyx_t_11);
+        goto __pyx_L1_error;
+        __pyx_L10_exception_handled:;
+        __Pyx_XGIVEREF(__pyx_t_9);
+        __Pyx_XGIVEREF(__pyx_t_10);
+        __Pyx_XGIVEREF(__pyx_t_11);
+        __Pyx_ExceptionReset(__pyx_t_9, __pyx_t_10, __pyx_t_11);
+        __pyx_L14_try_end:;
+      }
+    }
+    /*finally:*/ {
+      /*normal exit:*/{
+        if (__pyx_t_8) {
+          __pyx_t_11 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_mstate_global->__pyx_tuple[0], NULL);
+          __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+          if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 129, __pyx_L1_error)
+          __Pyx_GOTREF(__pyx_t_11);
+          __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
+        }
+        goto __pyx_L8;
+      }
+      __pyx_L8:;
+    }
+    goto __pyx_L20;
+    __pyx_L5_error:;
+    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+    goto __pyx_L1_error;
+    __pyx_L20:;
+  }
+
+  /* "workbench/ui/single.pyx":137
+ *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
+ * 
+ *     if workflow == "Walk-forward":             # <<<<<<<<<<<<<<
+ *         if settings is not None:
+ *             walk_forward_view(dataset, bars, settings, name, code, params_text)
+*/
+  __pyx_t_16 = (__Pyx_PyUnicode_Equals(__pyx_v_workflow, __pyx_mstate_global->__pyx_kp_u_Walk_forward, Py_EQ)); if (unlikely((__pyx_t_16 < 0))) __PYX_ERR(0, 137, __pyx_L1_error)
+  if (__pyx_t_16) {
+
+    /* "workbench/ui/single.pyx":138
+ * 
+ *     if workflow == "Walk-forward":
+ *         if settings is not None:             # <<<<<<<<<<<<<<
+ *             walk_forward_view(dataset, bars, settings, name, code, params_text)
+ *         return
+*/
+    __pyx_t_16 = (__pyx_v_settings != Py_None);
+    if (__pyx_t_16) {
+
+      /* "workbench/ui/single.pyx":139
+ *     if workflow == "Walk-forward":
+ *         if settings is not None:
+ *             walk_forward_view(dataset, bars, settings, name, code, params_text)             # <<<<<<<<<<<<<<
+ *         return
+ * 
+*/
+      __pyx_t_12 = NULL;
+      __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_walk_forward_view); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 139, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_2);
+      if (unlikely(!__pyx_v_name)) { __Pyx_RaiseUnboundLocalError("name"); __PYX_ERR(0, 139, __pyx_L1_error) }
+      if (unlikely(!__pyx_v_code)) { __Pyx_RaiseUnboundLocalError("code"); __PYX_ERR(0, 139, __pyx_L1_error) }
+      if (unlikely(!__pyx_v_params_text)) { __Pyx_RaiseUnboundLocalError("params_text"); __PYX_ERR(0, 139, __pyx_L1_error) }
+      __pyx_t_5 = 1;
+      #if CYTHON_UNPACK_METHODS
+      if (unlikely(PyMethod_Check(__pyx_t_2))) {
+        __pyx_t_12 = PyMethod_GET_SELF(__pyx_t_2);
+        assert(__pyx_t_12);
+        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+        __Pyx_INCREF(__pyx_t_12);
+        __Pyx_INCREF(__pyx__function);
+        __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
+        __pyx_t_5 = 0;
+      }
+      #endif
+      {
+        PyObject *__pyx_callargs[7] = {__pyx_t_12, __pyx_v_dataset, __pyx_v_bars, __pyx_v_settings, __pyx_v_name, __pyx_v_code, __pyx_v_params_text};
+        __pyx_t_6 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (7-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+        __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+        __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+        if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 139, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_6);
+      }
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+
+      /* "workbench/ui/single.pyx":138
+ * 
+ *     if workflow == "Walk-forward":
+ *         if settings is not None:             # <<<<<<<<<<<<<<
+ *             walk_forward_view(dataset, bars, settings, name, code, params_text)
+ *         return
+*/
+    }
+
+    /* "workbench/ui/single.pyx":140
+ *         if settings is not None:
+ *             walk_forward_view(dataset, bars, settings, name, code, params_text)
+ *         return             # <<<<<<<<<<<<<<
+ * 
+ *     saved_runs = list_runs()
+*/
+    __Pyx_XDECREF(__pyx_r);
+    __pyx_r = Py_None; __Pyx_INCREF(Py_None);
+    goto __pyx_L0;
+
+    /* "workbench/ui/single.pyx":137
+ *         params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
+ * 
+ *     if workflow == "Walk-forward":             # <<<<<<<<<<<<<<
+ *         if settings is not None:
+ *             walk_forward_view(dataset, bars, settings, name, code, params_text)
+*/
+  }
+
+  /* "workbench/ui/single.pyx":142
+ *         return
+ * 
+ *     saved_runs = list_runs()             # <<<<<<<<<<<<<<
+ *     if "preview" not in st.session_state:
+ *         demo = example_data()
+*/
+  __pyx_t_2 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_list_runs); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __pyx_t_5 = 1;
+  #if CYTHON_UNPACK_METHODS
+  if (unlikely(PyMethod_Check(__pyx_t_12))) {
+    __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_12);
+    assert(__pyx_t_2);
+    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_12);
+    __Pyx_INCREF(__pyx_t_2);
+    __Pyx_INCREF(__pyx__function);
+    __Pyx_DECREF_SET(__pyx_t_12, __pyx__function);
+    __pyx_t_5 = 0;
+  }
+  #endif
+  {
+    PyObject *__pyx_callargs[2] = {__pyx_t_2, NULL};
+    __pyx_t_6 = __Pyx_PyObject_FastCall(__pyx_t_12, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+    if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 142, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+  }
+  __pyx_v_saved_runs = __pyx_t_6;
+  __pyx_t_6 = 0;
+
+  /* "workbench/ui/single.pyx":143
+ * 
+ *     saved_runs = list_runs()
+ *     if "preview" not in st.session_state:             # <<<<<<<<<<<<<<
+ *         demo = example_data()
+ *         st.session_state.preview = make_run(
+*/
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  __pyx_t_16 = (__Pyx_PySequence_ContainsTF(__pyx_mstate_global->__pyx_n_u_preview, __pyx_t_12, Py_NE)); if (unlikely((__pyx_t_16 < 0))) __PYX_ERR(0, 143, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  if (__pyx_t_16) {
+
+    /* "workbench/ui/single.pyx":144
+ *     saved_runs = list_runs()
+ *     if "preview" not in st.session_state:
+ *         demo = example_data()             # <<<<<<<<<<<<<<
+ *         st.session_state.preview = make_run(
+ *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
+*/
+    __pyx_t_6 = NULL;
+    __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_example_data); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 144, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_2);
+    __pyx_t_5 = 1;
+    #if CYTHON_UNPACK_METHODS
+    if (unlikely(PyMethod_Check(__pyx_t_2))) {
+      __pyx_t_6 = PyMethod_GET_SELF(__pyx_t_2);
+      assert(__pyx_t_6);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+      __Pyx_INCREF(__pyx_t_6);
+      __Pyx_INCREF(__pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
+      __pyx_t_5 = 0;
+    }
+    #endif
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_6, NULL};
+      __pyx_t_12 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+      if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 144, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_12);
+    }
+    __pyx_v_demo = __pyx_t_12;
+    __pyx_t_12 = 0;
+
+    /* "workbench/ui/single.pyx":145
+ *     if "preview" not in st.session_state:
+ *         demo = example_data()
+ *         st.session_state.preview = make_run(             # <<<<<<<<<<<<<<
+ *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
+ *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
+*/
+    __pyx_t_2 = NULL;
+    __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_make_run); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 145, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+
+    /* "workbench/ui/single.pyx":146
+ *         demo = example_data()
+ *         st.session_state.preview = make_run(
+ *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,             # <<<<<<<<<<<<<<
+ *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
+ *                      math.ceil(len(demo.bars) * DEFAULT_HOLDOUT_SHARE / 100)),
+*/
+    __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_demo, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 146, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
+    __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_STARTER_CODE); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
+    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_STARTER_PARAMETERS); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 146, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+
+    /* "workbench/ui/single.pyx":147
+ *         st.session_state.preview = make_run(
+ *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
+ *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,             # <<<<<<<<<<<<<<
+ *                      math.ceil(len(demo.bars) * DEFAULT_HOLDOUT_SHARE / 100)),
+ *         )
+*/
+    __pyx_t_17 = NULL;
+    __Pyx_GetModuleGlobalName(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_Settings); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 147, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_18);
+    __Pyx_GetModuleGlobalName(__pyx_t_19, __pyx_mstate_global->__pyx_n_u_DEFAULT_CAPITAL); if (unlikely(!__pyx_t_19)) __PYX_ERR(0, 147, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_19);
+    __Pyx_GetModuleGlobalName(__pyx_t_20, __pyx_mstate_global->__pyx_n_u_DEFAULT_FEE_BPS); if (unlikely(!__pyx_t_20)) __PYX_ERR(0, 147, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_20);
+    __Pyx_GetModuleGlobalName(__pyx_t_21, __pyx_mstate_global->__pyx_n_u_DEFAULT_SLIPPAGE_BPS); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 147, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_21);
+
+    /* "workbench/ui/single.pyx":148
+ *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
+ *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
+ *                      math.ceil(len(demo.bars) * DEFAULT_HOLDOUT_SHARE / 100)),             # <<<<<<<<<<<<<<
+ *         )
+ * 
+*/
+    __pyx_t_23 = NULL;
+    __Pyx_GetModuleGlobalName(__pyx_t_24, __pyx_mstate_global->__pyx_n_u_math); if (unlikely(!__pyx_t_24)) __PYX_ERR(0, 148, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_24);
+    __pyx_t_25 = __Pyx_PyObject_GetAttrStr(__pyx_t_24, __pyx_mstate_global->__pyx_n_u_ceil); if (unlikely(!__pyx_t_25)) __PYX_ERR(0, 148, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_25);
+    __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
+    __pyx_t_24 = __Pyx_PyObject_GetAttrStr(__pyx_v_demo, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_24)) __PYX_ERR(0, 148, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_24);
+    __pyx_t_26 = PyObject_Length(__pyx_t_24); if (unlikely(__pyx_t_26 == ((Py_ssize_t)-1))) __PYX_ERR(0, 148, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
+    __pyx_t_24 = PyLong_FromSsize_t(__pyx_t_26); if (unlikely(!__pyx_t_24)) __PYX_ERR(0, 148, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_24);
+    __Pyx_GetModuleGlobalName(__pyx_t_27, __pyx_mstate_global->__pyx_n_u_DEFAULT_HOLDOUT_SHARE); if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 148, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_27);
+    __pyx_t_28 = PyNumber_Multiply(__pyx_t_24, __pyx_t_27); if (unlikely(!__pyx_t_28)) __PYX_ERR(0, 148, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_28);
+    __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
+    __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
+    __pyx_t_27 = __Pyx_PyLong_TrueDivideObjC(__pyx_t_28, __pyx_mstate_global->__pyx_int_100, 0x64, 0, 0); if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 148, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_27);
+    __Pyx_DECREF(__pyx_t_28); __pyx_t_28 = 0;
+    __pyx_t_5 = 1;
+    #if CYTHON_UNPACK_METHODS
+    if (unlikely(PyMethod_Check(__pyx_t_25))) {
+      __pyx_t_23 = PyMethod_GET_SELF(__pyx_t_25);
+      assert(__pyx_t_23);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_25);
+      __Pyx_INCREF(__pyx_t_23);
+      __Pyx_INCREF(__pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_25, __pyx__function);
+      __pyx_t_5 = 0;
+    }
+    #endif
+    {
+      PyObject *__pyx_callargs[2] = {__pyx_t_23, __pyx_t_27};
+      __pyx_t_22 = __Pyx_PyObject_FastCall(__pyx_t_25, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+      __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
+      __Pyx_DECREF(__pyx_t_25); __pyx_t_25 = 0;
+      if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 148, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_22);
+    }
+    __pyx_t_5 = 1;
+    #if CYTHON_UNPACK_METHODS
+    if (unlikely(PyMethod_Check(__pyx_t_18))) {
+      __pyx_t_17 = PyMethod_GET_SELF(__pyx_t_18);
+      assert(__pyx_t_17);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_18);
+      __Pyx_INCREF(__pyx_t_17);
+      __Pyx_INCREF(__pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_18, __pyx__function);
+      __pyx_t_5 = 0;
+    }
+    #endif
+    {
+      PyObject *__pyx_callargs[5] = {__pyx_t_17, __pyx_t_19, __pyx_t_20, __pyx_t_21, __pyx_t_22};
+      __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_18, __pyx_callargs+__pyx_t_5, (5-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
+      __Pyx_DECREF(__pyx_t_19); __pyx_t_19 = 0;
+      __Pyx_DECREF(__pyx_t_20); __pyx_t_20 = 0;
+      __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+      __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
+      __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 147, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_4);
+    }
+    __pyx_t_5 = 1;
+    #if CYTHON_UNPACK_METHODS
+    if (unlikely(PyMethod_Check(__pyx_t_6))) {
+      __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_6);
+      assert(__pyx_t_2);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
+      __Pyx_INCREF(__pyx_t_2);
+      __Pyx_INCREF(__pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
+      __pyx_t_5 = 0;
+    }
+    #endif
+    {
+      PyObject *__pyx_callargs[7] = {__pyx_t_2, __pyx_mstate_global->__pyx_kp_u_Moving_average_crossover, __pyx_v_demo, __pyx_t_1, __pyx_t_13, __pyx_t_3, __pyx_t_4};
+      __pyx_t_12 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (7-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+      __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+      if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 145, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_12);
+    }
+
+    /* "workbench/ui/single.pyx":145
+ *     if "preview" not in st.session_state:
+ *         demo = example_data()
+ *         st.session_state.preview = make_run(             # <<<<<<<<<<<<<<
+ *             "Moving-average crossover", demo, demo.bars, STARTER_CODE, STARTER_PARAMETERS,
+ *             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
+*/
+    __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 145, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 145, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    if (__Pyx_PyObject_SetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_preview, __pyx_t_12) < 0) __PYX_ERR(0, 145, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+
+    /* "workbench/ui/single.pyx":143
+ * 
+ *     saved_runs = list_runs()
+ *     if "preview" not in st.session_state:             # <<<<<<<<<<<<<<
+ *         demo = example_data()
+ *         st.session_state.preview = make_run(
+*/
+  }
+
+  /* "workbench/ui/single.pyx":151
+ *         )
+ * 
+ *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")             # <<<<<<<<<<<<<<
+ *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
+ *         try:
+*/
+  __pyx_t_12 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 151, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 151, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  __pyx_t_6 = PyList_New(3); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 151, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 0, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 151, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_2);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_2);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 1, __pyx_mstate_global->__pyx_int_2) != (0)) __PYX_ERR(0, 151, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 2, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 151, __pyx_L1_error);
+  __pyx_t_5 = 1;
+  #if CYTHON_UNPACK_METHODS
+  if (unlikely(PyMethod_Check(__pyx_t_3))) {
+    __pyx_t_12 = PyMethod_GET_SELF(__pyx_t_3);
+    assert(__pyx_t_12);
+    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_3);
+    __Pyx_INCREF(__pyx_t_12);
+    __Pyx_INCREF(__pyx__function);
+    __Pyx_DECREF_SET(__pyx_t_3, __pyx__function);
+    __pyx_t_5 = 0;
+  }
+  #endif
+  {
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_12, __pyx_t_6};
+    __pyx_t_13 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_vertical_alignment, __pyx_mstate_global->__pyx_n_u_bottom, __pyx_t_13, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 151, __pyx_L1_error)
+    __pyx_t_4 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_3, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_13);
+    __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 151, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+  }
+  if ((likely(PyTuple_CheckExact(__pyx_t_4))) || (PyList_CheckExact(__pyx_t_4))) {
+    PyObject* sequence = __pyx_t_4;
+    Py_ssize_t size = __Pyx_PySequence_SIZE(sequence);
+    if (unlikely(size != 3)) {
+      if (size > 3) __Pyx_RaiseTooManyValuesError(3);
+      else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
+      __PYX_ERR(0, 151, __pyx_L1_error)
+    }
+    #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
+    if (likely(PyTuple_CheckExact(sequence))) {
+      __pyx_t_3 = PyTuple_GET_ITEM(sequence, 0);
+      __Pyx_INCREF(__pyx_t_3);
+      __pyx_t_13 = PyTuple_GET_ITEM(sequence, 1);
+      __Pyx_INCREF(__pyx_t_13);
+      __pyx_t_6 = PyTuple_GET_ITEM(sequence, 2);
+      __Pyx_INCREF(__pyx_t_6);
+    } else {
+      __pyx_t_3 = __Pyx_PyList_GetItemRef(sequence, 0);
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 151, __pyx_L1_error)
+      __Pyx_XGOTREF(__pyx_t_3);
+      __pyx_t_13 = __Pyx_PyList_GetItemRef(sequence, 1);
+      if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
+      __Pyx_XGOTREF(__pyx_t_13);
+      __pyx_t_6 = __Pyx_PyList_GetItemRef(sequence, 2);
+      if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 151, __pyx_L1_error)
+      __Pyx_XGOTREF(__pyx_t_6);
+    }
+    #else
+    __pyx_t_3 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 151, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+    __pyx_t_13 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
+    __pyx_t_6 = __Pyx_PySequence_ITEM(sequence, 2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 151, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    #endif
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  } else {
+    Py_ssize_t index = -1;
+    __pyx_t_12 = PyObject_GetIter(__pyx_t_4); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 151, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_12);
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_12);
+    index = 0; __pyx_t_3 = __pyx_t_7(__pyx_t_12); if (unlikely(!__pyx_t_3)) goto __pyx_L24_unpacking_failed;
+    __Pyx_GOTREF(__pyx_t_3);
+    index = 1; __pyx_t_13 = __pyx_t_7(__pyx_t_12); if (unlikely(!__pyx_t_13)) goto __pyx_L24_unpacking_failed;
+    __Pyx_GOTREF(__pyx_t_13);
+    index = 2; __pyx_t_6 = __pyx_t_7(__pyx_t_12); if (unlikely(!__pyx_t_6)) goto __pyx_L24_unpacking_failed;
+    __Pyx_GOTREF(__pyx_t_6);
+    if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_12), 3) < 0) __PYX_ERR(0, 151, __pyx_L1_error)
+    __pyx_t_7 = NULL;
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+    goto __pyx_L25_unpacking_done;
+    __pyx_L24_unpacking_failed:;
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+    __pyx_t_7 = NULL;
+    if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
+    __PYX_ERR(0, 151, __pyx_L1_error)
+    __pyx_L25_unpacking_done:;
+  }
+  __pyx_v_button = __pyx_t_3;
+  __pyx_t_3 = 0;
+  __pyx_v_history = __pyx_t_13;
+  __pyx_t_13 = 0;
+  __pyx_v__ = __pyx_t_6;
+  __pyx_t_6 = 0;
+
+  /* "workbench/ui/single.pyx":152
+ * 
+ *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
+ *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):             # <<<<<<<<<<<<<<
+ *         try:
+ *             params = json.loads(params_text)
+*/
+  __pyx_t_6 = __pyx_v_button;
+  __Pyx_INCREF(__pyx_t_6);
+  __pyx_t_16 = (__pyx_v_settings == Py_None);
+  __pyx_t_13 = __Pyx_PyBool_FromLong(__pyx_t_16); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 152, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_5 = 0;
+  {
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_6, __pyx_mstate_global->__pyx_kp_u_Run_save_backtest};
+    __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 152, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_type, __pyx_mstate_global->__pyx_n_u_primary, __pyx_t_3, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 152, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_disabled, __pyx_t_13, __pyx_t_3, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 152, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_width, __pyx_mstate_global->__pyx_n_u_stretch, __pyx_t_3, __pyx_callargs+2, 2) < 0) __PYX_ERR(0, 152, __pyx_L1_error)
+    __pyx_t_4 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_button, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
+    __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 152, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+  }
+  __pyx_t_16 = __Pyx_PyObject_IsTrue(__pyx_t_4); if (unlikely((__pyx_t_16 < 0))) __PYX_ERR(0, 152, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  if (__pyx_t_16) {
+
+    /* "workbench/ui/single.pyx":153
+ *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
+ *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
+ *         try:             # <<<<<<<<<<<<<<
+ *             params = json.loads(params_text)
+ *             json.dumps(params, allow_nan=False)
+*/
+    {
+      __Pyx_PyThreadState_declare
+      __Pyx_PyThreadState_assign
+      __Pyx_ExceptionSave(&__pyx_t_8, &__pyx_t_11, &__pyx_t_10);
+      __Pyx_XGOTREF(__pyx_t_8);
+      __Pyx_XGOTREF(__pyx_t_11);
+      __Pyx_XGOTREF(__pyx_t_10);
+      /*try:*/ {
+
+        /* "workbench/ui/single.pyx":154
+ *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
+ *         try:
+ *             params = json.loads(params_text)             # <<<<<<<<<<<<<<
+ *             json.dumps(params, allow_nan=False)
+ *             if not isinstance(params, dict):
+*/
+        __pyx_t_3 = NULL;
+        __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 154, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_13);
+        __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_loads); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 154, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_6);
+        __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+        if (unlikely(!__pyx_v_params_text)) { __Pyx_RaiseUnboundLocalError("params_text"); __PYX_ERR(0, 154, __pyx_L27_error) }
+        __pyx_t_5 = 1;
+        #if CYTHON_UNPACK_METHODS
+        if (unlikely(PyMethod_Check(__pyx_t_6))) {
+          __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_6);
+          assert(__pyx_t_3);
+          PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
+          __Pyx_INCREF(__pyx_t_3);
+          __Pyx_INCREF(__pyx__function);
+          __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
+          __pyx_t_5 = 0;
+        }
+        #endif
+        {
+          PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_v_params_text};
+          __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+          __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+          __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+          if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 154, __pyx_L27_error)
+          __Pyx_GOTREF(__pyx_t_4);
+        }
+        __pyx_v_params = __pyx_t_4;
+        __pyx_t_4 = 0;
+
+        /* "workbench/ui/single.pyx":155
+ *         try:
+ *             params = json.loads(params_text)
+ *             json.dumps(params, allow_nan=False)             # <<<<<<<<<<<<<<
+ *             if not isinstance(params, dict):
+ *                 raise ValueError("Parameters must be a JSON object.")
+*/
+        __pyx_t_6 = NULL;
+        __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 155, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_3);
+        __pyx_t_13 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dumps); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 155, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_13);
+        __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+        __pyx_t_5 = 1;
+        #if CYTHON_UNPACK_METHODS
+        if (unlikely(PyMethod_Check(__pyx_t_13))) {
+          __pyx_t_6 = PyMethod_GET_SELF(__pyx_t_13);
+          assert(__pyx_t_6);
+          PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_13);
+          __Pyx_INCREF(__pyx_t_6);
+          __Pyx_INCREF(__pyx__function);
+          __Pyx_DECREF_SET(__pyx_t_13, __pyx__function);
+          __pyx_t_5 = 0;
+        }
+        #endif
+        {
+          PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_6, __pyx_v_params};
+          __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 155, __pyx_L27_error)
+          __Pyx_GOTREF(__pyx_t_3);
+          if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_allow_nan, Py_False, __pyx_t_3, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 155, __pyx_L27_error)
+          __pyx_t_4 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_13, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
+          __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+          __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+          __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+          if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 155, __pyx_L27_error)
+          __Pyx_GOTREF(__pyx_t_4);
+        }
+        __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+
+        /* "workbench/ui/single.pyx":156
+ *             params = json.loads(params_text)
+ *             json.dumps(params, allow_nan=False)
+ *             if not isinstance(params, dict):             # <<<<<<<<<<<<<<
+ *                 raise ValueError("Parameters must be a JSON object.")
+ *             with st.spinner("Running backtest"):
+*/
+        __pyx_t_16 = PyDict_Check(__pyx_v_params); 
+        __pyx_t_15 = (!__pyx_t_16);
+        if (unlikely(__pyx_t_15)) {
+
+          /* "workbench/ui/single.pyx":157
+ *             json.dumps(params, allow_nan=False)
+ *             if not isinstance(params, dict):
+ *                 raise ValueError("Parameters must be a JSON object.")             # <<<<<<<<<<<<<<
+ *             with st.spinner("Running backtest"):
+ *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
+*/
+          __pyx_t_13 = NULL;
+          __Pyx_INCREF(__pyx_builtin_ValueError);
+          __pyx_t_3 = __pyx_builtin_ValueError; 
+          __pyx_t_5 = 1;
+          {
+            PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_kp_u_Parameters_must_be_a_JSON_object};
+            __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+            if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 157, __pyx_L27_error)
+            __Pyx_GOTREF(__pyx_t_4);
+          }
+          __Pyx_Raise(__pyx_t_4, 0, 0, 0);
+          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+          __PYX_ERR(0, 157, __pyx_L27_error)
+
+          /* "workbench/ui/single.pyx":156
+ *             params = json.loads(params_text)
+ *             json.dumps(params, allow_nan=False)
+ *             if not isinstance(params, dict):             # <<<<<<<<<<<<<<
+ *                 raise ValueError("Parameters must be a JSON object.")
+ *             with st.spinner("Running backtest"):
+*/
+        }
+
+        /* "workbench/ui/single.pyx":158
+ *             if not isinstance(params, dict):
+ *                 raise ValueError("Parameters must be a JSON object.")
+ *             with st.spinner("Running backtest"):             # <<<<<<<<<<<<<<
+ *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
+ *                 save(current)
+*/
+        /*with:*/ {
+          __pyx_t_3 = NULL;
+          __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 158, __pyx_L27_error)
+          __Pyx_GOTREF(__pyx_t_13);
+          __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_spinner); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 158, __pyx_L27_error)
+          __Pyx_GOTREF(__pyx_t_6);
+          __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+          __pyx_t_5 = 1;
+          #if CYTHON_UNPACK_METHODS
+          if (unlikely(PyMethod_Check(__pyx_t_6))) {
+            __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_6);
+            assert(__pyx_t_3);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
+            __Pyx_INCREF(__pyx_t_3);
+            __Pyx_INCREF(__pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
+            __pyx_t_5 = 0;
+          }
+          #endif
+          {
+            PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_kp_u_Running_backtest};
+            __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 158, __pyx_L27_error)
+            __Pyx_GOTREF(__pyx_t_4);
+          }
+          __pyx_t_9 = __Pyx_PyObject_LookupSpecial(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 158, __pyx_L27_error)
+          __Pyx_GOTREF(__pyx_t_9);
+          __pyx_t_3 = NULL;
+          __pyx_t_13 = __Pyx_PyObject_LookupSpecial(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 158, __pyx_L34_error)
+          __Pyx_GOTREF(__pyx_t_13);
+          __pyx_t_5 = 1;
+          #if CYTHON_UNPACK_METHODS
+          if (likely(PyMethod_Check(__pyx_t_13))) {
+            __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_13);
+            assert(__pyx_t_3);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_13);
+            __Pyx_INCREF(__pyx_t_3);
+            __Pyx_INCREF(__pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_13, __pyx__function);
+            __pyx_t_5 = 0;
+          }
+          #endif
+          {
+            PyObject *__pyx_callargs[2] = {__pyx_t_3, NULL};
+            __pyx_t_6 = __Pyx_PyObject_FastCall(__pyx_t_13, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+            __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+            if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 158, __pyx_L34_error)
+            __Pyx_GOTREF(__pyx_t_6);
+          }
+          __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+          /*try:*/ {
+            {
+              __Pyx_PyThreadState_declare
+              __Pyx_PyThreadState_assign
+              __Pyx_ExceptionSave(&__pyx_t_14, &__pyx_t_29, &__pyx_t_30);
+              __Pyx_XGOTREF(__pyx_t_14);
+              __Pyx_XGOTREF(__pyx_t_29);
+              __Pyx_XGOTREF(__pyx_t_30);
+              /*try:*/ {
+
+                /* "workbench/ui/single.pyx":159
+ *                 raise ValueError("Parameters must be a JSON object.")
+ *             with st.spinner("Running backtest"):
+ *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)             # <<<<<<<<<<<<<<
+ *                 save(current)
+ *             st.session_state.pending_run = current.id
+*/
+                __pyx_t_6 = NULL;
+                __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_make_run); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 159, __pyx_L38_error)
+                __Pyx_GOTREF(__pyx_t_13);
+                if (unlikely(!__pyx_v_name)) { __Pyx_RaiseUnboundLocalError("name"); __PYX_ERR(0, 159, __pyx_L38_error) }
+                __pyx_t_1 = __pyx_v_name;
+                __Pyx_INCREF(__pyx_t_1);
+                __pyx_t_5 = 0;
+                {
+                  PyObject *__pyx_callargs[2] = {__pyx_t_1, NULL};
+                  __pyx_t_12 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_strip, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                  __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+                  if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 159, __pyx_L38_error)
+                  __Pyx_GOTREF(__pyx_t_12);
+                }
+                __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_12); if (unlikely((__pyx_t_15 < 0))) __PYX_ERR(0, 159, __pyx_L38_error)
+                if (!__pyx_t_15) {
+                  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+                } else {
+                  __Pyx_INCREF(__pyx_t_12);
+                  __pyx_t_3 = __pyx_t_12;
+                  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+                  goto __pyx_L44_bool_binop_done;
+                }
+                __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Untitled_strategy);
+                __pyx_t_3 = __pyx_mstate_global->__pyx_kp_u_Untitled_strategy;
+                __pyx_L44_bool_binop_done:;
+                if (unlikely(!__pyx_v_code)) { __Pyx_RaiseUnboundLocalError("code"); __PYX_ERR(0, 159, __pyx_L38_error) }
+                __pyx_t_5 = 1;
+                #if CYTHON_UNPACK_METHODS
+                if (unlikely(PyMethod_Check(__pyx_t_13))) {
+                  __pyx_t_6 = PyMethod_GET_SELF(__pyx_t_13);
+                  assert(__pyx_t_6);
+                  PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_13);
+                  __Pyx_INCREF(__pyx_t_6);
+                  __Pyx_INCREF(__pyx__function);
+                  __Pyx_DECREF_SET(__pyx_t_13, __pyx__function);
+                  __pyx_t_5 = 0;
+                }
+                #endif
+                {
+                  PyObject *__pyx_callargs[7] = {__pyx_t_6, __pyx_t_3, __pyx_v_dataset, __pyx_v_bars, __pyx_v_code, __pyx_v_params, __pyx_v_settings};
+                  __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_13, __pyx_callargs+__pyx_t_5, (7-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                  __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+                  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+                  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+                  if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 159, __pyx_L38_error)
+                  __Pyx_GOTREF(__pyx_t_4);
+                }
+                __pyx_v_current = __pyx_t_4;
+                __pyx_t_4 = 0;
+
+                /* "workbench/ui/single.pyx":160
+ *             with st.spinner("Running backtest"):
+ *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
+ *                 save(current)             # <<<<<<<<<<<<<<
+ *             st.session_state.pending_run = current.id
+ *             st.rerun()
+*/
+                __pyx_t_13 = NULL;
+                __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_save); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 160, __pyx_L38_error)
+                __Pyx_GOTREF(__pyx_t_3);
+                __pyx_t_5 = 1;
+                #if CYTHON_UNPACK_METHODS
+                if (unlikely(PyMethod_Check(__pyx_t_3))) {
+                  __pyx_t_13 = PyMethod_GET_SELF(__pyx_t_3);
+                  assert(__pyx_t_13);
+                  PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_3);
+                  __Pyx_INCREF(__pyx_t_13);
+                  __Pyx_INCREF(__pyx__function);
+                  __Pyx_DECREF_SET(__pyx_t_3, __pyx__function);
+                  __pyx_t_5 = 0;
+                }
+                #endif
+                {
+                  PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_v_current};
+                  __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                  __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+                  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+                  if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 160, __pyx_L38_error)
+                  __Pyx_GOTREF(__pyx_t_4);
+                }
+                __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+
+                /* "workbench/ui/single.pyx":158
+ *             if not isinstance(params, dict):
+ *                 raise ValueError("Parameters must be a JSON object.")
+ *             with st.spinner("Running backtest"):             # <<<<<<<<<<<<<<
+ *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
+ *                 save(current)
+*/
+              }
+              __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
+              __Pyx_XDECREF(__pyx_t_29); __pyx_t_29 = 0;
+              __Pyx_XDECREF(__pyx_t_30); __pyx_t_30 = 0;
+              goto __pyx_L43_try_end;
+              __pyx_L38_error:;
+              __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+              __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+              __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+              __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
+              __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
+              __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
+              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+              __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
+              __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+              __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+              __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+              __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+              __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+              __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+              __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
+              __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+              __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+              __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+              /*except:*/ {
+                __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
+                if (__Pyx_GetException(&__pyx_t_4, &__pyx_t_3, &__pyx_t_13) < 0) __PYX_ERR(0, 158, __pyx_L40_except_error)
+                __Pyx_XGOTREF(__pyx_t_4);
+                __Pyx_XGOTREF(__pyx_t_3);
+                __Pyx_XGOTREF(__pyx_t_13);
+                __pyx_t_6 = PyTuple_Pack(3, __pyx_t_4, __pyx_t_3, __pyx_t_13); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 158, __pyx_L40_except_error)
+                __Pyx_GOTREF(__pyx_t_6);
+                __pyx_t_31 = __Pyx_PyObject_Call(__pyx_t_9, __pyx_t_6, NULL);
+                __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+                __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+                if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 158, __pyx_L40_except_error)
+                __Pyx_GOTREF(__pyx_t_31);
+                __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_31);
+                __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
+                if (__pyx_t_15 < 0) __PYX_ERR(0, 158, __pyx_L40_except_error)
+                __pyx_t_16 = (!__pyx_t_15);
+                if (unlikely(__pyx_t_16)) {
+                  __Pyx_GIVEREF(__pyx_t_4);
+                  __Pyx_GIVEREF(__pyx_t_3);
+                  __Pyx_XGIVEREF(__pyx_t_13);
+                  __Pyx_ErrRestoreWithState(__pyx_t_4, __pyx_t_3, __pyx_t_13);
+                  __pyx_t_4 = 0;  __pyx_t_3 = 0;  __pyx_t_13 = 0; 
+                  __PYX_ERR(0, 158, __pyx_L40_except_error)
+                }
+                __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+                __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+                __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+                goto __pyx_L39_exception_handled;
+              }
+              __pyx_L40_except_error:;
+              __Pyx_XGIVEREF(__pyx_t_14);
+              __Pyx_XGIVEREF(__pyx_t_29);
+              __Pyx_XGIVEREF(__pyx_t_30);
+              __Pyx_ExceptionReset(__pyx_t_14, __pyx_t_29, __pyx_t_30);
+              goto __pyx_L27_error;
+              __pyx_L39_exception_handled:;
+              __Pyx_XGIVEREF(__pyx_t_14);
+              __Pyx_XGIVEREF(__pyx_t_29);
+              __Pyx_XGIVEREF(__pyx_t_30);
+              __Pyx_ExceptionReset(__pyx_t_14, __pyx_t_29, __pyx_t_30);
+              __pyx_L43_try_end:;
+            }
+          }
+          /*finally:*/ {
+            /*normal exit:*/{
+              if (__pyx_t_9) {
+                __pyx_t_30 = __Pyx_PyObject_Call(__pyx_t_9, __pyx_mstate_global->__pyx_tuple[0], NULL);
+                __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+                if (unlikely(!__pyx_t_30)) __PYX_ERR(0, 158, __pyx_L27_error)
+                __Pyx_GOTREF(__pyx_t_30);
+                __Pyx_DECREF(__pyx_t_30); __pyx_t_30 = 0;
+              }
+              goto __pyx_L37;
+            }
+            __pyx_L37:;
+          }
+          goto __pyx_L49;
+          __pyx_L34_error:;
+          __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+          goto __pyx_L27_error;
+          __pyx_L49:;
+        }
+
+        /* "workbench/ui/single.pyx":161
+ *                 current = make_run(name.strip() or "Untitled strategy", dataset, bars, code, params, settings)
+ *                 save(current)
+ *             st.session_state.pending_run = current.id             # <<<<<<<<<<<<<<
+ *             st.rerun()
+ *         except (Exception, SystemExit) as error:
+*/
+        if (unlikely(!__pyx_v_current)) { __Pyx_RaiseUnboundLocalError("current"); __PYX_ERR(0, 161, __pyx_L27_error) }
+        __pyx_t_13 = __Pyx_PyObject_GetAttrStr(__pyx_v_current, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 161, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_13);
+        __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 161, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_3);
+        __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 161, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_4);
+        __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+        if (__Pyx_PyObject_SetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_pending_run, __pyx_t_13) < 0) __PYX_ERR(0, 161, __pyx_L27_error)
+        __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+        __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+
+        /* "workbench/ui/single.pyx":162
+ *                 save(current)
+ *             st.session_state.pending_run = current.id
+ *             st.rerun()             # <<<<<<<<<<<<<<
+ *         except (Exception, SystemExit) as error:
+ *             st.error(f"Backtest failed. {error}")
+*/
+        __pyx_t_13 = NULL;
+        __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 162, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_3);
+        __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_rerun); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 162, __pyx_L27_error)
+        __Pyx_GOTREF(__pyx_t_6);
+        __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+        __pyx_t_5 = 1;
+        #if CYTHON_UNPACK_METHODS
+        if (unlikely(PyMethod_Check(__pyx_t_6))) {
+          __pyx_t_13 = PyMethod_GET_SELF(__pyx_t_6);
+          assert(__pyx_t_13);
+          PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
+          __Pyx_INCREF(__pyx_t_13);
+          __Pyx_INCREF(__pyx__function);
+          __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
+          __pyx_t_5 = 0;
+        }
+        #endif
+        {
+          PyObject *__pyx_callargs[2] = {__pyx_t_13, NULL};
+          __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+          __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+          __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+          if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 162, __pyx_L27_error)
+          __Pyx_GOTREF(__pyx_t_4);
+        }
+        __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+
+        /* "workbench/ui/single.pyx":153
+ *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
+ *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
+ *         try:             # <<<<<<<<<<<<<<
+ *             params = json.loads(params_text)
+ *             json.dumps(params, allow_nan=False)
+*/
+      }
+      __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
+      __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+      __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+      goto __pyx_L32_try_end;
+      __pyx_L27_error:;
+      __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+      __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+      __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+      __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
+      __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
+      __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
+      __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+      __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
+      __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+      __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+      __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+      __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+      __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+      __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+      __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+      __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+
+      /* "workbench/ui/single.pyx":163
+ *             st.session_state.pending_run = current.id
+ *             st.rerun()
+ *         except (Exception, SystemExit) as error:             # <<<<<<<<<<<<<<
+ *             st.error(f"Backtest failed. {error}")
+ *             with st.expander("Error details"):
+*/
+      __pyx_t_32 = __Pyx_PyErr_ExceptionMatches2(((PyObject *)(((PyTypeObject*)PyExc_Exception))), __pyx_builtin_SystemExit);
+      if (__pyx_t_32) {
+        __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
+        if (__Pyx_GetException(&__pyx_t_4, &__pyx_t_6, &__pyx_t_13) < 0) __PYX_ERR(0, 163, __pyx_L29_except_error)
+        __Pyx_XGOTREF(__pyx_t_4);
+        __Pyx_XGOTREF(__pyx_t_6);
+        __Pyx_XGOTREF(__pyx_t_13);
+        __Pyx_INCREF(__pyx_t_6);
+        __pyx_v_error = __pyx_t_6;
+        /*try:*/ {
+
+          /* "workbench/ui/single.pyx":164
+ *             st.rerun()
+ *         except (Exception, SystemExit) as error:
+ *             st.error(f"Backtest failed. {error}")             # <<<<<<<<<<<<<<
+ *             with st.expander("Error details"):
+ *                 st.code(traceback.format_exc())
+*/
+          __pyx_t_12 = NULL;
+          __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 164, __pyx_L55_error)
+          __Pyx_GOTREF(__pyx_t_1);
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_error); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 164, __pyx_L55_error)
+          __Pyx_GOTREF(__pyx_t_2);
+          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+          __pyx_t_1 = __Pyx_PyObject_FormatSimple(__pyx_v_error, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 164, __pyx_L55_error)
+          __Pyx_GOTREF(__pyx_t_1);
+          __pyx_t_18 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Backtest_failed, __pyx_t_1); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 164, __pyx_L55_error)
+          __Pyx_GOTREF(__pyx_t_18);
+          __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+          __pyx_t_5 = 1;
+          #if CYTHON_UNPACK_METHODS
+          if (unlikely(PyMethod_Check(__pyx_t_2))) {
+            __pyx_t_12 = PyMethod_GET_SELF(__pyx_t_2);
+            assert(__pyx_t_12);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+            __Pyx_INCREF(__pyx_t_12);
+            __Pyx_INCREF(__pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
+            __pyx_t_5 = 0;
+          }
+          #endif
+          {
+            PyObject *__pyx_callargs[2] = {__pyx_t_12, __pyx_t_18};
+            __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+            if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 164, __pyx_L55_error)
+            __Pyx_GOTREF(__pyx_t_3);
+          }
+          __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+
+          /* "workbench/ui/single.pyx":165
  *         except (Exception, SystemExit) as error:
  *             st.error(f"Backtest failed. {error}")
  *             with st.expander("Error details"):             # <<<<<<<<<<<<<<
@@ -9294,132 +9587,132 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  * 
 */
           /*with:*/ {
-            __pyx_t_4 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 154, __pyx_L53_error)
+            __pyx_t_2 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 165, __pyx_L55_error)
+            __Pyx_GOTREF(__pyx_t_18);
+            __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_expander); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 165, __pyx_L55_error)
             __Pyx_GOTREF(__pyx_t_12);
-            __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_expander); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 154, __pyx_L53_error)
-            __Pyx_GOTREF(__pyx_t_2);
-            __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+            __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
             __pyx_t_5 = 1;
             #if CYTHON_UNPACK_METHODS
-            if (unlikely(PyMethod_Check(__pyx_t_2))) {
-              __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_2);
-              assert(__pyx_t_4);
-              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
-              __Pyx_INCREF(__pyx_t_4);
-              __Pyx_INCREF(__pyx__function);
-              __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
-              __pyx_t_5 = 0;
-            }
-            #endif
-            {
-              PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_kp_u_Error_details};
-              __pyx_t_10 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-              if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 154, __pyx_L53_error)
-              __Pyx_GOTREF(__pyx_t_10);
-            }
-            __pyx_t_24 = __Pyx_PyObject_LookupSpecial(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_24)) __PYX_ERR(0, 154, __pyx_L53_error)
-            __Pyx_GOTREF(__pyx_t_24);
-            __pyx_t_4 = NULL;
-            __pyx_t_12 = __Pyx_PyObject_LookupSpecial(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 154, __pyx_L55_error)
-            __Pyx_GOTREF(__pyx_t_12);
-            __pyx_t_5 = 1;
-            #if CYTHON_UNPACK_METHODS
-            if (likely(PyMethod_Check(__pyx_t_12))) {
-              __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_12);
-              assert(__pyx_t_4);
+            if (unlikely(PyMethod_Check(__pyx_t_12))) {
+              __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_12);
+              assert(__pyx_t_2);
               PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_12);
-              __Pyx_INCREF(__pyx_t_4);
+              __Pyx_INCREF(__pyx_t_2);
               __Pyx_INCREF(__pyx__function);
               __Pyx_DECREF_SET(__pyx_t_12, __pyx__function);
               __pyx_t_5 = 0;
             }
             #endif
             {
-              PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
-              __pyx_t_2 = __Pyx_PyObject_FastCall(__pyx_t_12, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+              PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_mstate_global->__pyx_kp_u_Error_details};
+              __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_12, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
               __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-              if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 154, __pyx_L55_error)
-              __Pyx_GOTREF(__pyx_t_2);
+              if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 165, __pyx_L55_error)
+              __Pyx_GOTREF(__pyx_t_3);
             }
-            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+            __pyx_t_9 = __Pyx_PyObject_LookupSpecial(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 165, __pyx_L55_error)
+            __Pyx_GOTREF(__pyx_t_9);
+            __pyx_t_2 = NULL;
+            __pyx_t_18 = __Pyx_PyObject_LookupSpecial(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 165, __pyx_L57_error)
+            __Pyx_GOTREF(__pyx_t_18);
+            __pyx_t_5 = 1;
+            #if CYTHON_UNPACK_METHODS
+            if (likely(PyMethod_Check(__pyx_t_18))) {
+              __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_18);
+              assert(__pyx_t_2);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_18);
+              __Pyx_INCREF(__pyx_t_2);
+              __Pyx_INCREF(__pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_18, __pyx__function);
+              __pyx_t_5 = 0;
+            }
+            #endif
+            {
+              PyObject *__pyx_callargs[2] = {__pyx_t_2, NULL};
+              __pyx_t_12 = __Pyx_PyObject_FastCall(__pyx_t_18, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+              __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+              if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 165, __pyx_L57_error)
+              __Pyx_GOTREF(__pyx_t_12);
+            }
+            __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
             /*try:*/ {
               {
                 __Pyx_PyThreadState_declare
                 __Pyx_PyThreadState_assign
-                __Pyx_ExceptionSave(&__pyx_t_30, &__pyx_t_29, &__pyx_t_27);
+                __Pyx_ExceptionSave(&__pyx_t_30, &__pyx_t_29, &__pyx_t_14);
                 __Pyx_XGOTREF(__pyx_t_30);
                 __Pyx_XGOTREF(__pyx_t_29);
-                __Pyx_XGOTREF(__pyx_t_27);
+                __Pyx_XGOTREF(__pyx_t_14);
                 /*try:*/ {
 
-                  /* "workbench/ui/single.pyx":155
+                  /* "workbench/ui/single.pyx":166
  *             st.error(f"Backtest failed. {error}")
  *             with st.expander("Error details"):
  *                 st.code(traceback.format_exc())             # <<<<<<<<<<<<<<
  * 
  *     options = {"": "Sample preview", **saved_runs}
 */
-                  __pyx_t_2 = NULL;
-                  __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 155, __pyx_L61_error)
-                  __Pyx_GOTREF(__pyx_t_12);
-                  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_code); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 155, __pyx_L61_error)
-                  __Pyx_GOTREF(__pyx_t_4);
-                  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-                  __pyx_t_6 = NULL;
-                  __Pyx_GetModuleGlobalName(__pyx_t_16, __pyx_mstate_global->__pyx_n_u_traceback); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 155, __pyx_L61_error)
-                  __Pyx_GOTREF(__pyx_t_16);
-                  __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_t_16, __pyx_mstate_global->__pyx_n_u_format_exc); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 155, __pyx_L61_error)
-                  __Pyx_GOTREF(__pyx_t_15);
-                  __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
+                  __pyx_t_12 = NULL;
+                  __Pyx_GetModuleGlobalName(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 166, __pyx_L63_error)
+                  __Pyx_GOTREF(__pyx_t_18);
+                  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_code); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 166, __pyx_L63_error)
+                  __Pyx_GOTREF(__pyx_t_2);
+                  __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+                  __pyx_t_1 = NULL;
+                  __Pyx_GetModuleGlobalName(__pyx_t_22, __pyx_mstate_global->__pyx_n_u_traceback); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 166, __pyx_L63_error)
+                  __Pyx_GOTREF(__pyx_t_22);
+                  __pyx_t_21 = __Pyx_PyObject_GetAttrStr(__pyx_t_22, __pyx_mstate_global->__pyx_n_u_format_exc); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 166, __pyx_L63_error)
+                  __Pyx_GOTREF(__pyx_t_21);
+                  __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
                   __pyx_t_5 = 1;
                   #if CYTHON_UNPACK_METHODS
-                  if (unlikely(PyMethod_Check(__pyx_t_15))) {
-                    __pyx_t_6 = PyMethod_GET_SELF(__pyx_t_15);
-                    assert(__pyx_t_6);
-                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_15);
-                    __Pyx_INCREF(__pyx_t_6);
+                  if (unlikely(PyMethod_Check(__pyx_t_21))) {
+                    __pyx_t_1 = PyMethod_GET_SELF(__pyx_t_21);
+                    assert(__pyx_t_1);
+                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_21);
+                    __Pyx_INCREF(__pyx_t_1);
                     __Pyx_INCREF(__pyx__function);
-                    __Pyx_DECREF_SET(__pyx_t_15, __pyx__function);
+                    __Pyx_DECREF_SET(__pyx_t_21, __pyx__function);
                     __pyx_t_5 = 0;
                   }
                   #endif
                   {
-                    PyObject *__pyx_callargs[2] = {__pyx_t_6, NULL};
-                    __pyx_t_12 = __Pyx_PyObject_FastCall(__pyx_t_15, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-                    __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-                    __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-                    if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 155, __pyx_L61_error)
-                    __Pyx_GOTREF(__pyx_t_12);
+                    PyObject *__pyx_callargs[2] = {__pyx_t_1, NULL};
+                    __pyx_t_18 = __Pyx_PyObject_FastCall(__pyx_t_21, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                    __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+                    __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+                    if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 166, __pyx_L63_error)
+                    __Pyx_GOTREF(__pyx_t_18);
                   }
                   __pyx_t_5 = 1;
                   #if CYTHON_UNPACK_METHODS
-                  if (unlikely(PyMethod_Check(__pyx_t_4))) {
-                    __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_4);
-                    assert(__pyx_t_2);
-                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-                    __Pyx_INCREF(__pyx_t_2);
+                  if (unlikely(PyMethod_Check(__pyx_t_2))) {
+                    __pyx_t_12 = PyMethod_GET_SELF(__pyx_t_2);
+                    assert(__pyx_t_12);
+                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+                    __Pyx_INCREF(__pyx_t_12);
                     __Pyx_INCREF(__pyx__function);
-                    __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
+                    __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
                     __pyx_t_5 = 0;
                   }
                   #endif
                   {
-                    PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_t_12};
-                    __pyx_t_10 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-                    __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-                    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-                    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-                    if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 155, __pyx_L61_error)
-                    __Pyx_GOTREF(__pyx_t_10);
+                    PyObject *__pyx_callargs[2] = {__pyx_t_12, __pyx_t_18};
+                    __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                    __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+                    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+                    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+                    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 166, __pyx_L63_error)
+                    __Pyx_GOTREF(__pyx_t_3);
                   }
-                  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+                  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
 
-                  /* "workbench/ui/single.pyx":154
+                  /* "workbench/ui/single.pyx":165
  *         except (Exception, SystemExit) as error:
  *             st.error(f"Backtest failed. {error}")
  *             with st.expander("Error details"):             # <<<<<<<<<<<<<<
@@ -9429,90 +9722,90 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
                 }
                 __Pyx_XDECREF(__pyx_t_30); __pyx_t_30 = 0;
                 __Pyx_XDECREF(__pyx_t_29); __pyx_t_29 = 0;
-                __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
-                goto __pyx_L68_try_end;
-                __pyx_L61_error:;
-                __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-                __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
-                __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-                __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
                 __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-                __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-                __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
+                goto __pyx_L70_try_end;
+                __pyx_L63_error:;
+                __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+                __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
                 __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
                 __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
                 __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
                 __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+                __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
                 __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
                 __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
-                __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-                __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+                __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+                __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+                __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+                __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+                __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
+                __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
                 /*except:*/ {
                   __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-                  if (__Pyx_GetException(&__pyx_t_10, &__pyx_t_4, &__pyx_t_12) < 0) __PYX_ERR(0, 154, __pyx_L63_except_error)
-                  __Pyx_XGOTREF(__pyx_t_10);
-                  __Pyx_XGOTREF(__pyx_t_4);
-                  __Pyx_XGOTREF(__pyx_t_12);
-                  __pyx_t_2 = PyTuple_Pack(3, __pyx_t_10, __pyx_t_4, __pyx_t_12); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 154, __pyx_L63_except_error)
-                  __Pyx_GOTREF(__pyx_t_2);
-                  __pyx_t_31 = __Pyx_PyObject_Call(__pyx_t_24, __pyx_t_2, NULL);
-                  __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
-                  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-                  if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 154, __pyx_L63_except_error)
+                  if (__Pyx_GetException(&__pyx_t_3, &__pyx_t_2, &__pyx_t_18) < 0) __PYX_ERR(0, 165, __pyx_L65_except_error)
+                  __Pyx_XGOTREF(__pyx_t_3);
+                  __Pyx_XGOTREF(__pyx_t_2);
+                  __Pyx_XGOTREF(__pyx_t_18);
+                  __pyx_t_12 = PyTuple_Pack(3, __pyx_t_3, __pyx_t_2, __pyx_t_18); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 165, __pyx_L65_except_error)
+                  __Pyx_GOTREF(__pyx_t_12);
+                  __pyx_t_31 = __Pyx_PyObject_Call(__pyx_t_9, __pyx_t_12, NULL);
+                  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+                  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+                  if (unlikely(!__pyx_t_31)) __PYX_ERR(0, 165, __pyx_L65_except_error)
                   __Pyx_GOTREF(__pyx_t_31);
-                  __pyx_t_28 = __Pyx_PyObject_IsTrue(__pyx_t_31);
+                  __pyx_t_16 = __Pyx_PyObject_IsTrue(__pyx_t_31);
                   __Pyx_DECREF(__pyx_t_31); __pyx_t_31 = 0;
-                  if (__pyx_t_28 < 0) __PYX_ERR(0, 154, __pyx_L63_except_error)
-                  __pyx_t_8 = (!__pyx_t_28);
-                  if (unlikely(__pyx_t_8)) {
-                    __Pyx_GIVEREF(__pyx_t_10);
-                    __Pyx_GIVEREF(__pyx_t_4);
-                    __Pyx_XGIVEREF(__pyx_t_12);
-                    __Pyx_ErrRestoreWithState(__pyx_t_10, __pyx_t_4, __pyx_t_12);
-                    __pyx_t_10 = 0;  __pyx_t_4 = 0;  __pyx_t_12 = 0; 
-                    __PYX_ERR(0, 154, __pyx_L63_except_error)
+                  if (__pyx_t_16 < 0) __PYX_ERR(0, 165, __pyx_L65_except_error)
+                  __pyx_t_15 = (!__pyx_t_16);
+                  if (unlikely(__pyx_t_15)) {
+                    __Pyx_GIVEREF(__pyx_t_3);
+                    __Pyx_GIVEREF(__pyx_t_2);
+                    __Pyx_XGIVEREF(__pyx_t_18);
+                    __Pyx_ErrRestoreWithState(__pyx_t_3, __pyx_t_2, __pyx_t_18);
+                    __pyx_t_3 = 0;  __pyx_t_2 = 0;  __pyx_t_18 = 0; 
+                    __PYX_ERR(0, 165, __pyx_L65_except_error)
                   }
-                  __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-                  __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-                  __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-                  goto __pyx_L62_exception_handled;
+                  __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+                  __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+                  __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
+                  goto __pyx_L64_exception_handled;
                 }
-                __pyx_L63_except_error:;
+                __pyx_L65_except_error:;
                 __Pyx_XGIVEREF(__pyx_t_30);
                 __Pyx_XGIVEREF(__pyx_t_29);
-                __Pyx_XGIVEREF(__pyx_t_27);
-                __Pyx_ExceptionReset(__pyx_t_30, __pyx_t_29, __pyx_t_27);
-                goto __pyx_L53_error;
-                __pyx_L62_exception_handled:;
+                __Pyx_XGIVEREF(__pyx_t_14);
+                __Pyx_ExceptionReset(__pyx_t_30, __pyx_t_29, __pyx_t_14);
+                goto __pyx_L55_error;
+                __pyx_L64_exception_handled:;
                 __Pyx_XGIVEREF(__pyx_t_30);
                 __Pyx_XGIVEREF(__pyx_t_29);
-                __Pyx_XGIVEREF(__pyx_t_27);
-                __Pyx_ExceptionReset(__pyx_t_30, __pyx_t_29, __pyx_t_27);
-                __pyx_L68_try_end:;
+                __Pyx_XGIVEREF(__pyx_t_14);
+                __Pyx_ExceptionReset(__pyx_t_30, __pyx_t_29, __pyx_t_14);
+                __pyx_L70_try_end:;
               }
             }
             /*finally:*/ {
               /*normal exit:*/{
-                if (__pyx_t_24) {
-                  __pyx_t_27 = __Pyx_PyObject_Call(__pyx_t_24, __pyx_mstate_global->__pyx_tuple[0], NULL);
-                  __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
-                  if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 154, __pyx_L53_error)
-                  __Pyx_GOTREF(__pyx_t_27);
-                  __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
+                if (__pyx_t_9) {
+                  __pyx_t_14 = __Pyx_PyObject_Call(__pyx_t_9, __pyx_mstate_global->__pyx_tuple[0], NULL);
+                  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+                  if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 165, __pyx_L55_error)
+                  __Pyx_GOTREF(__pyx_t_14);
+                  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
                 }
-                goto __pyx_L60;
+                goto __pyx_L62;
               }
-              __pyx_L60:;
+              __pyx_L62:;
             }
-            goto __pyx_L72;
-            __pyx_L55_error:;
-            __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
-            goto __pyx_L53_error;
-            __pyx_L72:;
+            goto __pyx_L74;
+            __pyx_L57_error:;
+            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+            goto __pyx_L55_error;
+            __pyx_L74:;
           }
         }
 
-        /* "workbench/ui/single.pyx":152
+        /* "workbench/ui/single.pyx":163
  *             st.session_state.pending_run = current.id
  *             st.rerun()
  *         except (Exception, SystemExit) as error:             # <<<<<<<<<<<<<<
@@ -9522,32 +9815,32 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
         /*finally:*/ {
           /*normal exit:*/{
             __Pyx_DECREF(__pyx_v_error); __pyx_v_error = 0;
-            goto __pyx_L54;
+            goto __pyx_L56;
           }
-          __pyx_L53_error:;
+          __pyx_L55_error:;
           /*exception exit:*/{
             __Pyx_PyThreadState_declare
             __Pyx_PyThreadState_assign
-            __pyx_t_24 = 0; __pyx_t_27 = 0; __pyx_t_29 = 0; __pyx_t_30 = 0; __pyx_t_31 = 0; __pyx_t_35 = 0;
-            __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+            __pyx_t_9 = 0; __pyx_t_14 = 0; __pyx_t_29 = 0; __pyx_t_30 = 0; __pyx_t_31 = 0; __pyx_t_35 = 0;
+            __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
             __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-            __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-            __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-            __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-            __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
             __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
             __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
             __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
             __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
             __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
             __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+            __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+            __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+            __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+            __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+            __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
+            __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
              __Pyx_ExceptionSwap(&__pyx_t_30, &__pyx_t_31, &__pyx_t_35);
-            if ( unlikely(__Pyx_GetException(&__pyx_t_24, &__pyx_t_27, &__pyx_t_29) < 0)) __Pyx_ErrFetch(&__pyx_t_24, &__pyx_t_27, &__pyx_t_29);
-            __Pyx_XGOTREF(__pyx_t_24);
-            __Pyx_XGOTREF(__pyx_t_27);
+            if ( unlikely(__Pyx_GetException(&__pyx_t_9, &__pyx_t_14, &__pyx_t_29) < 0)) __Pyx_ErrFetch(&__pyx_t_9, &__pyx_t_14, &__pyx_t_29);
+            __Pyx_XGOTREF(__pyx_t_9);
+            __Pyx_XGOTREF(__pyx_t_14);
             __Pyx_XGOTREF(__pyx_t_29);
             __Pyx_XGOTREF(__pyx_t_30);
             __Pyx_XGOTREF(__pyx_t_31);
@@ -9560,45 +9853,45 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
             __Pyx_XGIVEREF(__pyx_t_31);
             __Pyx_XGIVEREF(__pyx_t_35);
             __Pyx_ExceptionReset(__pyx_t_30, __pyx_t_31, __pyx_t_35);
-            __Pyx_XGIVEREF(__pyx_t_24);
-            __Pyx_XGIVEREF(__pyx_t_27);
+            __Pyx_XGIVEREF(__pyx_t_9);
+            __Pyx_XGIVEREF(__pyx_t_14);
             __Pyx_XGIVEREF(__pyx_t_29);
-            __Pyx_ErrRestore(__pyx_t_24, __pyx_t_27, __pyx_t_29);
-            __pyx_t_24 = 0; __pyx_t_27 = 0; __pyx_t_29 = 0; __pyx_t_30 = 0; __pyx_t_31 = 0; __pyx_t_35 = 0;
+            __Pyx_ErrRestore(__pyx_t_9, __pyx_t_14, __pyx_t_29);
+            __pyx_t_9 = 0; __pyx_t_14 = 0; __pyx_t_29 = 0; __pyx_t_30 = 0; __pyx_t_31 = 0; __pyx_t_35 = 0;
             __pyx_lineno = __pyx_t_32; __pyx_clineno = __pyx_t_33; __pyx_filename = __pyx_t_34;
-            goto __pyx_L27_except_error;
+            goto __pyx_L29_except_error;
           }
-          __pyx_L54:;
+          __pyx_L56:;
         }
-        __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-        __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-        __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-        goto __pyx_L26_exception_handled;
+        __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+        __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+        __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+        goto __pyx_L28_exception_handled;
       }
-      goto __pyx_L27_except_error;
+      goto __pyx_L29_except_error;
 
-      /* "workbench/ui/single.pyx":142
+      /* "workbench/ui/single.pyx":153
  *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
  *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
  *         try:             # <<<<<<<<<<<<<<
  *             params = json.loads(params_text)
  *             json.dumps(params, allow_nan=False)
 */
-      __pyx_L27_except_error:;
-      __Pyx_XGIVEREF(__pyx_t_23);
-      __Pyx_XGIVEREF(__pyx_t_26);
-      __Pyx_XGIVEREF(__pyx_t_25);
-      __Pyx_ExceptionReset(__pyx_t_23, __pyx_t_26, __pyx_t_25);
+      __pyx_L29_except_error:;
+      __Pyx_XGIVEREF(__pyx_t_8);
+      __Pyx_XGIVEREF(__pyx_t_11);
+      __Pyx_XGIVEREF(__pyx_t_10);
+      __Pyx_ExceptionReset(__pyx_t_8, __pyx_t_11, __pyx_t_10);
       goto __pyx_L1_error;
-      __pyx_L26_exception_handled:;
-      __Pyx_XGIVEREF(__pyx_t_23);
-      __Pyx_XGIVEREF(__pyx_t_26);
-      __Pyx_XGIVEREF(__pyx_t_25);
-      __Pyx_ExceptionReset(__pyx_t_23, __pyx_t_26, __pyx_t_25);
-      __pyx_L30_try_end:;
+      __pyx_L28_exception_handled:;
+      __Pyx_XGIVEREF(__pyx_t_8);
+      __Pyx_XGIVEREF(__pyx_t_11);
+      __Pyx_XGIVEREF(__pyx_t_10);
+      __Pyx_ExceptionReset(__pyx_t_8, __pyx_t_11, __pyx_t_10);
+      __pyx_L32_try_end:;
     }
 
-    /* "workbench/ui/single.pyx":141
+    /* "workbench/ui/single.pyx":152
  * 
  *     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
  *     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):             # <<<<<<<<<<<<<<
@@ -9607,78 +9900,78 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
   }
 
-  /* "workbench/ui/single.pyx":157
+  /* "workbench/ui/single.pyx":168
  *                 st.code(traceback.format_exc())
  * 
  *     options = {"": "Sample preview", **saved_runs}             # <<<<<<<<<<<<<<
  *     if "pending_run" in st.session_state:
  *         st.session_state.run_history = st.session_state.pop("pending_run")
 */
-  __pyx_t_9 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 157, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  if (PyDict_SetItem(__pyx_t_9, __pyx_mstate_global->__pyx_kp_u__5, __pyx_mstate_global->__pyx_kp_u_Sample_preview) < 0) __PYX_ERR(0, 157, __pyx_L1_error)
-  __pyx_t_3 = __pyx_t_9;
-  __pyx_t_9 = 0;
+  __pyx_t_6 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 168, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  if (PyDict_SetItem(__pyx_t_6, __pyx_mstate_global->__pyx_kp_u__5, __pyx_mstate_global->__pyx_kp_u_Sample_preview) < 0) __PYX_ERR(0, 168, __pyx_L1_error)
+  __pyx_t_13 = __pyx_t_6;
+  __pyx_t_6 = 0;
   if (unlikely(__pyx_v_saved_runs == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "argument after ** must be a mapping, not NoneType");
-    __PYX_ERR(0, 157, __pyx_L1_error)
+    __PYX_ERR(0, 168, __pyx_L1_error)
   }
-  if (unlikely(PyDict_Update(__pyx_t_3, __pyx_v_saved_runs) < 0)) {
+  if (unlikely(PyDict_Update(__pyx_t_13, __pyx_v_saved_runs) < 0)) {
     if (PyErr_ExceptionMatches(PyExc_AttributeError)) __Pyx_RaiseMappingExpectedError(__pyx_v_saved_runs);
-    __PYX_ERR(0, 157, __pyx_L1_error)
+    __PYX_ERR(0, 168, __pyx_L1_error)
   }
-  __pyx_v_options = __pyx_t_3;
-  __pyx_t_3 = 0;
+  __pyx_v_options = __pyx_t_13;
+  __pyx_t_13 = 0;
 
-  /* "workbench/ui/single.pyx":158
+  /* "workbench/ui/single.pyx":169
  * 
  *     options = {"": "Sample preview", **saved_runs}
  *     if "pending_run" in st.session_state:             # <<<<<<<<<<<<<<
  *         st.session_state.run_history = st.session_state.pop("pending_run")
  *     run_id = history.selectbox("Experiment history", options, format_func=options.__getitem__, key="run_history")
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 158, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 158, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-  __pyx_t_8 = (__Pyx_PySequence_ContainsTF(__pyx_mstate_global->__pyx_n_u_pending_run, __pyx_t_9, Py_EQ)); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 158, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  if (__pyx_t_8) {
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 169, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 169, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __pyx_t_15 = (__Pyx_PySequence_ContainsTF(__pyx_mstate_global->__pyx_n_u_pending_run, __pyx_t_6, Py_EQ)); if (unlikely((__pyx_t_15 < 0))) __PYX_ERR(0, 169, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  if (__pyx_t_15) {
 
-    /* "workbench/ui/single.pyx":159
+    /* "workbench/ui/single.pyx":170
  *     options = {"": "Sample preview", **saved_runs}
  *     if "pending_run" in st.session_state:
  *         st.session_state.run_history = st.session_state.pop("pending_run")             # <<<<<<<<<<<<<<
  *     run_id = history.selectbox("Experiment history", options, format_func=options.__getitem__, key="run_history")
  *     active = load(run_id) if run_id else st.session_state.preview
 */
-    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 159, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 159, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_12);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_3 = __pyx_t_12;
-    __Pyx_INCREF(__pyx_t_3);
+    __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 170, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+    __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 170, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_18);
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __pyx_t_13 = __pyx_t_18;
+    __Pyx_INCREF(__pyx_t_13);
     __pyx_t_5 = 0;
     {
-      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_mstate_global->__pyx_n_u_pending_run};
-      __pyx_t_9 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_pop, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-      __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-      if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 159, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_9);
+      PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_pending_run};
+      __pyx_t_6 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_pop, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+      __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+      if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 170, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
     }
-    __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 159, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_12);
-    __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 159, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-    if (__Pyx_PyObject_SetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_run_history, __pyx_t_9) < 0) __PYX_ERR(0, 159, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __Pyx_GetModuleGlobalName(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 170, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_18);
+    __pyx_t_13 = __Pyx_PyObject_GetAttrStr(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 170, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
+    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+    if (__Pyx_PyObject_SetAttrStr(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_run_history, __pyx_t_6) < 0) __PYX_ERR(0, 170, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-    /* "workbench/ui/single.pyx":158
+    /* "workbench/ui/single.pyx":169
  * 
  *     options = {"": "Sample preview", **saved_runs}
  *     if "pending_run" in st.session_state:             # <<<<<<<<<<<<<<
@@ -9687,484 +9980,484 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
   }
 
-  /* "workbench/ui/single.pyx":160
+  /* "workbench/ui/single.pyx":171
  *     if "pending_run" in st.session_state:
  *         st.session_state.run_history = st.session_state.pop("pending_run")
  *     run_id = history.selectbox("Experiment history", options, format_func=options.__getitem__, key="run_history")             # <<<<<<<<<<<<<<
  *     active = load(run_id) if run_id else st.session_state.preview
  *     st.subheader(active.name)
 */
-  __pyx_t_9 = __pyx_v_history;
-  __Pyx_INCREF(__pyx_t_9);
-  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_v_options, __pyx_mstate_global->__pyx_n_u_getitem); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 160, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_12);
+  __pyx_t_6 = __pyx_v_history;
+  __Pyx_INCREF(__pyx_t_6);
+  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_v_options, __pyx_mstate_global->__pyx_n_u_getitem); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 171, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_18);
   __pyx_t_5 = 0;
   {
-    PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 2 : 0)] = {__pyx_t_9, __pyx_mstate_global->__pyx_kp_u_Experiment_history, __pyx_v_options};
-    __pyx_t_1 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 160, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_format_func, __pyx_t_12, __pyx_t_1, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 160, __pyx_L1_error)
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_mstate_global->__pyx_n_u_run_history, __pyx_t_1, __pyx_callargs+3, 1) < 0) __PYX_ERR(0, 160, __pyx_L1_error)
-    __pyx_t_3 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_selectbox, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_1);
-    __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 160, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
+    PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 2 : 0)] = {__pyx_t_6, __pyx_mstate_global->__pyx_kp_u_Experiment_history, __pyx_v_options};
+    __pyx_t_4 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 171, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_format_func, __pyx_t_18, __pyx_t_4, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 171, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_mstate_global->__pyx_n_u_run_history, __pyx_t_4, __pyx_callargs+3, 1) < 0) __PYX_ERR(0, 171, __pyx_L1_error)
+    __pyx_t_13 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_selectbox, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_4);
+    __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 171, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
   }
-  __pyx_v_run_id = __pyx_t_3;
-  __pyx_t_3 = 0;
+  __pyx_v_run_id = __pyx_t_13;
+  __pyx_t_13 = 0;
 
-  /* "workbench/ui/single.pyx":161
+  /* "workbench/ui/single.pyx":172
  *         st.session_state.run_history = st.session_state.pop("pending_run")
  *     run_id = history.selectbox("Experiment history", options, format_func=options.__getitem__, key="run_history")
  *     active = load(run_id) if run_id else st.session_state.preview             # <<<<<<<<<<<<<<
  *     st.subheader(active.name)
  *     date_start: date = active.bars["date"].iloc[0].date()
 */
-  __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_v_run_id); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 161, __pyx_L1_error)
-  if (__pyx_t_8) {
-    __pyx_t_12 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_load); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 161, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
+  __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_v_run_id); if (unlikely((__pyx_t_15 < 0))) __PYX_ERR(0, 172, __pyx_L1_error)
+  if (__pyx_t_15) {
+    __pyx_t_18 = NULL;
+    __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_load); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 172, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
     __pyx_t_5 = 1;
     #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_9))) {
-      __pyx_t_12 = PyMethod_GET_SELF(__pyx_t_9);
-      assert(__pyx_t_12);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
-      __Pyx_INCREF(__pyx_t_12);
+    if (unlikely(PyMethod_Check(__pyx_t_6))) {
+      __pyx_t_18 = PyMethod_GET_SELF(__pyx_t_6);
+      assert(__pyx_t_18);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
+      __Pyx_INCREF(__pyx_t_18);
       __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
       __pyx_t_5 = 0;
     }
     #endif
     {
-      PyObject *__pyx_callargs[2] = {__pyx_t_12, __pyx_v_run_id};
-      __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_9, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-      __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 161, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
+      PyObject *__pyx_callargs[2] = {__pyx_t_18, __pyx_v_run_id};
+      __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 172, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_4);
     }
-    __pyx_t_3 = __pyx_t_1;
-    __pyx_t_1 = 0;
+    __pyx_t_13 = __pyx_t_4;
+    __pyx_t_4 = 0;
   } else {
-    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 161, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 161, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_preview); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 161, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __pyx_t_3 = __pyx_t_1;
-    __pyx_t_1 = 0;
+    __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 172, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+    __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 172, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_preview); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 172, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __pyx_t_13 = __pyx_t_4;
+    __pyx_t_4 = 0;
   }
-  __Pyx_GIVEREF(__pyx_t_3);
-  __pyx_cur_scope->__pyx_v_active = __pyx_t_3;
-  __pyx_t_3 = 0;
+  __Pyx_GIVEREF(__pyx_t_13);
+  __pyx_cur_scope->__pyx_v_active = __pyx_t_13;
+  __pyx_t_13 = 0;
 
-  /* "workbench/ui/single.pyx":162
+  /* "workbench/ui/single.pyx":173
  *     run_id = history.selectbox("Experiment history", options, format_func=options.__getitem__, key="run_history")
  *     active = load(run_id) if run_id else st.session_state.preview
  *     st.subheader(active.name)             # <<<<<<<<<<<<<<
  *     date_start: date = active.bars["date"].iloc[0].date()
  *     date_end: date = active.bars["date"].iloc[-1].date()
 */
-  __pyx_t_1 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 162, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_subheader); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 162, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_12);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 162, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
+  __pyx_t_4 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 173, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_subheader); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 173, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_18);
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 173, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
   __pyx_t_5 = 1;
   #if CYTHON_UNPACK_METHODS
-  if (unlikely(PyMethod_Check(__pyx_t_12))) {
-    __pyx_t_1 = PyMethod_GET_SELF(__pyx_t_12);
-    assert(__pyx_t_1);
-    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_12);
-    __Pyx_INCREF(__pyx_t_1);
+  if (unlikely(PyMethod_Check(__pyx_t_18))) {
+    __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_18);
+    assert(__pyx_t_4);
+    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_18);
+    __Pyx_INCREF(__pyx_t_4);
     __Pyx_INCREF(__pyx__function);
-    __Pyx_DECREF_SET(__pyx_t_12, __pyx__function);
+    __Pyx_DECREF_SET(__pyx_t_18, __pyx__function);
     __pyx_t_5 = 0;
   }
   #endif
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_t_9};
-    __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_12, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 162, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_t_6};
+    __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_18, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+    if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 173, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
   }
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-  /* "workbench/ui/single.pyx":163
+  /* "workbench/ui/single.pyx":174
  *     active = load(run_id) if run_id else st.session_state.preview
  *     st.subheader(active.name)
  *     date_start: date = active.bars["date"].iloc[0].date()             # <<<<<<<<<<<<<<
  *     date_end: date = active.bars["date"].iloc[-1].date()
  *     st.caption(f"{active.symbol}  {date_start:%d %b %Y}  {date_end:%d %b %Y}  "
 */
-  __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 163, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __pyx_t_1 = __Pyx_PyObject_Dict_GetItem(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 163, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 163, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_9, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 1, 1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 163, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __pyx_t_12 = __pyx_t_1;
-  __Pyx_INCREF(__pyx_t_12);
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 174, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __pyx_t_4 = __Pyx_PyObject_Dict_GetItem(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 174, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 174, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  __pyx_t_4 = __Pyx_GetItemInt(__pyx_t_6, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 1, 1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 174, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  __pyx_t_18 = __pyx_t_4;
+  __Pyx_INCREF(__pyx_t_18);
   __pyx_t_5 = 0;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_12, NULL};
-    __pyx_t_3 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_date, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 163, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
+    PyObject *__pyx_callargs[2] = {__pyx_t_18, NULL};
+    __pyx_t_13 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_date, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 174, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
   }
-  __pyx_v_date_start = __pyx_t_3;
-  __pyx_t_3 = 0;
+  __pyx_v_date_start = __pyx_t_13;
+  __pyx_t_13 = 0;
 
-  /* "workbench/ui/single.pyx":164
+  /* "workbench/ui/single.pyx":175
  *     st.subheader(active.name)
  *     date_start: date = active.bars["date"].iloc[0].date()
  *     date_end: date = active.bars["date"].iloc[-1].date()             # <<<<<<<<<<<<<<
  *     st.caption(f"{active.symbol}  {date_start:%d %b %Y}  {date_end:%d %b %Y}  "
  *                f"{active.source}  {'Saved experiment' if run_id else 'Synthetic preview'}")
 */
-  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 164, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_12);
-  __pyx_t_9 = __Pyx_PyObject_Dict_GetItem(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 164, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 164, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_12);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __pyx_t_9 = __Pyx_GetItemInt(__pyx_t_12, -1L, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, 1); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 164, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-  __pyx_t_1 = __pyx_t_9;
-  __Pyx_INCREF(__pyx_t_1);
+  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 175, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_18);
+  __pyx_t_6 = __Pyx_PyObject_Dict_GetItem(__pyx_t_18, __pyx_mstate_global->__pyx_n_u_date); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 175, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_iloc); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 175, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_18);
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_18, -1L, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, 1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 175, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_6);
+  __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+  __pyx_t_4 = __pyx_t_6;
+  __Pyx_INCREF(__pyx_t_4);
   __pyx_t_5 = 0;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_1, NULL};
-    __pyx_t_3 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_date, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 164, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
+    __pyx_t_13 = __Pyx_PyObject_FastCallMethod(__pyx_mstate_global->__pyx_n_u_date, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 175, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
   }
-  __pyx_v_date_end = __pyx_t_3;
-  __pyx_t_3 = 0;
+  __pyx_v_date_end = __pyx_t_13;
+  __pyx_t_13 = 0;
 
-  /* "workbench/ui/single.pyx":165
+  /* "workbench/ui/single.pyx":176
  *     date_start: date = active.bars["date"].iloc[0].date()
  *     date_end: date = active.bars["date"].iloc[-1].date()
  *     st.caption(f"{active.symbol}  {date_start:%d %b %Y}  {date_end:%d %b %Y}  "             # <<<<<<<<<<<<<<
  *                f"{active.source}  {'Saved experiment' if run_id else 'Synthetic preview'}")
  * 
 */
-  __pyx_t_9 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 165, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 165, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_12);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_symbol); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 165, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_4 = __Pyx_PyObject_FormatSimple(__pyx_t_1, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 165, __pyx_L1_error)
+  __pyx_t_6 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 176, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyObject_Format(__pyx_v_date_start, __pyx_mstate_global->__pyx_kp_u_d_b_Y); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 165, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_10 = __Pyx_PyObject_Format(__pyx_v_date_end, __pyx_mstate_global->__pyx_kp_u_d_b_Y); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 165, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
+  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_caption); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 176, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_18);
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_symbol); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 176, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __pyx_t_2 = __Pyx_PyObject_FormatSimple(__pyx_t_4, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 176, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  __pyx_t_4 = __Pyx_PyObject_Format(__pyx_v_date_start, __pyx_mstate_global->__pyx_kp_u_d_b_Y); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 176, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __pyx_t_3 = __Pyx_PyObject_Format(__pyx_v_date_end, __pyx_mstate_global->__pyx_kp_u_d_b_Y); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 176, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
 
-  /* "workbench/ui/single.pyx":166
+  /* "workbench/ui/single.pyx":177
  *     date_end: date = active.bars["date"].iloc[-1].date()
  *     st.caption(f"{active.symbol}  {date_start:%d %b %Y}  {date_end:%d %b %Y}  "
  *                f"{active.source}  {'Saved experiment' if run_id else 'Synthetic preview'}")             # <<<<<<<<<<<<<<
  * 
  *     if run_id:
 */
-  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_source); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 166, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_15 = __Pyx_PyObject_FormatSimple(__pyx_t_2, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 166, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_15);
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_v_run_id); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 166, __pyx_L1_error)
-  if (__pyx_t_8) {
+  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_source); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 177, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __pyx_t_21 = __Pyx_PyObject_FormatSimple(__pyx_t_12, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 177, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_21);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_v_run_id); if (unlikely((__pyx_t_15 < 0))) __PYX_ERR(0, 177, __pyx_L1_error)
+  if (__pyx_t_15) {
     __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Saved_experiment);
-    __pyx_t_2 = __pyx_mstate_global->__pyx_kp_u_Saved_experiment;
+    __pyx_t_12 = __pyx_mstate_global->__pyx_kp_u_Saved_experiment;
   } else {
     __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Synthetic_preview);
-    __pyx_t_2 = __pyx_mstate_global->__pyx_kp_u_Synthetic_preview;
+    __pyx_t_12 = __pyx_mstate_global->__pyx_kp_u_Synthetic_preview;
   }
-  __pyx_t_6 = __Pyx_PyUnicode_Unicode(__pyx_t_2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 166, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_6);
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_36[0] = __pyx_t_4;
+  __pyx_t_1 = __Pyx_PyUnicode_Unicode(__pyx_t_12); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 177, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __pyx_t_36[0] = __pyx_t_2;
   __pyx_t_36[1] = __pyx_mstate_global->__pyx_kp_u__6;
-  __pyx_t_36[2] = __pyx_t_1;
+  __pyx_t_36[2] = __pyx_t_4;
   __pyx_t_36[3] = __pyx_mstate_global->__pyx_kp_u__7;
-  __pyx_t_36[4] = __pyx_t_10;
+  __pyx_t_36[4] = __pyx_t_3;
   __pyx_t_36[5] = __pyx_mstate_global->__pyx_kp_u__6;
-  __pyx_t_36[6] = __pyx_t_15;
+  __pyx_t_36[6] = __pyx_t_21;
   __pyx_t_36[7] = __pyx_mstate_global->__pyx_kp_u__6;
-  __pyx_t_36[8] = __pyx_t_6;
+  __pyx_t_36[8] = __pyx_t_1;
 
-  /* "workbench/ui/single.pyx":165
+  /* "workbench/ui/single.pyx":176
  *     date_start: date = active.bars["date"].iloc[0].date()
  *     date_end: date = active.bars["date"].iloc[-1].date()
  *     st.caption(f"{active.symbol}  {date_start:%d %b %Y}  {date_end:%d %b %Y}  "             # <<<<<<<<<<<<<<
  *                f"{active.source}  {'Saved experiment' if run_id else 'Synthetic preview'}")
  * 
 */
-  __pyx_t_2 = __Pyx_PyUnicode_Join(__pyx_t_36, 9, __Pyx_PyUnicode_GET_LENGTH(__pyx_t_4) + 3 * 4 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_1) + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_10) + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_15) + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_6), 65535 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_4) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_1) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_10) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_15) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_6));
-  if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 165, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_12 = __Pyx_PyUnicode_Join(__pyx_t_36, 9, __Pyx_PyUnicode_GET_LENGTH(__pyx_t_2) + 3 * 4 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_4) + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_3) + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_21) + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_1), 65535 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_2) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_4) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_3) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_21) | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_1));
+  if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 176, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-  __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __pyx_t_5 = 1;
   #if CYTHON_UNPACK_METHODS
-  if (unlikely(PyMethod_Check(__pyx_t_12))) {
-    __pyx_t_9 = PyMethod_GET_SELF(__pyx_t_12);
-    assert(__pyx_t_9);
-    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_12);
-    __Pyx_INCREF(__pyx_t_9);
+  if (unlikely(PyMethod_Check(__pyx_t_18))) {
+    __pyx_t_6 = PyMethod_GET_SELF(__pyx_t_18);
+    assert(__pyx_t_6);
+    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_18);
+    __Pyx_INCREF(__pyx_t_6);
     __Pyx_INCREF(__pyx__function);
-    __Pyx_DECREF_SET(__pyx_t_12, __pyx__function);
+    __Pyx_DECREF_SET(__pyx_t_18, __pyx__function);
     __pyx_t_5 = 0;
   }
   #endif
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_9, __pyx_t_2};
-    __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_12, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    PyObject *__pyx_callargs[2] = {__pyx_t_6, __pyx_t_12};
+    __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_18, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 165, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
+    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+    if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 176, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_13);
   }
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-  /* "workbench/ui/single.pyx":168
+  /* "workbench/ui/single.pyx":179
  *                f"{active.source}  {'Saved experiment' if run_id else 'Synthetic preview'}")
  * 
  *     if run_id:             # <<<<<<<<<<<<<<
  *         download, rerun, _ = st.columns([1, 1, 3])
  *         download.download_button("Export experiment", lambda: export(active), file_name=f"backtest-{active.id[:8]}.zip",
 */
-  __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_v_run_id); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 168, __pyx_L1_error)
-  if (__pyx_t_8) {
+  __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_v_run_id); if (unlikely((__pyx_t_15 < 0))) __PYX_ERR(0, 179, __pyx_L1_error)
+  if (__pyx_t_15) {
 
-    /* "workbench/ui/single.pyx":169
+    /* "workbench/ui/single.pyx":180
  * 
  *     if run_id:
  *         download, rerun, _ = st.columns([1, 1, 3])             # <<<<<<<<<<<<<<
  *         download.download_button("Export experiment", lambda: export(active), file_name=f"backtest-{active.id[:8]}.zip",
  *                                  mime="application/zip", on_click="ignore")
 */
-    __pyx_t_12 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 169, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 169, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __pyx_t_2 = PyList_New(3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 169, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
+    __pyx_t_18 = NULL;
+    __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 180, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_12);
+    __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_columns); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 180, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+    __pyx_t_12 = PyList_New(3); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 180, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_12);
     __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
     __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 0, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 169, __pyx_L1_error);
+    if (__Pyx_PyList_SET_ITEM(__pyx_t_12, 0, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 180, __pyx_L1_error);
     __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
     __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 169, __pyx_L1_error);
+    if (__Pyx_PyList_SET_ITEM(__pyx_t_12, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 180, __pyx_L1_error);
     __Pyx_INCREF(__pyx_mstate_global->__pyx_int_3);
     __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_3);
-    if (__Pyx_PyList_SET_ITEM(__pyx_t_2, 2, __pyx_mstate_global->__pyx_int_3) != (0)) __PYX_ERR(0, 169, __pyx_L1_error);
+    if (__Pyx_PyList_SET_ITEM(__pyx_t_12, 2, __pyx_mstate_global->__pyx_int_3) != (0)) __PYX_ERR(0, 180, __pyx_L1_error);
     __pyx_t_5 = 1;
     #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_9))) {
-      __pyx_t_12 = PyMethod_GET_SELF(__pyx_t_9);
-      assert(__pyx_t_12);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
-      __Pyx_INCREF(__pyx_t_12);
+    if (unlikely(PyMethod_Check(__pyx_t_6))) {
+      __pyx_t_18 = PyMethod_GET_SELF(__pyx_t_6);
+      assert(__pyx_t_18);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
+      __Pyx_INCREF(__pyx_t_18);
       __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
       __pyx_t_5 = 0;
     }
     #endif
     {
-      PyObject *__pyx_callargs[2] = {__pyx_t_12, __pyx_t_2};
-      __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_9, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 169, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_3);
+      PyObject *__pyx_callargs[2] = {__pyx_t_18, __pyx_t_12};
+      __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
+      __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+      if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 180, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_13);
     }
-    if ((likely(PyTuple_CheckExact(__pyx_t_3))) || (PyList_CheckExact(__pyx_t_3))) {
-      PyObject* sequence = __pyx_t_3;
+    if ((likely(PyTuple_CheckExact(__pyx_t_13))) || (PyList_CheckExact(__pyx_t_13))) {
+      PyObject* sequence = __pyx_t_13;
       Py_ssize_t size = __Pyx_PySequence_SIZE(sequence);
       if (unlikely(size != 3)) {
         if (size > 3) __Pyx_RaiseTooManyValuesError(3);
         else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-        __PYX_ERR(0, 169, __pyx_L1_error)
+        __PYX_ERR(0, 180, __pyx_L1_error)
       }
       #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
       if (likely(PyTuple_CheckExact(sequence))) {
-        __pyx_t_9 = PyTuple_GET_ITEM(sequence, 0);
-        __Pyx_INCREF(__pyx_t_9);
-        __pyx_t_2 = PyTuple_GET_ITEM(sequence, 1);
-        __Pyx_INCREF(__pyx_t_2);
-        __pyx_t_12 = PyTuple_GET_ITEM(sequence, 2);
+        __pyx_t_6 = PyTuple_GET_ITEM(sequence, 0);
+        __Pyx_INCREF(__pyx_t_6);
+        __pyx_t_12 = PyTuple_GET_ITEM(sequence, 1);
         __Pyx_INCREF(__pyx_t_12);
+        __pyx_t_18 = PyTuple_GET_ITEM(sequence, 2);
+        __Pyx_INCREF(__pyx_t_18);
       } else {
-        __pyx_t_9 = __Pyx_PyList_GetItemRef(sequence, 0);
-        if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 169, __pyx_L1_error)
-        __Pyx_XGOTREF(__pyx_t_9);
-        __pyx_t_2 = __Pyx_PyList_GetItemRef(sequence, 1);
-        if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 169, __pyx_L1_error)
-        __Pyx_XGOTREF(__pyx_t_2);
-        __pyx_t_12 = __Pyx_PyList_GetItemRef(sequence, 2);
-        if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 169, __pyx_L1_error)
+        __pyx_t_6 = __Pyx_PyList_GetItemRef(sequence, 0);
+        if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 180, __pyx_L1_error)
+        __Pyx_XGOTREF(__pyx_t_6);
+        __pyx_t_12 = __Pyx_PyList_GetItemRef(sequence, 1);
+        if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 180, __pyx_L1_error)
         __Pyx_XGOTREF(__pyx_t_12);
+        __pyx_t_18 = __Pyx_PyList_GetItemRef(sequence, 2);
+        if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 180, __pyx_L1_error)
+        __Pyx_XGOTREF(__pyx_t_18);
       }
       #else
-      __pyx_t_9 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 169, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_9);
-      __pyx_t_2 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 169, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_2);
-      __pyx_t_12 = __Pyx_PySequence_ITEM(sequence, 2); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 169, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_PySequence_ITEM(sequence, 0); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 180, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      __pyx_t_12 = __Pyx_PySequence_ITEM(sequence, 1); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 180, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_12);
+      __pyx_t_18 = __Pyx_PySequence_ITEM(sequence, 2); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 180, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_18);
       #endif
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+      __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
     } else {
       Py_ssize_t index = -1;
-      __pyx_t_6 = PyObject_GetIter(__pyx_t_3); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 169, __pyx_L1_error)
+      __pyx_t_1 = PyObject_GetIter(__pyx_t_13); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 180, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_1);
+      __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+      __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_1);
+      index = 0; __pyx_t_6 = __pyx_t_7(__pyx_t_1); if (unlikely(!__pyx_t_6)) goto __pyx_L81_unpacking_failed;
       __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-      __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_6);
-      index = 0; __pyx_t_9 = __pyx_t_7(__pyx_t_6); if (unlikely(!__pyx_t_9)) goto __pyx_L79_unpacking_failed;
-      __Pyx_GOTREF(__pyx_t_9);
-      index = 1; __pyx_t_2 = __pyx_t_7(__pyx_t_6); if (unlikely(!__pyx_t_2)) goto __pyx_L79_unpacking_failed;
-      __Pyx_GOTREF(__pyx_t_2);
-      index = 2; __pyx_t_12 = __pyx_t_7(__pyx_t_6); if (unlikely(!__pyx_t_12)) goto __pyx_L79_unpacking_failed;
+      index = 1; __pyx_t_12 = __pyx_t_7(__pyx_t_1); if (unlikely(!__pyx_t_12)) goto __pyx_L81_unpacking_failed;
       __Pyx_GOTREF(__pyx_t_12);
-      if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_6), 3) < 0) __PYX_ERR(0, 169, __pyx_L1_error)
+      index = 2; __pyx_t_18 = __pyx_t_7(__pyx_t_1); if (unlikely(!__pyx_t_18)) goto __pyx_L81_unpacking_failed;
+      __Pyx_GOTREF(__pyx_t_18);
+      if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_1), 3) < 0) __PYX_ERR(0, 180, __pyx_L1_error)
       __pyx_t_7 = NULL;
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      goto __pyx_L80_unpacking_done;
-      __pyx_L79_unpacking_failed:;
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+      goto __pyx_L82_unpacking_done;
+      __pyx_L81_unpacking_failed:;
+      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
       __pyx_t_7 = NULL;
       if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-      __PYX_ERR(0, 169, __pyx_L1_error)
-      __pyx_L80_unpacking_done:;
+      __PYX_ERR(0, 180, __pyx_L1_error)
+      __pyx_L82_unpacking_done:;
     }
-    __pyx_v_download = __pyx_t_9;
-    __pyx_t_9 = 0;
-    __pyx_v_rerun = __pyx_t_2;
-    __pyx_t_2 = 0;
-    __Pyx_DECREF_SET(__pyx_v__, __pyx_t_12);
+    __pyx_v_download = __pyx_t_6;
+    __pyx_t_6 = 0;
+    __pyx_v_rerun = __pyx_t_12;
     __pyx_t_12 = 0;
+    __Pyx_DECREF_SET(__pyx_v__, __pyx_t_18);
+    __pyx_t_18 = 0;
 
-    /* "workbench/ui/single.pyx":170
+    /* "workbench/ui/single.pyx":181
  *     if run_id:
  *         download, rerun, _ = st.columns([1, 1, 3])
  *         download.download_button("Export experiment", lambda: export(active), file_name=f"backtest-{active.id[:8]}.zip",             # <<<<<<<<<<<<<<
  *                                  mime="application/zip", on_click="ignore")
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):
 */
-    __pyx_t_12 = __pyx_v_download;
-    __Pyx_INCREF(__pyx_t_12);
-    __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_16single_workbench_lambda, 0, __pyx_mstate_global->__pyx_n_u_single_workbench_locals_lambda, ((PyObject*)__pyx_cur_scope), __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 170, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 170, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    __pyx_t_6 = __Pyx_PyObject_GetSlice(__pyx_t_9, 0, 8, NULL, NULL, &__pyx_mstate_global->__pyx_slice[2], 0, 1, 1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 170, __pyx_L1_error)
+    __pyx_t_18 = __pyx_v_download;
+    __Pyx_INCREF(__pyx_t_18);
+    __pyx_t_12 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_16single_workbench_lambda, 0, __pyx_mstate_global->__pyx_n_u_single_workbench_locals_lambda, ((PyObject*)__pyx_cur_scope), __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 181, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_12);
+    __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 181, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __pyx_t_9 = __Pyx_PyObject_FormatSimple(__pyx_t_6, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 170, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
+    __pyx_t_1 = __Pyx_PyObject_GetSlice(__pyx_t_6, 0, 8, NULL, NULL, &__pyx_mstate_global->__pyx_slice[2], 0, 1, 1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 181, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_37[0] = __pyx_mstate_global->__pyx_kp_u_backtest;
-    __pyx_t_37[1] = __pyx_t_9;
-    __pyx_t_37[2] = __pyx_mstate_global->__pyx_kp_u_zip_2;
-    __pyx_t_6 = __Pyx_PyUnicode_Join(__pyx_t_37, 3, 9 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_9) + 4, 127 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_9));
-    if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 170, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyObject_FormatSimple(__pyx_t_1, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 181, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __pyx_t_37[0] = __pyx_mstate_global->__pyx_kp_u_backtest;
+    __pyx_t_37[1] = __pyx_t_6;
+    __pyx_t_37[2] = __pyx_mstate_global->__pyx_kp_u_zip_2;
+    __pyx_t_1 = __Pyx_PyUnicode_Join(__pyx_t_37, 3, 9 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_6) + 4, 127 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_6));
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 181, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __pyx_t_5 = 0;
     {
-      PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_12, __pyx_mstate_global->__pyx_kp_u_Export_experiment, __pyx_t_2};
-      __pyx_t_9 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 170, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_9);
-      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_file_name, __pyx_t_6, __pyx_t_9, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 170, __pyx_L1_error)
-      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_mime, __pyx_mstate_global->__pyx_kp_u_application_zip, __pyx_t_9, __pyx_callargs+3, 1) < 0) __PYX_ERR(0, 170, __pyx_L1_error)
-      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_on_click, __pyx_mstate_global->__pyx_n_u_ignore, __pyx_t_9, __pyx_callargs+3, 2) < 0) __PYX_ERR(0, 170, __pyx_L1_error)
-      __pyx_t_3 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_download_button, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_9);
-      __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+      PyObject *__pyx_callargs[3 + ((CYTHON_VECTORCALL) ? 3 : 0)] = {__pyx_t_18, __pyx_mstate_global->__pyx_kp_u_Export_experiment, __pyx_t_12};
+      __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(3); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 181, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_6);
+      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_file_name, __pyx_t_1, __pyx_t_6, __pyx_callargs+3, 0) < 0) __PYX_ERR(0, 181, __pyx_L1_error)
+      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_mime, __pyx_mstate_global->__pyx_kp_u_application_zip, __pyx_t_6, __pyx_callargs+3, 1) < 0) __PYX_ERR(0, 181, __pyx_L1_error)
+      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_on_click, __pyx_mstate_global->__pyx_n_u_ignore, __pyx_t_6, __pyx_callargs+3, 2) < 0) __PYX_ERR(0, 181, __pyx_L1_error)
+      __pyx_t_13 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_download_button, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_6);
+      __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
+      __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 170, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_3);
+      if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 181, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_13);
     }
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-    /* "workbench/ui/single.pyx":172
+    /* "workbench/ui/single.pyx":183
  *         download.download_button("Export experiment", lambda: export(active), file_name=f"backtest-{active.id[:8]}.zip",
  *                                  mime="application/zip", on_click="ignore")
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):             # <<<<<<<<<<<<<<
  *             try:
  *                 with st.spinner("Rerunning saved experiment"):
 */
-    __pyx_t_9 = __pyx_v_rerun;
-    __Pyx_INCREF(__pyx_t_9);
-    __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_ENGINE_VERSION); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 172, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_2 = __Pyx_PyObject_FormatSimple(__pyx_t_6, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 172, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __pyx_t_6 = __pyx_v_rerun;
+    __Pyx_INCREF(__pyx_t_6);
+    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_ENGINE_VERSION); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 183, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
+    __pyx_t_12 = __Pyx_PyObject_FormatSimple(__pyx_t_1, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 183, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_12);
+    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
     __pyx_t_37[0] = __pyx_mstate_global->__pyx_kp_u_Run_the_saved_code_and_bars_with;
-    __pyx_t_37[1] = __pyx_t_2;
+    __pyx_t_37[1] = __pyx_t_12;
     __pyx_t_37[2] = __pyx_mstate_global->__pyx_kp_u__4;
-    __pyx_t_6 = __Pyx_PyUnicode_Join(__pyx_t_37, 3, 40 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_2) + 1, 127 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_2));
-    if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 172, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __pyx_t_1 = __Pyx_PyUnicode_Join(__pyx_t_37, 3, 40 + __Pyx_PyUnicode_GET_LENGTH(__pyx_t_12) + 1, 127 | __Pyx_PyUnicode_MAX_CHAR_VALUE(__pyx_t_12));
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 183, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
     __pyx_t_5 = 0;
     {
-      PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_9, __pyx_mstate_global->__pyx_kp_u_Rerun_snapshot};
-      __pyx_t_2 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 172, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_2);
-      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_help, __pyx_t_6, __pyx_t_2, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 172, __pyx_L1_error)
-      __pyx_t_3 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_button, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_2);
-      __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 172, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_3);
+      PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_6, __pyx_mstate_global->__pyx_kp_u_Rerun_snapshot};
+      __pyx_t_12 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 183, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_12);
+      if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_help, __pyx_t_1, __pyx_t_12, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 183, __pyx_L1_error)
+      __pyx_t_13 = __Pyx_Object_VectorcallMethod_CallFromBuilder(__pyx_mstate_global->__pyx_n_u_button, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_12);
+      __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+      __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+      if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 183, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_13);
     }
-    __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_3); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 172, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (__pyx_t_8) {
+    __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_13); if (unlikely((__pyx_t_15 < 0))) __PYX_ERR(0, 183, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+    if (__pyx_t_15) {
 
-      /* "workbench/ui/single.pyx":173
+      /* "workbench/ui/single.pyx":184
  *                                  mime="application/zip", on_click="ignore")
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):
  *             try:             # <<<<<<<<<<<<<<
@@ -10174,13 +10467,13 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
       {
         __Pyx_PyThreadState_declare
         __Pyx_PyThreadState_assign
-        __Pyx_ExceptionSave(&__pyx_t_25, &__pyx_t_26, &__pyx_t_23);
-        __Pyx_XGOTREF(__pyx_t_25);
-        __Pyx_XGOTREF(__pyx_t_26);
-        __Pyx_XGOTREF(__pyx_t_23);
+        __Pyx_ExceptionSave(&__pyx_t_10, &__pyx_t_11, &__pyx_t_8);
+        __Pyx_XGOTREF(__pyx_t_10);
+        __Pyx_XGOTREF(__pyx_t_11);
+        __Pyx_XGOTREF(__pyx_t_8);
         /*try:*/ {
 
-          /* "workbench/ui/single.pyx":174
+          /* "workbench/ui/single.pyx":185
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):
  *             try:
  *                 with st.spinner("Rerunning saved experiment"):             # <<<<<<<<<<<<<<
@@ -10188,59 +10481,59 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  *                     repeated = make_run(active.name, snapshot, active.bars, active.code, active.params,
 */
           /*with:*/ {
-            __pyx_t_2 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 174, __pyx_L82_error)
+            __pyx_t_12 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 185, __pyx_L84_error)
+            __Pyx_GOTREF(__pyx_t_1);
+            __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_spinner); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 185, __pyx_L84_error)
             __Pyx_GOTREF(__pyx_t_6);
-            __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_spinner); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 174, __pyx_L82_error)
-            __Pyx_GOTREF(__pyx_t_9);
-            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
             __pyx_t_5 = 1;
             #if CYTHON_UNPACK_METHODS
-            if (unlikely(PyMethod_Check(__pyx_t_9))) {
-              __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_9);
-              assert(__pyx_t_2);
-              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
-              __Pyx_INCREF(__pyx_t_2);
-              __Pyx_INCREF(__pyx__function);
-              __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
-              __pyx_t_5 = 0;
-            }
-            #endif
-            {
-              PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_mstate_global->__pyx_kp_u_Rerunning_saved_experiment};
-              __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_9, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-              __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-              if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 174, __pyx_L82_error)
-              __Pyx_GOTREF(__pyx_t_3);
-            }
-            __pyx_t_35 = __Pyx_PyObject_LookupSpecial(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_35)) __PYX_ERR(0, 174, __pyx_L82_error)
-            __Pyx_GOTREF(__pyx_t_35);
-            __pyx_t_2 = NULL;
-            __pyx_t_6 = __Pyx_PyObject_LookupSpecial(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 174, __pyx_L88_error)
-            __Pyx_GOTREF(__pyx_t_6);
-            __pyx_t_5 = 1;
-            #if CYTHON_UNPACK_METHODS
-            if (likely(PyMethod_Check(__pyx_t_6))) {
-              __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_6);
-              assert(__pyx_t_2);
+            if (unlikely(PyMethod_Check(__pyx_t_6))) {
+              __pyx_t_12 = PyMethod_GET_SELF(__pyx_t_6);
+              assert(__pyx_t_12);
               PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
-              __Pyx_INCREF(__pyx_t_2);
+              __Pyx_INCREF(__pyx_t_12);
               __Pyx_INCREF(__pyx__function);
               __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
               __pyx_t_5 = 0;
             }
             #endif
             {
-              PyObject *__pyx_callargs[2] = {__pyx_t_2, NULL};
-              __pyx_t_9 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+              PyObject *__pyx_callargs[2] = {__pyx_t_12, __pyx_mstate_global->__pyx_kp_u_Rerunning_saved_experiment};
+              __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
               __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-              if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 174, __pyx_L88_error)
-              __Pyx_GOTREF(__pyx_t_9);
+              if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 185, __pyx_L84_error)
+              __Pyx_GOTREF(__pyx_t_13);
             }
-            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+            __pyx_t_35 = __Pyx_PyObject_LookupSpecial(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_35)) __PYX_ERR(0, 185, __pyx_L84_error)
+            __Pyx_GOTREF(__pyx_t_35);
+            __pyx_t_12 = NULL;
+            __pyx_t_1 = __Pyx_PyObject_LookupSpecial(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 185, __pyx_L90_error)
+            __Pyx_GOTREF(__pyx_t_1);
+            __pyx_t_5 = 1;
+            #if CYTHON_UNPACK_METHODS
+            if (likely(PyMethod_Check(__pyx_t_1))) {
+              __pyx_t_12 = PyMethod_GET_SELF(__pyx_t_1);
+              assert(__pyx_t_12);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_1);
+              __Pyx_INCREF(__pyx_t_12);
+              __Pyx_INCREF(__pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_1, __pyx__function);
+              __pyx_t_5 = 0;
+            }
+            #endif
+            {
+              PyObject *__pyx_callargs[2] = {__pyx_t_12, NULL};
+              __pyx_t_6 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+              __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+              if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 185, __pyx_L90_error)
+              __Pyx_GOTREF(__pyx_t_6);
+            }
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
             /*try:*/ {
               {
                 __Pyx_PyThreadState_declare
@@ -10251,144 +10544,144 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
                 __Pyx_XGOTREF(__pyx_t_29);
                 /*try:*/ {
 
-                  /* "workbench/ui/single.pyx":175
+                  /* "workbench/ui/single.pyx":186
  *             try:
  *                 with st.spinner("Rerunning saved experiment"):
  *                     snapshot = Dataset(active.bars, active.source, active.data_hash)             # <<<<<<<<<<<<<<
  *                     repeated = make_run(active.name, snapshot, active.bars, active.code, active.params,
  *                                         active.settings, selection=active.selection)
 */
-                  __pyx_t_9 = NULL;
-                  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_Dataset); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 175, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_6);
-                  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 175, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_2);
-                  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_source); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 175, __pyx_L92_error)
+                  __pyx_t_6 = NULL;
+                  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_Dataset); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 186, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_1);
+                  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 186, __pyx_L94_error)
                   __Pyx_GOTREF(__pyx_t_12);
-                  __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_data_hash); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 175, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_15);
+                  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_source); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 186, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_18);
+                  __pyx_t_21 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_data_hash); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 186, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_21);
                   __pyx_t_5 = 1;
                   #if CYTHON_UNPACK_METHODS
-                  if (unlikely(PyMethod_Check(__pyx_t_6))) {
-                    __pyx_t_9 = PyMethod_GET_SELF(__pyx_t_6);
-                    assert(__pyx_t_9);
-                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
-                    __Pyx_INCREF(__pyx_t_9);
+                  if (unlikely(PyMethod_Check(__pyx_t_1))) {
+                    __pyx_t_6 = PyMethod_GET_SELF(__pyx_t_1);
+                    assert(__pyx_t_6);
+                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_1);
+                    __Pyx_INCREF(__pyx_t_6);
                     __Pyx_INCREF(__pyx__function);
-                    __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
+                    __Pyx_DECREF_SET(__pyx_t_1, __pyx__function);
                     __pyx_t_5 = 0;
                   }
                   #endif
                   {
-                    PyObject *__pyx_callargs[4] = {__pyx_t_9, __pyx_t_2, __pyx_t_12, __pyx_t_15};
-                    __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (4-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-                    __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-                    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+                    PyObject *__pyx_callargs[4] = {__pyx_t_6, __pyx_t_12, __pyx_t_18, __pyx_t_21};
+                    __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+__pyx_t_5, (4-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                    __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
                     __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-                    __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-                    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-                    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 175, __pyx_L92_error)
-                    __Pyx_GOTREF(__pyx_t_3);
+                    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
+                    __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+                    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+                    if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 186, __pyx_L94_error)
+                    __Pyx_GOTREF(__pyx_t_13);
                   }
-                  __pyx_v_snapshot = __pyx_t_3;
-                  __pyx_t_3 = 0;
+                  __pyx_v_snapshot = __pyx_t_13;
+                  __pyx_t_13 = 0;
 
-                  /* "workbench/ui/single.pyx":176
+                  /* "workbench/ui/single.pyx":187
  *                 with st.spinner("Rerunning saved experiment"):
  *                     snapshot = Dataset(active.bars, active.source, active.data_hash)
  *                     repeated = make_run(active.name, snapshot, active.bars, active.code, active.params,             # <<<<<<<<<<<<<<
  *                                         active.settings, selection=active.selection)
  *                     save(repeated)
 */
-                  __pyx_t_6 = NULL;
-                  __Pyx_GetModuleGlobalName(__pyx_t_15, __pyx_mstate_global->__pyx_n_u_make_run); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 176, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_15);
-                  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 176, __pyx_L92_error)
+                  __pyx_t_1 = NULL;
+                  __Pyx_GetModuleGlobalName(__pyx_t_21, __pyx_mstate_global->__pyx_n_u_make_run); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 187, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_21);
+                  __pyx_t_18 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_name); if (unlikely(!__pyx_t_18)) __PYX_ERR(0, 187, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_18);
+                  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 187, __pyx_L94_error)
                   __Pyx_GOTREF(__pyx_t_12);
-                  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_bars); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 176, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_2);
-                  __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_code); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 176, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_9);
-                  __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_params); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 176, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_10);
+                  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_code); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 187, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_6);
+                  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_params); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 187, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_3);
 
-                  /* "workbench/ui/single.pyx":177
+                  /* "workbench/ui/single.pyx":188
  *                     snapshot = Dataset(active.bars, active.source, active.data_hash)
  *                     repeated = make_run(active.name, snapshot, active.bars, active.code, active.params,
  *                                         active.settings, selection=active.selection)             # <<<<<<<<<<<<<<
  *                     save(repeated)
  *                 st.session_state.pending_run = repeated.id
 */
-                  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_settings); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 177, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_1);
-                  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_selection); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 177, __pyx_L92_error)
+                  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_settings); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 188, __pyx_L94_error)
                   __Pyx_GOTREF(__pyx_t_4);
+                  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_cur_scope->__pyx_v_active, __pyx_mstate_global->__pyx_n_u_selection); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 188, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_2);
                   __pyx_t_5 = 1;
                   #if CYTHON_UNPACK_METHODS
-                  if (unlikely(PyMethod_Check(__pyx_t_15))) {
-                    __pyx_t_6 = PyMethod_GET_SELF(__pyx_t_15);
-                    assert(__pyx_t_6);
-                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_15);
-                    __Pyx_INCREF(__pyx_t_6);
+                  if (unlikely(PyMethod_Check(__pyx_t_21))) {
+                    __pyx_t_1 = PyMethod_GET_SELF(__pyx_t_21);
+                    assert(__pyx_t_1);
+                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_21);
+                    __Pyx_INCREF(__pyx_t_1);
                     __Pyx_INCREF(__pyx__function);
-                    __Pyx_DECREF_SET(__pyx_t_15, __pyx__function);
+                    __Pyx_DECREF_SET(__pyx_t_21, __pyx__function);
                     __pyx_t_5 = 0;
                   }
                   #endif
                   {
-                    PyObject *__pyx_callargs[7 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_6, __pyx_t_12, __pyx_v_snapshot, __pyx_t_2, __pyx_t_9, __pyx_t_10, __pyx_t_1};
-                    __pyx_t_16 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 176, __pyx_L92_error)
-                    __Pyx_GOTREF(__pyx_t_16);
-                    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_selection, __pyx_t_4, __pyx_t_16, __pyx_callargs+7, 0) < 0) __PYX_ERR(0, 176, __pyx_L92_error)
-                    __pyx_t_3 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_15, __pyx_callargs+__pyx_t_5, (7-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_16);
-                    __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
+                    PyObject *__pyx_callargs[7 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_1, __pyx_t_18, __pyx_v_snapshot, __pyx_t_12, __pyx_t_6, __pyx_t_3, __pyx_t_4};
+                    __pyx_t_22 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 187, __pyx_L94_error)
+                    __Pyx_GOTREF(__pyx_t_22);
+                    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_selection, __pyx_t_2, __pyx_t_22, __pyx_callargs+7, 0) < 0) __PYX_ERR(0, 187, __pyx_L94_error)
+                    __pyx_t_13 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_21, __pyx_callargs+__pyx_t_5, (7-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_22);
+                    __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+                    __Pyx_DECREF(__pyx_t_18); __pyx_t_18 = 0;
                     __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-                    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-                    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-                    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-                    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+                    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+                    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
                     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-                    __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
-                    __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-                    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 176, __pyx_L92_error)
-                    __Pyx_GOTREF(__pyx_t_3);
+                    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+                    __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
+                    __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+                    if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 187, __pyx_L94_error)
+                    __Pyx_GOTREF(__pyx_t_13);
                   }
-                  __pyx_v_repeated = __pyx_t_3;
-                  __pyx_t_3 = 0;
+                  __pyx_v_repeated = __pyx_t_13;
+                  __pyx_t_13 = 0;
 
-                  /* "workbench/ui/single.pyx":178
+                  /* "workbench/ui/single.pyx":189
  *                     repeated = make_run(active.name, snapshot, active.bars, active.code, active.params,
  *                                         active.settings, selection=active.selection)
  *                     save(repeated)             # <<<<<<<<<<<<<<
  *                 st.session_state.pending_run = repeated.id
  *                 st.rerun()
 */
-                  __pyx_t_15 = NULL;
-                  __Pyx_GetModuleGlobalName(__pyx_t_16, __pyx_mstate_global->__pyx_n_u_save); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 178, __pyx_L92_error)
-                  __Pyx_GOTREF(__pyx_t_16);
+                  __pyx_t_21 = NULL;
+                  __Pyx_GetModuleGlobalName(__pyx_t_22, __pyx_mstate_global->__pyx_n_u_save); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 189, __pyx_L94_error)
+                  __Pyx_GOTREF(__pyx_t_22);
                   __pyx_t_5 = 1;
                   #if CYTHON_UNPACK_METHODS
-                  if (unlikely(PyMethod_Check(__pyx_t_16))) {
-                    __pyx_t_15 = PyMethod_GET_SELF(__pyx_t_16);
-                    assert(__pyx_t_15);
-                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_16);
-                    __Pyx_INCREF(__pyx_t_15);
+                  if (unlikely(PyMethod_Check(__pyx_t_22))) {
+                    __pyx_t_21 = PyMethod_GET_SELF(__pyx_t_22);
+                    assert(__pyx_t_21);
+                    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_22);
+                    __Pyx_INCREF(__pyx_t_21);
                     __Pyx_INCREF(__pyx__function);
-                    __Pyx_DECREF_SET(__pyx_t_16, __pyx__function);
+                    __Pyx_DECREF_SET(__pyx_t_22, __pyx__function);
                     __pyx_t_5 = 0;
                   }
                   #endif
                   {
-                    PyObject *__pyx_callargs[2] = {__pyx_t_15, __pyx_v_repeated};
-                    __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_16, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-                    __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-                    __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
-                    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 178, __pyx_L92_error)
-                    __Pyx_GOTREF(__pyx_t_3);
+                    PyObject *__pyx_callargs[2] = {__pyx_t_21, __pyx_v_repeated};
+                    __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_22, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+                    __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+                    __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
+                    if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 189, __pyx_L94_error)
+                    __Pyx_GOTREF(__pyx_t_13);
                   }
-                  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+                  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-                  /* "workbench/ui/single.pyx":174
+                  /* "workbench/ui/single.pyx":185
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):
  *             try:
  *                 with st.spinner("Rerunning saved experiment"):             # <<<<<<<<<<<<<<
@@ -10399,68 +10692,68 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
                 __Pyx_XDECREF(__pyx_t_31); __pyx_t_31 = 0;
                 __Pyx_XDECREF(__pyx_t_30); __pyx_t_30 = 0;
                 __Pyx_XDECREF(__pyx_t_29); __pyx_t_29 = 0;
-                goto __pyx_L97_try_end;
-                __pyx_L92_error:;
+                goto __pyx_L99_try_end;
+                __pyx_L94_error:;
                 __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-                __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-                __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
                 __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
                 __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-                __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-                __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-                __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
                 __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
                 __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
                 __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
                 __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+                __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
                 __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
                 __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+                __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+                __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+                __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+                __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+                __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
                 __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
                 __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
                 __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-                __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
                 /*except:*/ {
                   __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-                  if (__Pyx_GetException(&__pyx_t_3, &__pyx_t_16, &__pyx_t_15) < 0) __PYX_ERR(0, 174, __pyx_L94_except_error)
-                  __Pyx_XGOTREF(__pyx_t_3);
-                  __Pyx_XGOTREF(__pyx_t_16);
-                  __Pyx_XGOTREF(__pyx_t_15);
-                  __pyx_t_4 = PyTuple_Pack(3, __pyx_t_3, __pyx_t_16, __pyx_t_15); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 174, __pyx_L94_except_error)
-                  __Pyx_GOTREF(__pyx_t_4);
-                  __pyx_t_27 = __Pyx_PyObject_Call(__pyx_t_35, __pyx_t_4, NULL);
+                  if (__Pyx_GetException(&__pyx_t_13, &__pyx_t_22, &__pyx_t_21) < 0) __PYX_ERR(0, 185, __pyx_L96_except_error)
+                  __Pyx_XGOTREF(__pyx_t_13);
+                  __Pyx_XGOTREF(__pyx_t_22);
+                  __Pyx_XGOTREF(__pyx_t_21);
+                  __pyx_t_2 = PyTuple_Pack(3, __pyx_t_13, __pyx_t_22, __pyx_t_21); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 185, __pyx_L96_except_error)
+                  __Pyx_GOTREF(__pyx_t_2);
+                  __pyx_t_14 = __Pyx_PyObject_Call(__pyx_t_35, __pyx_t_2, NULL);
                   __Pyx_DECREF(__pyx_t_35); __pyx_t_35 = 0;
-                  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-                  if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 174, __pyx_L94_except_error)
-                  __Pyx_GOTREF(__pyx_t_27);
-                  __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_27);
-                  __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
-                  if (__pyx_t_8 < 0) __PYX_ERR(0, 174, __pyx_L94_except_error)
-                  __pyx_t_28 = (!__pyx_t_8);
-                  if (unlikely(__pyx_t_28)) {
-                    __Pyx_GIVEREF(__pyx_t_3);
-                    __Pyx_GIVEREF(__pyx_t_16);
-                    __Pyx_XGIVEREF(__pyx_t_15);
-                    __Pyx_ErrRestoreWithState(__pyx_t_3, __pyx_t_16, __pyx_t_15);
-                    __pyx_t_3 = 0;  __pyx_t_16 = 0;  __pyx_t_15 = 0; 
-                    __PYX_ERR(0, 174, __pyx_L94_except_error)
+                  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+                  if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 185, __pyx_L96_except_error)
+                  __Pyx_GOTREF(__pyx_t_14);
+                  __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_14);
+                  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+                  if (__pyx_t_15 < 0) __PYX_ERR(0, 185, __pyx_L96_except_error)
+                  __pyx_t_16 = (!__pyx_t_15);
+                  if (unlikely(__pyx_t_16)) {
+                    __Pyx_GIVEREF(__pyx_t_13);
+                    __Pyx_GIVEREF(__pyx_t_22);
+                    __Pyx_XGIVEREF(__pyx_t_21);
+                    __Pyx_ErrRestoreWithState(__pyx_t_13, __pyx_t_22, __pyx_t_21);
+                    __pyx_t_13 = 0;  __pyx_t_22 = 0;  __pyx_t_21 = 0; 
+                    __PYX_ERR(0, 185, __pyx_L96_except_error)
                   }
-                  __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-                  __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
-                  __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-                  goto __pyx_L93_exception_handled;
+                  __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+                  __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+                  __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+                  goto __pyx_L95_exception_handled;
                 }
-                __pyx_L94_except_error:;
+                __pyx_L96_except_error:;
                 __Pyx_XGIVEREF(__pyx_t_31);
                 __Pyx_XGIVEREF(__pyx_t_30);
                 __Pyx_XGIVEREF(__pyx_t_29);
                 __Pyx_ExceptionReset(__pyx_t_31, __pyx_t_30, __pyx_t_29);
-                goto __pyx_L82_error;
-                __pyx_L93_exception_handled:;
+                goto __pyx_L84_error;
+                __pyx_L95_exception_handled:;
                 __Pyx_XGIVEREF(__pyx_t_31);
                 __Pyx_XGIVEREF(__pyx_t_30);
                 __Pyx_XGIVEREF(__pyx_t_29);
                 __Pyx_ExceptionReset(__pyx_t_31, __pyx_t_30, __pyx_t_29);
-                __pyx_L97_try_end:;
+                __pyx_L99_try_end:;
               }
             }
             /*finally:*/ {
@@ -10468,76 +10761,76 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
                 if (__pyx_t_35) {
                   __pyx_t_29 = __Pyx_PyObject_Call(__pyx_t_35, __pyx_mstate_global->__pyx_tuple[0], NULL);
                   __Pyx_DECREF(__pyx_t_35); __pyx_t_35 = 0;
-                  if (unlikely(!__pyx_t_29)) __PYX_ERR(0, 174, __pyx_L82_error)
+                  if (unlikely(!__pyx_t_29)) __PYX_ERR(0, 185, __pyx_L84_error)
                   __Pyx_GOTREF(__pyx_t_29);
                   __Pyx_DECREF(__pyx_t_29); __pyx_t_29 = 0;
                 }
-                goto __pyx_L91;
+                goto __pyx_L93;
               }
-              __pyx_L91:;
+              __pyx_L93:;
             }
-            goto __pyx_L101;
-            __pyx_L88_error:;
+            goto __pyx_L103;
+            __pyx_L90_error:;
             __Pyx_DECREF(__pyx_t_35); __pyx_t_35 = 0;
-            goto __pyx_L82_error;
-            __pyx_L101:;
+            goto __pyx_L84_error;
+            __pyx_L103:;
           }
 
-          /* "workbench/ui/single.pyx":179
+          /* "workbench/ui/single.pyx":190
  *                                         active.settings, selection=active.selection)
  *                     save(repeated)
  *                 st.session_state.pending_run = repeated.id             # <<<<<<<<<<<<<<
  *                 st.rerun()
  *             except (Exception, SystemExit) as error:
 */
-          if (unlikely(!__pyx_v_repeated)) { __Pyx_RaiseUnboundLocalError("repeated"); __PYX_ERR(0, 179, __pyx_L82_error) }
-          __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_v_repeated, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 179, __pyx_L82_error)
-          __Pyx_GOTREF(__pyx_t_15);
-          __Pyx_GetModuleGlobalName(__pyx_t_16, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 179, __pyx_L82_error)
-          __Pyx_GOTREF(__pyx_t_16);
-          __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_16, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 179, __pyx_L82_error)
-          __Pyx_GOTREF(__pyx_t_3);
-          __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
-          if (__Pyx_PyObject_SetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_pending_run, __pyx_t_15) < 0) __PYX_ERR(0, 179, __pyx_L82_error)
-          __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-          __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+          if (unlikely(!__pyx_v_repeated)) { __Pyx_RaiseUnboundLocalError("repeated"); __PYX_ERR(0, 190, __pyx_L84_error) }
+          __pyx_t_21 = __Pyx_PyObject_GetAttrStr(__pyx_v_repeated, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 190, __pyx_L84_error)
+          __Pyx_GOTREF(__pyx_t_21);
+          __Pyx_GetModuleGlobalName(__pyx_t_22, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 190, __pyx_L84_error)
+          __Pyx_GOTREF(__pyx_t_22);
+          __pyx_t_13 = __Pyx_PyObject_GetAttrStr(__pyx_t_22, __pyx_mstate_global->__pyx_n_u_session_state); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 190, __pyx_L84_error)
+          __Pyx_GOTREF(__pyx_t_13);
+          __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
+          if (__Pyx_PyObject_SetAttrStr(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_pending_run, __pyx_t_21) < 0) __PYX_ERR(0, 190, __pyx_L84_error)
+          __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+          __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-          /* "workbench/ui/single.pyx":180
+          /* "workbench/ui/single.pyx":191
  *                     save(repeated)
  *                 st.session_state.pending_run = repeated.id
  *                 st.rerun()             # <<<<<<<<<<<<<<
  *             except (Exception, SystemExit) as error:
  *                 st.error(f"Rerun failed. {error}")
 */
-          __pyx_t_15 = NULL;
-          __Pyx_GetModuleGlobalName(__pyx_t_16, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 180, __pyx_L82_error)
-          __Pyx_GOTREF(__pyx_t_16);
-          __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_16, __pyx_mstate_global->__pyx_n_u_rerun); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 180, __pyx_L82_error)
-          __Pyx_GOTREF(__pyx_t_4);
-          __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
+          __pyx_t_21 = NULL;
+          __Pyx_GetModuleGlobalName(__pyx_t_22, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 191, __pyx_L84_error)
+          __Pyx_GOTREF(__pyx_t_22);
+          __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_22, __pyx_mstate_global->__pyx_n_u_rerun); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 191, __pyx_L84_error)
+          __Pyx_GOTREF(__pyx_t_2);
+          __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
           __pyx_t_5 = 1;
           #if CYTHON_UNPACK_METHODS
-          if (unlikely(PyMethod_Check(__pyx_t_4))) {
-            __pyx_t_15 = PyMethod_GET_SELF(__pyx_t_4);
-            assert(__pyx_t_15);
-            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-            __Pyx_INCREF(__pyx_t_15);
+          if (unlikely(PyMethod_Check(__pyx_t_2))) {
+            __pyx_t_21 = PyMethod_GET_SELF(__pyx_t_2);
+            assert(__pyx_t_21);
+            PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+            __Pyx_INCREF(__pyx_t_21);
             __Pyx_INCREF(__pyx__function);
-            __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
+            __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
             __pyx_t_5 = 0;
           }
           #endif
           {
-            PyObject *__pyx_callargs[2] = {__pyx_t_15, NULL};
-            __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-            __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-            __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-            if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 180, __pyx_L82_error)
-            __Pyx_GOTREF(__pyx_t_3);
+            PyObject *__pyx_callargs[2] = {__pyx_t_21, NULL};
+            __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+            __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+            __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+            if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 191, __pyx_L84_error)
+            __Pyx_GOTREF(__pyx_t_13);
           }
-          __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+          __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-          /* "workbench/ui/single.pyx":173
+          /* "workbench/ui/single.pyx":184
  *                                  mime="application/zip", on_click="ignore")
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):
  *             try:             # <<<<<<<<<<<<<<
@@ -10545,31 +10838,31 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  *                     snapshot = Dataset(active.bars, active.source, active.data_hash)
 */
         }
-        __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
-        __Pyx_XDECREF(__pyx_t_26); __pyx_t_26 = 0;
-        __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
-        goto __pyx_L87_try_end;
-        __pyx_L82_error:;
-        __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
         __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
         __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+        __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
+        goto __pyx_L89_try_end;
+        __pyx_L84_error:;
+        __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
         __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
         __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-        __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-        __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-        __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
         __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
         __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
         __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
         __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+        __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
         __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
         __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+        __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+        __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+        __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+        __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+        __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
         __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
         __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
         __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-        __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
 
-        /* "workbench/ui/single.pyx":181
+        /* "workbench/ui/single.pyx":192
  *                 st.session_state.pending_run = repeated.id
  *                 st.rerun()
  *             except (Exception, SystemExit) as error:             # <<<<<<<<<<<<<<
@@ -10579,57 +10872,57 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
         __pyx_t_33 = __Pyx_PyErr_ExceptionMatches2(((PyObject *)(((PyTypeObject*)PyExc_Exception))), __pyx_builtin_SystemExit);
         if (__pyx_t_33) {
           __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-          if (__Pyx_GetException(&__pyx_t_3, &__pyx_t_4, &__pyx_t_15) < 0) __PYX_ERR(0, 181, __pyx_L84_except_error)
-          __Pyx_XGOTREF(__pyx_t_3);
-          __Pyx_XGOTREF(__pyx_t_4);
-          __Pyx_XGOTREF(__pyx_t_15);
-          __Pyx_INCREF(__pyx_t_4);
-          __pyx_v_error = __pyx_t_4;
+          if (__Pyx_GetException(&__pyx_t_13, &__pyx_t_2, &__pyx_t_21) < 0) __PYX_ERR(0, 192, __pyx_L86_except_error)
+          __Pyx_XGOTREF(__pyx_t_13);
+          __Pyx_XGOTREF(__pyx_t_2);
+          __Pyx_XGOTREF(__pyx_t_21);
+          __Pyx_INCREF(__pyx_t_2);
+          __pyx_v_error = __pyx_t_2;
           /*try:*/ {
 
-            /* "workbench/ui/single.pyx":182
+            /* "workbench/ui/single.pyx":193
  *                 st.rerun()
  *             except (Exception, SystemExit) as error:
  *                 st.error(f"Rerun failed. {error}")             # <<<<<<<<<<<<<<
  * 
  *     summary_tab, trades_tab, diagnostics_tab, comparison_tab = st.tabs(
 */
-            __pyx_t_1 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 182, __pyx_L107_error)
-            __Pyx_GOTREF(__pyx_t_10);
-            __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_error); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 182, __pyx_L107_error)
-            __Pyx_GOTREF(__pyx_t_9);
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-            __pyx_t_10 = __Pyx_PyObject_FormatSimple(__pyx_v_error, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 182, __pyx_L107_error)
-            __Pyx_GOTREF(__pyx_t_10);
-            __pyx_t_2 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Rerun_failed, __pyx_t_10); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 182, __pyx_L107_error)
-            __Pyx_GOTREF(__pyx_t_2);
-            __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+            __pyx_t_4 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 193, __pyx_L109_error)
+            __Pyx_GOTREF(__pyx_t_3);
+            __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_error); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 193, __pyx_L109_error)
+            __Pyx_GOTREF(__pyx_t_6);
+            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+            __pyx_t_3 = __Pyx_PyObject_FormatSimple(__pyx_v_error, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 193, __pyx_L109_error)
+            __Pyx_GOTREF(__pyx_t_3);
+            __pyx_t_12 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_Rerun_failed, __pyx_t_3); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 193, __pyx_L109_error)
+            __Pyx_GOTREF(__pyx_t_12);
+            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
             __pyx_t_5 = 1;
             #if CYTHON_UNPACK_METHODS
-            if (unlikely(PyMethod_Check(__pyx_t_9))) {
-              __pyx_t_1 = PyMethod_GET_SELF(__pyx_t_9);
-              assert(__pyx_t_1);
-              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
-              __Pyx_INCREF(__pyx_t_1);
+            if (unlikely(PyMethod_Check(__pyx_t_6))) {
+              __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_6);
+              assert(__pyx_t_4);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_6);
+              __Pyx_INCREF(__pyx_t_4);
               __Pyx_INCREF(__pyx__function);
-              __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_6, __pyx__function);
               __pyx_t_5 = 0;
             }
             #endif
             {
-              PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_t_2};
-              __pyx_t_16 = __Pyx_PyObject_FastCall(__pyx_t_9, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-              __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-              if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 182, __pyx_L107_error)
-              __Pyx_GOTREF(__pyx_t_16);
+              PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_t_12};
+              __pyx_t_22 = __Pyx_PyObject_FastCall(__pyx_t_6, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+              __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+              __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+              if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 193, __pyx_L109_error)
+              __Pyx_GOTREF(__pyx_t_22);
             }
-            __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
+            __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
           }
 
-          /* "workbench/ui/single.pyx":181
+          /* "workbench/ui/single.pyx":192
  *                 st.session_state.pending_run = repeated.id
  *                 st.rerun()
  *             except (Exception, SystemExit) as error:             # <<<<<<<<<<<<<<
@@ -10639,83 +10932,83 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
           /*finally:*/ {
             /*normal exit:*/{
               __Pyx_DECREF(__pyx_v_error); __pyx_v_error = 0;
-              goto __pyx_L108;
+              goto __pyx_L110;
             }
-            __pyx_L107_error:;
+            __pyx_L109_error:;
             /*exception exit:*/{
               __Pyx_PyThreadState_declare
               __Pyx_PyThreadState_assign
-              __pyx_t_35 = 0; __pyx_t_29 = 0; __pyx_t_30 = 0; __pyx_t_31 = 0; __pyx_t_27 = 0; __pyx_t_24 = 0;
+              __pyx_t_35 = 0; __pyx_t_29 = 0; __pyx_t_30 = 0; __pyx_t_31 = 0; __pyx_t_14 = 0; __pyx_t_9 = 0;
               __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-              __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
-              __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
               __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
-              __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-              __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-              __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
               __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
               __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
               __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
-              __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-              __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+              __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
               __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+              __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+              __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+              __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+              __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+              __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
+              __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+              __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
               __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-              __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
-               __Pyx_ExceptionSwap(&__pyx_t_31, &__pyx_t_27, &__pyx_t_24);
+               __Pyx_ExceptionSwap(&__pyx_t_31, &__pyx_t_14, &__pyx_t_9);
               if ( unlikely(__Pyx_GetException(&__pyx_t_35, &__pyx_t_29, &__pyx_t_30) < 0)) __Pyx_ErrFetch(&__pyx_t_35, &__pyx_t_29, &__pyx_t_30);
               __Pyx_XGOTREF(__pyx_t_35);
               __Pyx_XGOTREF(__pyx_t_29);
               __Pyx_XGOTREF(__pyx_t_30);
               __Pyx_XGOTREF(__pyx_t_31);
-              __Pyx_XGOTREF(__pyx_t_27);
-              __Pyx_XGOTREF(__pyx_t_24);
+              __Pyx_XGOTREF(__pyx_t_14);
+              __Pyx_XGOTREF(__pyx_t_9);
               __pyx_t_33 = __pyx_lineno; __pyx_t_32 = __pyx_clineno; __pyx_t_38 = __pyx_filename;
               {
                 __Pyx_DECREF(__pyx_v_error); __pyx_v_error = 0;
               }
               __Pyx_XGIVEREF(__pyx_t_31);
-              __Pyx_XGIVEREF(__pyx_t_27);
-              __Pyx_XGIVEREF(__pyx_t_24);
-              __Pyx_ExceptionReset(__pyx_t_31, __pyx_t_27, __pyx_t_24);
+              __Pyx_XGIVEREF(__pyx_t_14);
+              __Pyx_XGIVEREF(__pyx_t_9);
+              __Pyx_ExceptionReset(__pyx_t_31, __pyx_t_14, __pyx_t_9);
               __Pyx_XGIVEREF(__pyx_t_35);
               __Pyx_XGIVEREF(__pyx_t_29);
               __Pyx_XGIVEREF(__pyx_t_30);
               __Pyx_ErrRestore(__pyx_t_35, __pyx_t_29, __pyx_t_30);
-              __pyx_t_35 = 0; __pyx_t_29 = 0; __pyx_t_30 = 0; __pyx_t_31 = 0; __pyx_t_27 = 0; __pyx_t_24 = 0;
+              __pyx_t_35 = 0; __pyx_t_29 = 0; __pyx_t_30 = 0; __pyx_t_31 = 0; __pyx_t_14 = 0; __pyx_t_9 = 0;
               __pyx_lineno = __pyx_t_33; __pyx_clineno = __pyx_t_32; __pyx_filename = __pyx_t_38;
-              goto __pyx_L84_except_error;
+              goto __pyx_L86_except_error;
             }
-            __pyx_L108:;
+            __pyx_L110:;
           }
-          __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-          __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-          __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-          goto __pyx_L83_exception_handled;
+          __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+          __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+          __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+          goto __pyx_L85_exception_handled;
         }
-        goto __pyx_L84_except_error;
+        goto __pyx_L86_except_error;
 
-        /* "workbench/ui/single.pyx":173
+        /* "workbench/ui/single.pyx":184
  *                                  mime="application/zip", on_click="ignore")
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):
  *             try:             # <<<<<<<<<<<<<<
  *                 with st.spinner("Rerunning saved experiment"):
  *                     snapshot = Dataset(active.bars, active.source, active.data_hash)
 */
-        __pyx_L84_except_error:;
-        __Pyx_XGIVEREF(__pyx_t_25);
-        __Pyx_XGIVEREF(__pyx_t_26);
-        __Pyx_XGIVEREF(__pyx_t_23);
-        __Pyx_ExceptionReset(__pyx_t_25, __pyx_t_26, __pyx_t_23);
+        __pyx_L86_except_error:;
+        __Pyx_XGIVEREF(__pyx_t_10);
+        __Pyx_XGIVEREF(__pyx_t_11);
+        __Pyx_XGIVEREF(__pyx_t_8);
+        __Pyx_ExceptionReset(__pyx_t_10, __pyx_t_11, __pyx_t_8);
         goto __pyx_L1_error;
-        __pyx_L83_exception_handled:;
-        __Pyx_XGIVEREF(__pyx_t_25);
-        __Pyx_XGIVEREF(__pyx_t_26);
-        __Pyx_XGIVEREF(__pyx_t_23);
-        __Pyx_ExceptionReset(__pyx_t_25, __pyx_t_26, __pyx_t_23);
-        __pyx_L87_try_end:;
+        __pyx_L85_exception_handled:;
+        __Pyx_XGIVEREF(__pyx_t_10);
+        __Pyx_XGIVEREF(__pyx_t_11);
+        __Pyx_XGIVEREF(__pyx_t_8);
+        __Pyx_ExceptionReset(__pyx_t_10, __pyx_t_11, __pyx_t_8);
+        __pyx_L89_try_end:;
       }
 
-      /* "workbench/ui/single.pyx":172
+      /* "workbench/ui/single.pyx":183
  *         download.download_button("Export experiment", lambda: export(active), file_name=f"backtest-{active.id[:8]}.zip",
  *                                  mime="application/zip", on_click="ignore")
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):             # <<<<<<<<<<<<<<
@@ -10724,7 +11017,7 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
     }
 
-    /* "workbench/ui/single.pyx":168
+    /* "workbench/ui/single.pyx":179
  *                f"{active.source}  {'Saved experiment' if run_id else 'Synthetic preview'}")
  * 
  *     if run_id:             # <<<<<<<<<<<<<<
@@ -10733,165 +11026,165 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
   }
 
-  /* "workbench/ui/single.pyx":184
+  /* "workbench/ui/single.pyx":195
  *                 st.error(f"Rerun failed. {error}")
  * 
  *     summary_tab, trades_tab, diagnostics_tab, comparison_tab = st.tabs(             # <<<<<<<<<<<<<<
  *         ["Overview", "Chart & trades", "Trade Diagnostics", "Compare runs"], key="results_tab", on_change="rerun",
  *     )
 */
-  __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 184, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_16 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_tabs); if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 184, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_16);
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __pyx_t_2 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_st); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 195, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_22 = __Pyx_PyObject_GetAttrStr(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_tabs); if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 195, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_22);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-  /* "workbench/ui/single.pyx":185
+  /* "workbench/ui/single.pyx":196
  * 
  *     summary_tab, trades_tab, diagnostics_tab, comparison_tab = st.tabs(
  *         ["Overview", "Chart & trades", "Trade Diagnostics", "Compare runs"], key="results_tab", on_change="rerun",             # <<<<<<<<<<<<<<
  *     )
  *     if summary_tab.open:
 */
-  __pyx_t_3 = PyList_New(4); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 185, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_13 = PyList_New(4); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 196, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_n_u_Overview);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_n_u_Overview);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_3, 0, __pyx_mstate_global->__pyx_n_u_Overview) != (0)) __PYX_ERR(0, 185, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_13, 0, __pyx_mstate_global->__pyx_n_u_Overview) != (0)) __PYX_ERR(0, 196, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Chart_trades);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Chart_trades);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_3, 1, __pyx_mstate_global->__pyx_kp_u_Chart_trades) != (0)) __PYX_ERR(0, 185, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_13, 1, __pyx_mstate_global->__pyx_kp_u_Chart_trades) != (0)) __PYX_ERR(0, 196, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Trade_Diagnostics);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Trade_Diagnostics);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_3, 2, __pyx_mstate_global->__pyx_kp_u_Trade_Diagnostics) != (0)) __PYX_ERR(0, 185, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_13, 2, __pyx_mstate_global->__pyx_kp_u_Trade_Diagnostics) != (0)) __PYX_ERR(0, 196, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Compare_runs);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_kp_u_Compare_runs);
-  if (__Pyx_PyList_SET_ITEM(__pyx_t_3, 3, __pyx_mstate_global->__pyx_kp_u_Compare_runs) != (0)) __PYX_ERR(0, 185, __pyx_L1_error);
+  if (__Pyx_PyList_SET_ITEM(__pyx_t_13, 3, __pyx_mstate_global->__pyx_kp_u_Compare_runs) != (0)) __PYX_ERR(0, 196, __pyx_L1_error);
   __pyx_t_5 = 1;
   #if CYTHON_UNPACK_METHODS
-  if (unlikely(PyMethod_Check(__pyx_t_16))) {
-    __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_16);
-    assert(__pyx_t_4);
-    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_16);
-    __Pyx_INCREF(__pyx_t_4);
+  if (unlikely(PyMethod_Check(__pyx_t_22))) {
+    __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_22);
+    assert(__pyx_t_2);
+    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_22);
+    __Pyx_INCREF(__pyx_t_2);
     __Pyx_INCREF(__pyx__function);
-    __Pyx_DECREF_SET(__pyx_t_16, __pyx__function);
+    __Pyx_DECREF_SET(__pyx_t_22, __pyx__function);
     __pyx_t_5 = 0;
   }
   #endif
   {
-    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 2 : 0)] = {__pyx_t_4, __pyx_t_3};
-    __pyx_t_9 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 184, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_mstate_global->__pyx_n_u_results_tab, __pyx_t_9, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 184, __pyx_L1_error)
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_on_change, __pyx_mstate_global->__pyx_n_u_rerun, __pyx_t_9, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 184, __pyx_L1_error)
-    __pyx_t_15 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_16, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_9);
-    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_16); __pyx_t_16 = 0;
-    if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 184, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_15);
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 2 : 0)] = {__pyx_t_2, __pyx_t_13};
+    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 195, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_6);
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_mstate_global->__pyx_n_u_results_tab, __pyx_t_6, __pyx_callargs+2, 0) < 0) __PYX_ERR(0, 195, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_on_change, __pyx_mstate_global->__pyx_n_u_rerun, __pyx_t_6, __pyx_callargs+2, 1) < 0) __PYX_ERR(0, 195, __pyx_L1_error)
+    __pyx_t_21 = __Pyx_Object_Vectorcall_CallFromBuilder(__pyx_t_22, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_6);
+    __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __Pyx_DECREF(__pyx_t_22); __pyx_t_22 = 0;
+    if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 195, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_21);
   }
-  if ((likely(PyTuple_CheckExact(__pyx_t_15))) || (PyList_CheckExact(__pyx_t_15))) {
-    PyObject* sequence = __pyx_t_15;
+  if ((likely(PyTuple_CheckExact(__pyx_t_21))) || (PyList_CheckExact(__pyx_t_21))) {
+    PyObject* sequence = __pyx_t_21;
     Py_ssize_t size = __Pyx_PySequence_SIZE(sequence);
     if (unlikely(size != 4)) {
       if (size > 4) __Pyx_RaiseTooManyValuesError(4);
       else if (size >= 0) __Pyx_RaiseNeedMoreValuesError(size);
-      __PYX_ERR(0, 184, __pyx_L1_error)
+      __PYX_ERR(0, 195, __pyx_L1_error)
     }
     #if CYTHON_ASSUME_SAFE_MACROS && !CYTHON_AVOID_BORROWED_REFS
     if (likely(PyTuple_CheckExact(sequence))) {
-      __pyx_t_16 = PyTuple_GET_ITEM(sequence, 0);
-      __Pyx_INCREF(__pyx_t_16);
-      __pyx_t_9 = PyTuple_GET_ITEM(sequence, 1);
-      __Pyx_INCREF(__pyx_t_9);
-      __pyx_t_3 = PyTuple_GET_ITEM(sequence, 2);
-      __Pyx_INCREF(__pyx_t_3);
-      __pyx_t_4 = PyTuple_GET_ITEM(sequence, 3);
-      __Pyx_INCREF(__pyx_t_4);
+      __pyx_t_22 = PyTuple_GET_ITEM(sequence, 0);
+      __Pyx_INCREF(__pyx_t_22);
+      __pyx_t_6 = PyTuple_GET_ITEM(sequence, 1);
+      __Pyx_INCREF(__pyx_t_6);
+      __pyx_t_13 = PyTuple_GET_ITEM(sequence, 2);
+      __Pyx_INCREF(__pyx_t_13);
+      __pyx_t_2 = PyTuple_GET_ITEM(sequence, 3);
+      __Pyx_INCREF(__pyx_t_2);
     } else {
-      __pyx_t_16 = __Pyx_PyList_GetItemRef(sequence, 0);
-      if (unlikely(!__pyx_t_16)) __PYX_ERR(0, 184, __pyx_L1_error)
-      __Pyx_XGOTREF(__pyx_t_16);
-      __pyx_t_9 = __Pyx_PyList_GetItemRef(sequence, 1);
-      if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 184, __pyx_L1_error)
-      __Pyx_XGOTREF(__pyx_t_9);
-      __pyx_t_3 = __Pyx_PyList_GetItemRef(sequence, 2);
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 184, __pyx_L1_error)
-      __Pyx_XGOTREF(__pyx_t_3);
-      __pyx_t_4 = __Pyx_PyList_GetItemRef(sequence, 3);
-      if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 184, __pyx_L1_error)
-      __Pyx_XGOTREF(__pyx_t_4);
+      __pyx_t_22 = __Pyx_PyList_GetItemRef(sequence, 0);
+      if (unlikely(!__pyx_t_22)) __PYX_ERR(0, 195, __pyx_L1_error)
+      __Pyx_XGOTREF(__pyx_t_22);
+      __pyx_t_6 = __Pyx_PyList_GetItemRef(sequence, 1);
+      if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 195, __pyx_L1_error)
+      __Pyx_XGOTREF(__pyx_t_6);
+      __pyx_t_13 = __Pyx_PyList_GetItemRef(sequence, 2);
+      if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 195, __pyx_L1_error)
+      __Pyx_XGOTREF(__pyx_t_13);
+      __pyx_t_2 = __Pyx_PyList_GetItemRef(sequence, 3);
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 195, __pyx_L1_error)
+      __Pyx_XGOTREF(__pyx_t_2);
     }
     #else
     {
       Py_ssize_t i;
-      PyObject** temps[4] = {&__pyx_t_16,&__pyx_t_9,&__pyx_t_3,&__pyx_t_4};
+      PyObject** temps[4] = {&__pyx_t_22,&__pyx_t_6,&__pyx_t_13,&__pyx_t_2};
       for (i=0; i < 4; i++) {
-        PyObject* item = __Pyx_PySequence_ITEM(sequence, i); if (unlikely(!item)) __PYX_ERR(0, 184, __pyx_L1_error)
+        PyObject* item = __Pyx_PySequence_ITEM(sequence, i); if (unlikely(!item)) __PYX_ERR(0, 195, __pyx_L1_error)
         __Pyx_GOTREF(item);
         *(temps[i]) = item;
       }
     }
     #endif
-    __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
+    __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
   } else {
     Py_ssize_t index = -1;
-    PyObject** temps[4] = {&__pyx_t_16,&__pyx_t_9,&__pyx_t_3,&__pyx_t_4};
-    __pyx_t_2 = PyObject_GetIter(__pyx_t_15); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 184, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-    __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_2);
+    PyObject** temps[4] = {&__pyx_t_22,&__pyx_t_6,&__pyx_t_13,&__pyx_t_2};
+    __pyx_t_12 = PyObject_GetIter(__pyx_t_21); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 195, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_12);
+    __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+    __pyx_t_7 = (CYTHON_COMPILING_IN_LIMITED_API) ? PyIter_Next : __Pyx_PyObject_GetIterNextFunc(__pyx_t_12);
     for (index=0; index < 4; index++) {
-      PyObject* item = __pyx_t_7(__pyx_t_2); if (unlikely(!item)) goto __pyx_L113_unpacking_failed;
+      PyObject* item = __pyx_t_7(__pyx_t_12); if (unlikely(!item)) goto __pyx_L115_unpacking_failed;
       __Pyx_GOTREF(item);
       *(temps[index]) = item;
     }
-    if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_2), 4) < 0) __PYX_ERR(0, 184, __pyx_L1_error)
+    if (__Pyx_IternextUnpackEndCheck(__pyx_t_7(__pyx_t_12), 4) < 0) __PYX_ERR(0, 195, __pyx_L1_error)
     __pyx_t_7 = NULL;
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    goto __pyx_L114_unpacking_done;
-    __pyx_L113_unpacking_failed:;
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+    goto __pyx_L116_unpacking_done;
+    __pyx_L115_unpacking_failed:;
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
     __pyx_t_7 = NULL;
     if (__Pyx_IterFinish() == 0) __Pyx_RaiseNeedMoreValuesError(index);
-    __PYX_ERR(0, 184, __pyx_L1_error)
-    __pyx_L114_unpacking_done:;
+    __PYX_ERR(0, 195, __pyx_L1_error)
+    __pyx_L116_unpacking_done:;
   }
 
-  /* "workbench/ui/single.pyx":184
+  /* "workbench/ui/single.pyx":195
  *                 st.error(f"Rerun failed. {error}")
  * 
  *     summary_tab, trades_tab, diagnostics_tab, comparison_tab = st.tabs(             # <<<<<<<<<<<<<<
  *         ["Overview", "Chart & trades", "Trade Diagnostics", "Compare runs"], key="results_tab", on_change="rerun",
  *     )
 */
-  __pyx_v_summary_tab = __pyx_t_16;
-  __pyx_t_16 = 0;
-  __pyx_v_trades_tab = __pyx_t_9;
-  __pyx_t_9 = 0;
-  __pyx_v_diagnostics_tab = __pyx_t_3;
-  __pyx_t_3 = 0;
-  __pyx_v_comparison_tab = __pyx_t_4;
-  __pyx_t_4 = 0;
+  __pyx_v_summary_tab = __pyx_t_22;
+  __pyx_t_22 = 0;
+  __pyx_v_trades_tab = __pyx_t_6;
+  __pyx_t_6 = 0;
+  __pyx_v_diagnostics_tab = __pyx_t_13;
+  __pyx_t_13 = 0;
+  __pyx_v_comparison_tab = __pyx_t_2;
+  __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":187
+  /* "workbench/ui/single.pyx":198
  *         ["Overview", "Chart & trades", "Trade Diagnostics", "Compare runs"], key="results_tab", on_change="rerun",
  *     )
  *     if summary_tab.open:             # <<<<<<<<<<<<<<
  *         with summary_tab:
  *             overview(active)
 */
-  __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_v_summary_tab, __pyx_mstate_global->__pyx_n_u_open); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 187, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_15);
-  __pyx_t_28 = __Pyx_PyObject_IsTrue(__pyx_t_15); if (unlikely((__pyx_t_28 < 0))) __PYX_ERR(0, 187, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-  if (__pyx_t_28) {
+  __pyx_t_21 = __Pyx_PyObject_GetAttrStr(__pyx_v_summary_tab, __pyx_mstate_global->__pyx_n_u_open); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 198, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_21);
+  __pyx_t_16 = __Pyx_PyObject_IsTrue(__pyx_t_21); if (unlikely((__pyx_t_16 < 0))) __PYX_ERR(0, 198, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+  if (__pyx_t_16) {
 
-    /* "workbench/ui/single.pyx":188
+    /* "workbench/ui/single.pyx":199
  *     )
  *     if summary_tab.open:
  *         with summary_tab:             # <<<<<<<<<<<<<<
@@ -10899,75 +11192,75 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  *     if trades_tab.open:
 */
     /*with:*/ {
-      __pyx_t_23 = __Pyx_PyObject_LookupSpecial(__pyx_v_summary_tab, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 188, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_23);
-      __pyx_t_4 = NULL;
-      __pyx_t_3 = __Pyx_PyObject_LookupSpecial(__pyx_v_summary_tab, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 188, __pyx_L116_error)
-      __Pyx_GOTREF(__pyx_t_3);
+      __pyx_t_8 = __Pyx_PyObject_LookupSpecial(__pyx_v_summary_tab, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 199, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_8);
+      __pyx_t_2 = NULL;
+      __pyx_t_13 = __Pyx_PyObject_LookupSpecial(__pyx_v_summary_tab, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 199, __pyx_L118_error)
+      __Pyx_GOTREF(__pyx_t_13);
       __pyx_t_5 = 1;
       #if CYTHON_UNPACK_METHODS
-      if (likely(PyMethod_Check(__pyx_t_3))) {
-        __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_3);
-        assert(__pyx_t_4);
-        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_3);
-        __Pyx_INCREF(__pyx_t_4);
+      if (likely(PyMethod_Check(__pyx_t_13))) {
+        __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_13);
+        assert(__pyx_t_2);
+        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_13);
+        __Pyx_INCREF(__pyx_t_2);
         __Pyx_INCREF(__pyx__function);
-        __Pyx_DECREF_SET(__pyx_t_3, __pyx__function);
+        __Pyx_DECREF_SET(__pyx_t_13, __pyx__function);
         __pyx_t_5 = 0;
       }
       #endif
       {
-        PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
-        __pyx_t_15 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-        __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-        __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-        if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 188, __pyx_L116_error)
-        __Pyx_GOTREF(__pyx_t_15);
+        PyObject *__pyx_callargs[2] = {__pyx_t_2, NULL};
+        __pyx_t_21 = __Pyx_PyObject_FastCall(__pyx_t_13, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+        __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+        __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+        if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 199, __pyx_L118_error)
+        __Pyx_GOTREF(__pyx_t_21);
       }
-      __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
+      __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
       /*try:*/ {
         {
           __Pyx_PyThreadState_declare
           __Pyx_PyThreadState_assign
-          __Pyx_ExceptionSave(&__pyx_t_26, &__pyx_t_25, &__pyx_t_24);
-          __Pyx_XGOTREF(__pyx_t_26);
-          __Pyx_XGOTREF(__pyx_t_25);
-          __Pyx_XGOTREF(__pyx_t_24);
+          __Pyx_ExceptionSave(&__pyx_t_11, &__pyx_t_10, &__pyx_t_9);
+          __Pyx_XGOTREF(__pyx_t_11);
+          __Pyx_XGOTREF(__pyx_t_10);
+          __Pyx_XGOTREF(__pyx_t_9);
           /*try:*/ {
 
-            /* "workbench/ui/single.pyx":189
+            /* "workbench/ui/single.pyx":200
  *     if summary_tab.open:
  *         with summary_tab:
  *             overview(active)             # <<<<<<<<<<<<<<
  *     if trades_tab.open:
  *         with trades_tab:
 */
-            __pyx_t_3 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_overview); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 189, __pyx_L120_error)
-            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_13 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_overview); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 200, __pyx_L122_error)
+            __Pyx_GOTREF(__pyx_t_2);
             __pyx_t_5 = 1;
             #if CYTHON_UNPACK_METHODS
-            if (unlikely(PyMethod_Check(__pyx_t_4))) {
-              __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_4);
-              assert(__pyx_t_3);
-              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-              __Pyx_INCREF(__pyx_t_3);
+            if (unlikely(PyMethod_Check(__pyx_t_2))) {
+              __pyx_t_13 = PyMethod_GET_SELF(__pyx_t_2);
+              assert(__pyx_t_13);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+              __Pyx_INCREF(__pyx_t_13);
               __Pyx_INCREF(__pyx__function);
-              __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
               __pyx_t_5 = 0;
             }
             #endif
             {
-              PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_cur_scope->__pyx_v_active};
-              __pyx_t_15 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-              __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-              if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 189, __pyx_L120_error)
-              __Pyx_GOTREF(__pyx_t_15);
+              PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_cur_scope->__pyx_v_active};
+              __pyx_t_21 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+              if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 200, __pyx_L122_error)
+              __Pyx_GOTREF(__pyx_t_21);
             }
-            __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
+            __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
 
-            /* "workbench/ui/single.pyx":188
+            /* "workbench/ui/single.pyx":199
  *     )
  *     if summary_tab.open:
  *         with summary_tab:             # <<<<<<<<<<<<<<
@@ -10975,94 +11268,94 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  *     if trades_tab.open:
 */
           }
-          __Pyx_XDECREF(__pyx_t_26); __pyx_t_26 = 0;
-          __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
-          __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
-          goto __pyx_L125_try_end;
-          __pyx_L120_error:;
-          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-          __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
           __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+          __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
+          goto __pyx_L127_try_end;
+          __pyx_L122_error:;
+          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
           __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
           __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-          __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-          __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-          __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
           __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
           __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
           __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
           __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+          __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
           __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
           __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+          __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+          __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+          __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+          __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+          __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
           __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
           __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
           __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
           /*except:*/ {
             __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-            if (__Pyx_GetException(&__pyx_t_15, &__pyx_t_4, &__pyx_t_3) < 0) __PYX_ERR(0, 188, __pyx_L122_except_error)
-            __Pyx_XGOTREF(__pyx_t_15);
-            __Pyx_XGOTREF(__pyx_t_4);
-            __Pyx_XGOTREF(__pyx_t_3);
-            __pyx_t_9 = PyTuple_Pack(3, __pyx_t_15, __pyx_t_4, __pyx_t_3); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 188, __pyx_L122_except_error)
-            __Pyx_GOTREF(__pyx_t_9);
-            __pyx_t_27 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_t_9, NULL);
-            __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-            if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 188, __pyx_L122_except_error)
-            __Pyx_GOTREF(__pyx_t_27);
-            __pyx_t_28 = __Pyx_PyObject_IsTrue(__pyx_t_27);
-            __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
-            if (__pyx_t_28 < 0) __PYX_ERR(0, 188, __pyx_L122_except_error)
-            __pyx_t_8 = (!__pyx_t_28);
-            if (unlikely(__pyx_t_8)) {
-              __Pyx_GIVEREF(__pyx_t_15);
-              __Pyx_GIVEREF(__pyx_t_4);
-              __Pyx_XGIVEREF(__pyx_t_3);
-              __Pyx_ErrRestoreWithState(__pyx_t_15, __pyx_t_4, __pyx_t_3);
-              __pyx_t_15 = 0;  __pyx_t_4 = 0;  __pyx_t_3 = 0; 
-              __PYX_ERR(0, 188, __pyx_L122_except_error)
+            if (__Pyx_GetException(&__pyx_t_21, &__pyx_t_2, &__pyx_t_13) < 0) __PYX_ERR(0, 199, __pyx_L124_except_error)
+            __Pyx_XGOTREF(__pyx_t_21);
+            __Pyx_XGOTREF(__pyx_t_2);
+            __Pyx_XGOTREF(__pyx_t_13);
+            __pyx_t_6 = PyTuple_Pack(3, __pyx_t_21, __pyx_t_2, __pyx_t_13); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 199, __pyx_L124_except_error)
+            __Pyx_GOTREF(__pyx_t_6);
+            __pyx_t_14 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_t_6, NULL);
+            __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 199, __pyx_L124_except_error)
+            __Pyx_GOTREF(__pyx_t_14);
+            __pyx_t_16 = __Pyx_PyObject_IsTrue(__pyx_t_14);
+            __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+            if (__pyx_t_16 < 0) __PYX_ERR(0, 199, __pyx_L124_except_error)
+            __pyx_t_15 = (!__pyx_t_16);
+            if (unlikely(__pyx_t_15)) {
+              __Pyx_GIVEREF(__pyx_t_21);
+              __Pyx_GIVEREF(__pyx_t_2);
+              __Pyx_XGIVEREF(__pyx_t_13);
+              __Pyx_ErrRestoreWithState(__pyx_t_21, __pyx_t_2, __pyx_t_13);
+              __pyx_t_21 = 0;  __pyx_t_2 = 0;  __pyx_t_13 = 0; 
+              __PYX_ERR(0, 199, __pyx_L124_except_error)
             }
-            __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-            goto __pyx_L121_exception_handled;
+            __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+            goto __pyx_L123_exception_handled;
           }
-          __pyx_L122_except_error:;
-          __Pyx_XGIVEREF(__pyx_t_26);
-          __Pyx_XGIVEREF(__pyx_t_25);
-          __Pyx_XGIVEREF(__pyx_t_24);
-          __Pyx_ExceptionReset(__pyx_t_26, __pyx_t_25, __pyx_t_24);
+          __pyx_L124_except_error:;
+          __Pyx_XGIVEREF(__pyx_t_11);
+          __Pyx_XGIVEREF(__pyx_t_10);
+          __Pyx_XGIVEREF(__pyx_t_9);
+          __Pyx_ExceptionReset(__pyx_t_11, __pyx_t_10, __pyx_t_9);
           goto __pyx_L1_error;
-          __pyx_L121_exception_handled:;
-          __Pyx_XGIVEREF(__pyx_t_26);
-          __Pyx_XGIVEREF(__pyx_t_25);
-          __Pyx_XGIVEREF(__pyx_t_24);
-          __Pyx_ExceptionReset(__pyx_t_26, __pyx_t_25, __pyx_t_24);
-          __pyx_L125_try_end:;
+          __pyx_L123_exception_handled:;
+          __Pyx_XGIVEREF(__pyx_t_11);
+          __Pyx_XGIVEREF(__pyx_t_10);
+          __Pyx_XGIVEREF(__pyx_t_9);
+          __Pyx_ExceptionReset(__pyx_t_11, __pyx_t_10, __pyx_t_9);
+          __pyx_L127_try_end:;
         }
       }
       /*finally:*/ {
         /*normal exit:*/{
-          if (__pyx_t_23) {
-            __pyx_t_24 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_mstate_global->__pyx_tuple[0], NULL);
-            __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-            if (unlikely(!__pyx_t_24)) __PYX_ERR(0, 188, __pyx_L1_error)
-            __Pyx_GOTREF(__pyx_t_24);
-            __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
+          if (__pyx_t_8) {
+            __pyx_t_9 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_mstate_global->__pyx_tuple[0], NULL);
+            __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+            if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 199, __pyx_L1_error)
+            __Pyx_GOTREF(__pyx_t_9);
+            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
           }
-          goto __pyx_L119;
+          goto __pyx_L121;
         }
-        __pyx_L119:;
+        __pyx_L121:;
       }
-      goto __pyx_L129;
-      __pyx_L116_error:;
-      __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
+      goto __pyx_L131;
+      __pyx_L118_error:;
+      __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
       goto __pyx_L1_error;
-      __pyx_L129:;
+      __pyx_L131:;
     }
 
-    /* "workbench/ui/single.pyx":187
+    /* "workbench/ui/single.pyx":198
  *         ["Overview", "Chart & trades", "Trade Diagnostics", "Compare runs"], key="results_tab", on_change="rerun",
  *     )
  *     if summary_tab.open:             # <<<<<<<<<<<<<<
@@ -11071,20 +11364,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
   }
 
-  /* "workbench/ui/single.pyx":190
+  /* "workbench/ui/single.pyx":201
  *         with summary_tab:
  *             overview(active)
  *     if trades_tab.open:             # <<<<<<<<<<<<<<
  *         with trades_tab:
  *             trade_inspector(active)
 */
-  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_v_trades_tab, __pyx_mstate_global->__pyx_n_u_open); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 190, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_3); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 190, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-  if (__pyx_t_8) {
+  __pyx_t_13 = __Pyx_PyObject_GetAttrStr(__pyx_v_trades_tab, __pyx_mstate_global->__pyx_n_u_open); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 201, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_13); if (unlikely((__pyx_t_15 < 0))) __PYX_ERR(0, 201, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  if (__pyx_t_15) {
 
-    /* "workbench/ui/single.pyx":191
+    /* "workbench/ui/single.pyx":202
  *             overview(active)
  *     if trades_tab.open:
  *         with trades_tab:             # <<<<<<<<<<<<<<
@@ -11092,75 +11385,75 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  *     if diagnostics_tab.open:
 */
     /*with:*/ {
-      __pyx_t_23 = __Pyx_PyObject_LookupSpecial(__pyx_v_trades_tab, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 191, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_23);
-      __pyx_t_4 = NULL;
-      __pyx_t_15 = __Pyx_PyObject_LookupSpecial(__pyx_v_trades_tab, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 191, __pyx_L131_error)
-      __Pyx_GOTREF(__pyx_t_15);
+      __pyx_t_8 = __Pyx_PyObject_LookupSpecial(__pyx_v_trades_tab, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 202, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_8);
+      __pyx_t_2 = NULL;
+      __pyx_t_21 = __Pyx_PyObject_LookupSpecial(__pyx_v_trades_tab, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 202, __pyx_L133_error)
+      __Pyx_GOTREF(__pyx_t_21);
       __pyx_t_5 = 1;
       #if CYTHON_UNPACK_METHODS
-      if (likely(PyMethod_Check(__pyx_t_15))) {
-        __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_15);
-        assert(__pyx_t_4);
-        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_15);
-        __Pyx_INCREF(__pyx_t_4);
+      if (likely(PyMethod_Check(__pyx_t_21))) {
+        __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_21);
+        assert(__pyx_t_2);
+        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_21);
+        __Pyx_INCREF(__pyx_t_2);
         __Pyx_INCREF(__pyx__function);
-        __Pyx_DECREF_SET(__pyx_t_15, __pyx__function);
+        __Pyx_DECREF_SET(__pyx_t_21, __pyx__function);
         __pyx_t_5 = 0;
       }
       #endif
       {
-        PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
-        __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_15, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-        __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-        __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 191, __pyx_L131_error)
-        __Pyx_GOTREF(__pyx_t_3);
+        PyObject *__pyx_callargs[2] = {__pyx_t_2, NULL};
+        __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_21, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+        __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+        __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+        if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 202, __pyx_L133_error)
+        __Pyx_GOTREF(__pyx_t_13);
       }
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+      __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
       /*try:*/ {
         {
           __Pyx_PyThreadState_declare
           __Pyx_PyThreadState_assign
-          __Pyx_ExceptionSave(&__pyx_t_24, &__pyx_t_25, &__pyx_t_26);
-          __Pyx_XGOTREF(__pyx_t_24);
-          __Pyx_XGOTREF(__pyx_t_25);
-          __Pyx_XGOTREF(__pyx_t_26);
+          __Pyx_ExceptionSave(&__pyx_t_9, &__pyx_t_10, &__pyx_t_11);
+          __Pyx_XGOTREF(__pyx_t_9);
+          __Pyx_XGOTREF(__pyx_t_10);
+          __Pyx_XGOTREF(__pyx_t_11);
           /*try:*/ {
 
-            /* "workbench/ui/single.pyx":192
+            /* "workbench/ui/single.pyx":203
  *     if trades_tab.open:
  *         with trades_tab:
  *             trade_inspector(active)             # <<<<<<<<<<<<<<
  *     if diagnostics_tab.open:
  *         with diagnostics_tab:
 */
-            __pyx_t_15 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_trade_inspector); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 192, __pyx_L135_error)
-            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_21 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_trade_inspector); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 203, __pyx_L137_error)
+            __Pyx_GOTREF(__pyx_t_2);
             __pyx_t_5 = 1;
             #if CYTHON_UNPACK_METHODS
-            if (unlikely(PyMethod_Check(__pyx_t_4))) {
-              __pyx_t_15 = PyMethod_GET_SELF(__pyx_t_4);
-              assert(__pyx_t_15);
-              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-              __Pyx_INCREF(__pyx_t_15);
+            if (unlikely(PyMethod_Check(__pyx_t_2))) {
+              __pyx_t_21 = PyMethod_GET_SELF(__pyx_t_2);
+              assert(__pyx_t_21);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+              __Pyx_INCREF(__pyx_t_21);
               __Pyx_INCREF(__pyx__function);
-              __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
               __pyx_t_5 = 0;
             }
             #endif
             {
-              PyObject *__pyx_callargs[2] = {__pyx_t_15, __pyx_cur_scope->__pyx_v_active};
-              __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-              __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-              if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 192, __pyx_L135_error)
-              __Pyx_GOTREF(__pyx_t_3);
+              PyObject *__pyx_callargs[2] = {__pyx_t_21, __pyx_cur_scope->__pyx_v_active};
+              __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+              if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 203, __pyx_L137_error)
+              __Pyx_GOTREF(__pyx_t_13);
             }
-            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+            __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-            /* "workbench/ui/single.pyx":191
+            /* "workbench/ui/single.pyx":202
  *             overview(active)
  *     if trades_tab.open:
  *         with trades_tab:             # <<<<<<<<<<<<<<
@@ -11168,94 +11461,94 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  *     if diagnostics_tab.open:
 */
           }
-          __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
-          __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
-          __Pyx_XDECREF(__pyx_t_26); __pyx_t_26 = 0;
-          goto __pyx_L140_try_end;
-          __pyx_L135_error:;
-          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
           __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
           __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+          goto __pyx_L142_try_end;
+          __pyx_L137_error:;
+          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
           __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
           __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-          __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-          __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-          __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
           __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
           __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
           __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
           __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+          __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
           __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
           __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+          __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+          __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+          __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+          __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+          __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
           __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
           __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
           __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
           /*except:*/ {
             __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-            if (__Pyx_GetException(&__pyx_t_3, &__pyx_t_4, &__pyx_t_15) < 0) __PYX_ERR(0, 191, __pyx_L137_except_error)
-            __Pyx_XGOTREF(__pyx_t_3);
-            __Pyx_XGOTREF(__pyx_t_4);
-            __Pyx_XGOTREF(__pyx_t_15);
-            __pyx_t_9 = PyTuple_Pack(3, __pyx_t_3, __pyx_t_4, __pyx_t_15); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 191, __pyx_L137_except_error)
-            __Pyx_GOTREF(__pyx_t_9);
-            __pyx_t_27 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_t_9, NULL);
-            __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-            if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 191, __pyx_L137_except_error)
-            __Pyx_GOTREF(__pyx_t_27);
-            __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_27);
-            __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
-            if (__pyx_t_8 < 0) __PYX_ERR(0, 191, __pyx_L137_except_error)
-            __pyx_t_28 = (!__pyx_t_8);
-            if (unlikely(__pyx_t_28)) {
-              __Pyx_GIVEREF(__pyx_t_3);
-              __Pyx_GIVEREF(__pyx_t_4);
-              __Pyx_XGIVEREF(__pyx_t_15);
-              __Pyx_ErrRestoreWithState(__pyx_t_3, __pyx_t_4, __pyx_t_15);
-              __pyx_t_3 = 0;  __pyx_t_4 = 0;  __pyx_t_15 = 0; 
-              __PYX_ERR(0, 191, __pyx_L137_except_error)
+            if (__Pyx_GetException(&__pyx_t_13, &__pyx_t_2, &__pyx_t_21) < 0) __PYX_ERR(0, 202, __pyx_L139_except_error)
+            __Pyx_XGOTREF(__pyx_t_13);
+            __Pyx_XGOTREF(__pyx_t_2);
+            __Pyx_XGOTREF(__pyx_t_21);
+            __pyx_t_6 = PyTuple_Pack(3, __pyx_t_13, __pyx_t_2, __pyx_t_21); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 202, __pyx_L139_except_error)
+            __Pyx_GOTREF(__pyx_t_6);
+            __pyx_t_14 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_t_6, NULL);
+            __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 202, __pyx_L139_except_error)
+            __Pyx_GOTREF(__pyx_t_14);
+            __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_14);
+            __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+            if (__pyx_t_15 < 0) __PYX_ERR(0, 202, __pyx_L139_except_error)
+            __pyx_t_16 = (!__pyx_t_15);
+            if (unlikely(__pyx_t_16)) {
+              __Pyx_GIVEREF(__pyx_t_13);
+              __Pyx_GIVEREF(__pyx_t_2);
+              __Pyx_XGIVEREF(__pyx_t_21);
+              __Pyx_ErrRestoreWithState(__pyx_t_13, __pyx_t_2, __pyx_t_21);
+              __pyx_t_13 = 0;  __pyx_t_2 = 0;  __pyx_t_21 = 0; 
+              __PYX_ERR(0, 202, __pyx_L139_except_error)
             }
-            __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-            goto __pyx_L136_exception_handled;
+            __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+            goto __pyx_L138_exception_handled;
           }
-          __pyx_L137_except_error:;
-          __Pyx_XGIVEREF(__pyx_t_24);
-          __Pyx_XGIVEREF(__pyx_t_25);
-          __Pyx_XGIVEREF(__pyx_t_26);
-          __Pyx_ExceptionReset(__pyx_t_24, __pyx_t_25, __pyx_t_26);
+          __pyx_L139_except_error:;
+          __Pyx_XGIVEREF(__pyx_t_9);
+          __Pyx_XGIVEREF(__pyx_t_10);
+          __Pyx_XGIVEREF(__pyx_t_11);
+          __Pyx_ExceptionReset(__pyx_t_9, __pyx_t_10, __pyx_t_11);
           goto __pyx_L1_error;
-          __pyx_L136_exception_handled:;
-          __Pyx_XGIVEREF(__pyx_t_24);
-          __Pyx_XGIVEREF(__pyx_t_25);
-          __Pyx_XGIVEREF(__pyx_t_26);
-          __Pyx_ExceptionReset(__pyx_t_24, __pyx_t_25, __pyx_t_26);
-          __pyx_L140_try_end:;
+          __pyx_L138_exception_handled:;
+          __Pyx_XGIVEREF(__pyx_t_9);
+          __Pyx_XGIVEREF(__pyx_t_10);
+          __Pyx_XGIVEREF(__pyx_t_11);
+          __Pyx_ExceptionReset(__pyx_t_9, __pyx_t_10, __pyx_t_11);
+          __pyx_L142_try_end:;
         }
       }
       /*finally:*/ {
         /*normal exit:*/{
-          if (__pyx_t_23) {
-            __pyx_t_26 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_mstate_global->__pyx_tuple[0], NULL);
-            __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-            if (unlikely(!__pyx_t_26)) __PYX_ERR(0, 191, __pyx_L1_error)
-            __Pyx_GOTREF(__pyx_t_26);
-            __Pyx_DECREF(__pyx_t_26); __pyx_t_26 = 0;
+          if (__pyx_t_8) {
+            __pyx_t_11 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_mstate_global->__pyx_tuple[0], NULL);
+            __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+            if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 202, __pyx_L1_error)
+            __Pyx_GOTREF(__pyx_t_11);
+            __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
           }
-          goto __pyx_L134;
+          goto __pyx_L136;
         }
-        __pyx_L134:;
+        __pyx_L136:;
       }
-      goto __pyx_L144;
-      __pyx_L131_error:;
-      __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
+      goto __pyx_L146;
+      __pyx_L133_error:;
+      __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
       goto __pyx_L1_error;
-      __pyx_L144:;
+      __pyx_L146:;
     }
 
-    /* "workbench/ui/single.pyx":190
+    /* "workbench/ui/single.pyx":201
  *         with summary_tab:
  *             overview(active)
  *     if trades_tab.open:             # <<<<<<<<<<<<<<
@@ -11264,20 +11557,20 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
   }
 
-  /* "workbench/ui/single.pyx":193
+  /* "workbench/ui/single.pyx":204
  *         with trades_tab:
  *             trade_inspector(active)
  *     if diagnostics_tab.open:             # <<<<<<<<<<<<<<
  *         with diagnostics_tab:
  *             show_trade_diagnostics(active)
 */
-  __pyx_t_15 = __Pyx_PyObject_GetAttrStr(__pyx_v_diagnostics_tab, __pyx_mstate_global->__pyx_n_u_open); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 193, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_15);
-  __pyx_t_28 = __Pyx_PyObject_IsTrue(__pyx_t_15); if (unlikely((__pyx_t_28 < 0))) __PYX_ERR(0, 193, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-  if (__pyx_t_28) {
+  __pyx_t_21 = __Pyx_PyObject_GetAttrStr(__pyx_v_diagnostics_tab, __pyx_mstate_global->__pyx_n_u_open); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 204, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_21);
+  __pyx_t_16 = __Pyx_PyObject_IsTrue(__pyx_t_21); if (unlikely((__pyx_t_16 < 0))) __PYX_ERR(0, 204, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+  if (__pyx_t_16) {
 
-    /* "workbench/ui/single.pyx":194
+    /* "workbench/ui/single.pyx":205
  *             trade_inspector(active)
  *     if diagnostics_tab.open:
  *         with diagnostics_tab:             # <<<<<<<<<<<<<<
@@ -11285,75 +11578,75 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  *     if comparison_tab.open:
 */
     /*with:*/ {
-      __pyx_t_23 = __Pyx_PyObject_LookupSpecial(__pyx_v_diagnostics_tab, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 194, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_23);
-      __pyx_t_4 = NULL;
-      __pyx_t_3 = __Pyx_PyObject_LookupSpecial(__pyx_v_diagnostics_tab, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 194, __pyx_L146_error)
-      __Pyx_GOTREF(__pyx_t_3);
+      __pyx_t_8 = __Pyx_PyObject_LookupSpecial(__pyx_v_diagnostics_tab, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 205, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_8);
+      __pyx_t_2 = NULL;
+      __pyx_t_13 = __Pyx_PyObject_LookupSpecial(__pyx_v_diagnostics_tab, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 205, __pyx_L148_error)
+      __Pyx_GOTREF(__pyx_t_13);
       __pyx_t_5 = 1;
       #if CYTHON_UNPACK_METHODS
-      if (likely(PyMethod_Check(__pyx_t_3))) {
-        __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_3);
-        assert(__pyx_t_4);
-        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_3);
-        __Pyx_INCREF(__pyx_t_4);
+      if (likely(PyMethod_Check(__pyx_t_13))) {
+        __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_13);
+        assert(__pyx_t_2);
+        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_13);
+        __Pyx_INCREF(__pyx_t_2);
         __Pyx_INCREF(__pyx__function);
-        __Pyx_DECREF_SET(__pyx_t_3, __pyx__function);
+        __Pyx_DECREF_SET(__pyx_t_13, __pyx__function);
         __pyx_t_5 = 0;
       }
       #endif
       {
-        PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
-        __pyx_t_15 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-        __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-        __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-        if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 194, __pyx_L146_error)
-        __Pyx_GOTREF(__pyx_t_15);
+        PyObject *__pyx_callargs[2] = {__pyx_t_2, NULL};
+        __pyx_t_21 = __Pyx_PyObject_FastCall(__pyx_t_13, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+        __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+        __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+        if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 205, __pyx_L148_error)
+        __Pyx_GOTREF(__pyx_t_21);
       }
-      __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
+      __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
       /*try:*/ {
         {
           __Pyx_PyThreadState_declare
           __Pyx_PyThreadState_assign
-          __Pyx_ExceptionSave(&__pyx_t_26, &__pyx_t_25, &__pyx_t_24);
-          __Pyx_XGOTREF(__pyx_t_26);
-          __Pyx_XGOTREF(__pyx_t_25);
-          __Pyx_XGOTREF(__pyx_t_24);
+          __Pyx_ExceptionSave(&__pyx_t_11, &__pyx_t_10, &__pyx_t_9);
+          __Pyx_XGOTREF(__pyx_t_11);
+          __Pyx_XGOTREF(__pyx_t_10);
+          __Pyx_XGOTREF(__pyx_t_9);
           /*try:*/ {
 
-            /* "workbench/ui/single.pyx":195
+            /* "workbench/ui/single.pyx":206
  *     if diagnostics_tab.open:
  *         with diagnostics_tab:
  *             show_trade_diagnostics(active)             # <<<<<<<<<<<<<<
  *     if comparison_tab.open:
  *         with comparison_tab:
 */
-            __pyx_t_3 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_show_trade_diagnostics); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 195, __pyx_L150_error)
-            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_13 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_show_trade_diagnostics); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 206, __pyx_L152_error)
+            __Pyx_GOTREF(__pyx_t_2);
             __pyx_t_5 = 1;
             #if CYTHON_UNPACK_METHODS
-            if (unlikely(PyMethod_Check(__pyx_t_4))) {
-              __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_4);
-              assert(__pyx_t_3);
-              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-              __Pyx_INCREF(__pyx_t_3);
+            if (unlikely(PyMethod_Check(__pyx_t_2))) {
+              __pyx_t_13 = PyMethod_GET_SELF(__pyx_t_2);
+              assert(__pyx_t_13);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+              __Pyx_INCREF(__pyx_t_13);
               __Pyx_INCREF(__pyx__function);
-              __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
               __pyx_t_5 = 0;
             }
             #endif
             {
-              PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_cur_scope->__pyx_v_active};
-              __pyx_t_15 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-              __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-              if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 195, __pyx_L150_error)
-              __Pyx_GOTREF(__pyx_t_15);
+              PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_cur_scope->__pyx_v_active};
+              __pyx_t_21 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+              if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 206, __pyx_L152_error)
+              __Pyx_GOTREF(__pyx_t_21);
             }
-            __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
+            __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
 
-            /* "workbench/ui/single.pyx":194
+            /* "workbench/ui/single.pyx":205
  *             trade_inspector(active)
  *     if diagnostics_tab.open:
  *         with diagnostics_tab:             # <<<<<<<<<<<<<<
@@ -11361,94 +11654,94 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
  *     if comparison_tab.open:
 */
           }
-          __Pyx_XDECREF(__pyx_t_26); __pyx_t_26 = 0;
-          __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
-          __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
-          goto __pyx_L155_try_end;
-          __pyx_L150_error:;
-          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-          __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
           __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+          __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
+          goto __pyx_L157_try_end;
+          __pyx_L152_error:;
+          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
           __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
           __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-          __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-          __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-          __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
           __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
           __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
           __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
           __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+          __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
           __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
           __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+          __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+          __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+          __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+          __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+          __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
           __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
           __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
           __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
           /*except:*/ {
             __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-            if (__Pyx_GetException(&__pyx_t_15, &__pyx_t_4, &__pyx_t_3) < 0) __PYX_ERR(0, 194, __pyx_L152_except_error)
-            __Pyx_XGOTREF(__pyx_t_15);
-            __Pyx_XGOTREF(__pyx_t_4);
-            __Pyx_XGOTREF(__pyx_t_3);
-            __pyx_t_9 = PyTuple_Pack(3, __pyx_t_15, __pyx_t_4, __pyx_t_3); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 194, __pyx_L152_except_error)
-            __Pyx_GOTREF(__pyx_t_9);
-            __pyx_t_27 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_t_9, NULL);
-            __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-            if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 194, __pyx_L152_except_error)
-            __Pyx_GOTREF(__pyx_t_27);
-            __pyx_t_28 = __Pyx_PyObject_IsTrue(__pyx_t_27);
-            __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
-            if (__pyx_t_28 < 0) __PYX_ERR(0, 194, __pyx_L152_except_error)
-            __pyx_t_8 = (!__pyx_t_28);
-            if (unlikely(__pyx_t_8)) {
-              __Pyx_GIVEREF(__pyx_t_15);
-              __Pyx_GIVEREF(__pyx_t_4);
-              __Pyx_XGIVEREF(__pyx_t_3);
-              __Pyx_ErrRestoreWithState(__pyx_t_15, __pyx_t_4, __pyx_t_3);
-              __pyx_t_15 = 0;  __pyx_t_4 = 0;  __pyx_t_3 = 0; 
-              __PYX_ERR(0, 194, __pyx_L152_except_error)
+            if (__Pyx_GetException(&__pyx_t_21, &__pyx_t_2, &__pyx_t_13) < 0) __PYX_ERR(0, 205, __pyx_L154_except_error)
+            __Pyx_XGOTREF(__pyx_t_21);
+            __Pyx_XGOTREF(__pyx_t_2);
+            __Pyx_XGOTREF(__pyx_t_13);
+            __pyx_t_6 = PyTuple_Pack(3, __pyx_t_21, __pyx_t_2, __pyx_t_13); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 205, __pyx_L154_except_error)
+            __Pyx_GOTREF(__pyx_t_6);
+            __pyx_t_14 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_t_6, NULL);
+            __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 205, __pyx_L154_except_error)
+            __Pyx_GOTREF(__pyx_t_14);
+            __pyx_t_16 = __Pyx_PyObject_IsTrue(__pyx_t_14);
+            __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+            if (__pyx_t_16 < 0) __PYX_ERR(0, 205, __pyx_L154_except_error)
+            __pyx_t_15 = (!__pyx_t_16);
+            if (unlikely(__pyx_t_15)) {
+              __Pyx_GIVEREF(__pyx_t_21);
+              __Pyx_GIVEREF(__pyx_t_2);
+              __Pyx_XGIVEREF(__pyx_t_13);
+              __Pyx_ErrRestoreWithState(__pyx_t_21, __pyx_t_2, __pyx_t_13);
+              __pyx_t_21 = 0;  __pyx_t_2 = 0;  __pyx_t_13 = 0; 
+              __PYX_ERR(0, 205, __pyx_L154_except_error)
             }
-            __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-            goto __pyx_L151_exception_handled;
+            __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+            goto __pyx_L153_exception_handled;
           }
-          __pyx_L152_except_error:;
-          __Pyx_XGIVEREF(__pyx_t_26);
-          __Pyx_XGIVEREF(__pyx_t_25);
-          __Pyx_XGIVEREF(__pyx_t_24);
-          __Pyx_ExceptionReset(__pyx_t_26, __pyx_t_25, __pyx_t_24);
+          __pyx_L154_except_error:;
+          __Pyx_XGIVEREF(__pyx_t_11);
+          __Pyx_XGIVEREF(__pyx_t_10);
+          __Pyx_XGIVEREF(__pyx_t_9);
+          __Pyx_ExceptionReset(__pyx_t_11, __pyx_t_10, __pyx_t_9);
           goto __pyx_L1_error;
-          __pyx_L151_exception_handled:;
-          __Pyx_XGIVEREF(__pyx_t_26);
-          __Pyx_XGIVEREF(__pyx_t_25);
-          __Pyx_XGIVEREF(__pyx_t_24);
-          __Pyx_ExceptionReset(__pyx_t_26, __pyx_t_25, __pyx_t_24);
-          __pyx_L155_try_end:;
+          __pyx_L153_exception_handled:;
+          __Pyx_XGIVEREF(__pyx_t_11);
+          __Pyx_XGIVEREF(__pyx_t_10);
+          __Pyx_XGIVEREF(__pyx_t_9);
+          __Pyx_ExceptionReset(__pyx_t_11, __pyx_t_10, __pyx_t_9);
+          __pyx_L157_try_end:;
         }
       }
       /*finally:*/ {
         /*normal exit:*/{
-          if (__pyx_t_23) {
-            __pyx_t_24 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_mstate_global->__pyx_tuple[0], NULL);
-            __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-            if (unlikely(!__pyx_t_24)) __PYX_ERR(0, 194, __pyx_L1_error)
-            __Pyx_GOTREF(__pyx_t_24);
-            __Pyx_DECREF(__pyx_t_24); __pyx_t_24 = 0;
+          if (__pyx_t_8) {
+            __pyx_t_9 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_mstate_global->__pyx_tuple[0], NULL);
+            __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+            if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 205, __pyx_L1_error)
+            __Pyx_GOTREF(__pyx_t_9);
+            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
           }
-          goto __pyx_L149;
+          goto __pyx_L151;
         }
-        __pyx_L149:;
+        __pyx_L151:;
       }
-      goto __pyx_L159;
-      __pyx_L146_error:;
-      __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
+      goto __pyx_L161;
+      __pyx_L148_error:;
+      __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
       goto __pyx_L1_error;
-      __pyx_L159:;
+      __pyx_L161:;
     }
 
-    /* "workbench/ui/single.pyx":193
+    /* "workbench/ui/single.pyx":204
  *         with trades_tab:
  *             trade_inspector(active)
  *     if diagnostics_tab.open:             # <<<<<<<<<<<<<<
@@ -11457,187 +11750,187 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
   }
 
-  /* "workbench/ui/single.pyx":196
+  /* "workbench/ui/single.pyx":207
  *         with diagnostics_tab:
  *             show_trade_diagnostics(active)
  *     if comparison_tab.open:             # <<<<<<<<<<<<<<
  *         with comparison_tab:
  *             compare_runs(saved_runs)
 */
-  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_v_comparison_tab, __pyx_mstate_global->__pyx_n_u_open); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 196, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_3); if (unlikely((__pyx_t_8 < 0))) __PYX_ERR(0, 196, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-  if (__pyx_t_8) {
+  __pyx_t_13 = __Pyx_PyObject_GetAttrStr(__pyx_v_comparison_tab, __pyx_mstate_global->__pyx_n_u_open); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 207, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_13); if (unlikely((__pyx_t_15 < 0))) __PYX_ERR(0, 207, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  if (__pyx_t_15) {
 
-    /* "workbench/ui/single.pyx":197
+    /* "workbench/ui/single.pyx":208
  *             show_trade_diagnostics(active)
  *     if comparison_tab.open:
  *         with comparison_tab:             # <<<<<<<<<<<<<<
  *             compare_runs(saved_runs)
 */
     /*with:*/ {
-      __pyx_t_23 = __Pyx_PyObject_LookupSpecial(__pyx_v_comparison_tab, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_23)) __PYX_ERR(0, 197, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_23);
-      __pyx_t_4 = NULL;
-      __pyx_t_15 = __Pyx_PyObject_LookupSpecial(__pyx_v_comparison_tab, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_15)) __PYX_ERR(0, 197, __pyx_L161_error)
-      __Pyx_GOTREF(__pyx_t_15);
+      __pyx_t_8 = __Pyx_PyObject_LookupSpecial(__pyx_v_comparison_tab, __pyx_mstate_global->__pyx_n_u_exit); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 208, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_8);
+      __pyx_t_2 = NULL;
+      __pyx_t_21 = __Pyx_PyObject_LookupSpecial(__pyx_v_comparison_tab, __pyx_mstate_global->__pyx_n_u_enter); if (unlikely(!__pyx_t_21)) __PYX_ERR(0, 208, __pyx_L163_error)
+      __Pyx_GOTREF(__pyx_t_21);
       __pyx_t_5 = 1;
       #if CYTHON_UNPACK_METHODS
-      if (likely(PyMethod_Check(__pyx_t_15))) {
-        __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_15);
-        assert(__pyx_t_4);
-        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_15);
-        __Pyx_INCREF(__pyx_t_4);
+      if (likely(PyMethod_Check(__pyx_t_21))) {
+        __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_21);
+        assert(__pyx_t_2);
+        PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_21);
+        __Pyx_INCREF(__pyx_t_2);
         __Pyx_INCREF(__pyx__function);
-        __Pyx_DECREF_SET(__pyx_t_15, __pyx__function);
+        __Pyx_DECREF_SET(__pyx_t_21, __pyx__function);
         __pyx_t_5 = 0;
       }
       #endif
       {
-        PyObject *__pyx_callargs[2] = {__pyx_t_4, NULL};
-        __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_15, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-        __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-        __Pyx_DECREF(__pyx_t_15); __pyx_t_15 = 0;
-        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 197, __pyx_L161_error)
-        __Pyx_GOTREF(__pyx_t_3);
+        PyObject *__pyx_callargs[2] = {__pyx_t_2, NULL};
+        __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_21, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+        __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+        __Pyx_DECREF(__pyx_t_21); __pyx_t_21 = 0;
+        if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 208, __pyx_L163_error)
+        __Pyx_GOTREF(__pyx_t_13);
       }
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+      __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
       /*try:*/ {
         {
           __Pyx_PyThreadState_declare
           __Pyx_PyThreadState_assign
-          __Pyx_ExceptionSave(&__pyx_t_24, &__pyx_t_25, &__pyx_t_26);
-          __Pyx_XGOTREF(__pyx_t_24);
-          __Pyx_XGOTREF(__pyx_t_25);
-          __Pyx_XGOTREF(__pyx_t_26);
+          __Pyx_ExceptionSave(&__pyx_t_9, &__pyx_t_10, &__pyx_t_11);
+          __Pyx_XGOTREF(__pyx_t_9);
+          __Pyx_XGOTREF(__pyx_t_10);
+          __Pyx_XGOTREF(__pyx_t_11);
           /*try:*/ {
 
-            /* "workbench/ui/single.pyx":198
+            /* "workbench/ui/single.pyx":209
  *     if comparison_tab.open:
  *         with comparison_tab:
  *             compare_runs(saved_runs)             # <<<<<<<<<<<<<<
 */
-            __pyx_t_15 = NULL;
-            __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_compare_runs); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 198, __pyx_L165_error)
-            __Pyx_GOTREF(__pyx_t_4);
+            __pyx_t_21 = NULL;
+            __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_compare_runs); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 209, __pyx_L167_error)
+            __Pyx_GOTREF(__pyx_t_2);
             __pyx_t_5 = 1;
             #if CYTHON_UNPACK_METHODS
-            if (unlikely(PyMethod_Check(__pyx_t_4))) {
-              __pyx_t_15 = PyMethod_GET_SELF(__pyx_t_4);
-              assert(__pyx_t_15);
-              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-              __Pyx_INCREF(__pyx_t_15);
+            if (unlikely(PyMethod_Check(__pyx_t_2))) {
+              __pyx_t_21 = PyMethod_GET_SELF(__pyx_t_2);
+              assert(__pyx_t_21);
+              PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_2);
+              __Pyx_INCREF(__pyx_t_21);
               __Pyx_INCREF(__pyx__function);
-              __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
+              __Pyx_DECREF_SET(__pyx_t_2, __pyx__function);
               __pyx_t_5 = 0;
             }
             #endif
             {
-              PyObject *__pyx_callargs[2] = {__pyx_t_15, __pyx_v_saved_runs};
-              __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-              __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-              __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-              if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 198, __pyx_L165_error)
-              __Pyx_GOTREF(__pyx_t_3);
+              PyObject *__pyx_callargs[2] = {__pyx_t_21, __pyx_v_saved_runs};
+              __pyx_t_13 = __Pyx_PyObject_FastCall(__pyx_t_2, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+              __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+              __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+              if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 209, __pyx_L167_error)
+              __Pyx_GOTREF(__pyx_t_13);
             }
-            __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+            __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-            /* "workbench/ui/single.pyx":197
+            /* "workbench/ui/single.pyx":208
  *             show_trade_diagnostics(active)
  *     if comparison_tab.open:
  *         with comparison_tab:             # <<<<<<<<<<<<<<
  *             compare_runs(saved_runs)
 */
           }
-          __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
-          __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
-          __Pyx_XDECREF(__pyx_t_26); __pyx_t_26 = 0;
-          goto __pyx_L170_try_end;
-          __pyx_L165_error:;
-          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
           __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
           __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+          goto __pyx_L172_try_end;
+          __pyx_L167_error:;
+          __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
           __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
           __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-          __Pyx_XDECREF(__pyx_t_14); __pyx_t_14 = 0;
-          __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-          __Pyx_XDECREF(__pyx_t_16); __pyx_t_16 = 0;
           __Pyx_XDECREF(__pyx_t_17); __pyx_t_17 = 0;
           __Pyx_XDECREF(__pyx_t_18); __pyx_t_18 = 0;
           __Pyx_XDECREF(__pyx_t_19); __pyx_t_19 = 0;
           __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+          __Pyx_XDECREF(__pyx_t_20); __pyx_t_20 = 0;
           __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
           __Pyx_XDECREF(__pyx_t_22); __pyx_t_22 = 0;
+          __Pyx_XDECREF(__pyx_t_23); __pyx_t_23 = 0;
+          __Pyx_XDECREF(__pyx_t_24); __pyx_t_24 = 0;
+          __Pyx_XDECREF(__pyx_t_25); __pyx_t_25 = 0;
+          __Pyx_XDECREF(__pyx_t_27); __pyx_t_27 = 0;
+          __Pyx_XDECREF(__pyx_t_28); __pyx_t_28 = 0;
           __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
           __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
           __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-          __Pyx_XDECREF(__pyx_t_9); __pyx_t_9 = 0;
           /*except:*/ {
             __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
-            if (__Pyx_GetException(&__pyx_t_3, &__pyx_t_4, &__pyx_t_15) < 0) __PYX_ERR(0, 197, __pyx_L167_except_error)
-            __Pyx_XGOTREF(__pyx_t_3);
-            __Pyx_XGOTREF(__pyx_t_4);
-            __Pyx_XGOTREF(__pyx_t_15);
-            __pyx_t_9 = PyTuple_Pack(3, __pyx_t_3, __pyx_t_4, __pyx_t_15); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 197, __pyx_L167_except_error)
-            __Pyx_GOTREF(__pyx_t_9);
-            __pyx_t_27 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_t_9, NULL);
-            __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-            __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-            if (unlikely(!__pyx_t_27)) __PYX_ERR(0, 197, __pyx_L167_except_error)
-            __Pyx_GOTREF(__pyx_t_27);
-            __pyx_t_8 = __Pyx_PyObject_IsTrue(__pyx_t_27);
-            __Pyx_DECREF(__pyx_t_27); __pyx_t_27 = 0;
-            if (__pyx_t_8 < 0) __PYX_ERR(0, 197, __pyx_L167_except_error)
-            __pyx_t_28 = (!__pyx_t_8);
-            if (unlikely(__pyx_t_28)) {
-              __Pyx_GIVEREF(__pyx_t_3);
-              __Pyx_GIVEREF(__pyx_t_4);
-              __Pyx_XGIVEREF(__pyx_t_15);
-              __Pyx_ErrRestoreWithState(__pyx_t_3, __pyx_t_4, __pyx_t_15);
-              __pyx_t_3 = 0;  __pyx_t_4 = 0;  __pyx_t_15 = 0; 
-              __PYX_ERR(0, 197, __pyx_L167_except_error)
+            if (__Pyx_GetException(&__pyx_t_13, &__pyx_t_2, &__pyx_t_21) < 0) __PYX_ERR(0, 208, __pyx_L169_except_error)
+            __Pyx_XGOTREF(__pyx_t_13);
+            __Pyx_XGOTREF(__pyx_t_2);
+            __Pyx_XGOTREF(__pyx_t_21);
+            __pyx_t_6 = PyTuple_Pack(3, __pyx_t_13, __pyx_t_2, __pyx_t_21); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 208, __pyx_L169_except_error)
+            __Pyx_GOTREF(__pyx_t_6);
+            __pyx_t_14 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_t_6, NULL);
+            __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+            __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+            if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 208, __pyx_L169_except_error)
+            __Pyx_GOTREF(__pyx_t_14);
+            __pyx_t_15 = __Pyx_PyObject_IsTrue(__pyx_t_14);
+            __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+            if (__pyx_t_15 < 0) __PYX_ERR(0, 208, __pyx_L169_except_error)
+            __pyx_t_16 = (!__pyx_t_15);
+            if (unlikely(__pyx_t_16)) {
+              __Pyx_GIVEREF(__pyx_t_13);
+              __Pyx_GIVEREF(__pyx_t_2);
+              __Pyx_XGIVEREF(__pyx_t_21);
+              __Pyx_ErrRestoreWithState(__pyx_t_13, __pyx_t_2, __pyx_t_21);
+              __pyx_t_13 = 0;  __pyx_t_2 = 0;  __pyx_t_21 = 0; 
+              __PYX_ERR(0, 208, __pyx_L169_except_error)
             }
-            __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
-            __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-            __Pyx_XDECREF(__pyx_t_15); __pyx_t_15 = 0;
-            goto __pyx_L166_exception_handled;
+            __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
+            __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
+            __Pyx_XDECREF(__pyx_t_21); __pyx_t_21 = 0;
+            goto __pyx_L168_exception_handled;
           }
-          __pyx_L167_except_error:;
-          __Pyx_XGIVEREF(__pyx_t_24);
-          __Pyx_XGIVEREF(__pyx_t_25);
-          __Pyx_XGIVEREF(__pyx_t_26);
-          __Pyx_ExceptionReset(__pyx_t_24, __pyx_t_25, __pyx_t_26);
+          __pyx_L169_except_error:;
+          __Pyx_XGIVEREF(__pyx_t_9);
+          __Pyx_XGIVEREF(__pyx_t_10);
+          __Pyx_XGIVEREF(__pyx_t_11);
+          __Pyx_ExceptionReset(__pyx_t_9, __pyx_t_10, __pyx_t_11);
           goto __pyx_L1_error;
-          __pyx_L166_exception_handled:;
-          __Pyx_XGIVEREF(__pyx_t_24);
-          __Pyx_XGIVEREF(__pyx_t_25);
-          __Pyx_XGIVEREF(__pyx_t_26);
-          __Pyx_ExceptionReset(__pyx_t_24, __pyx_t_25, __pyx_t_26);
-          __pyx_L170_try_end:;
+          __pyx_L168_exception_handled:;
+          __Pyx_XGIVEREF(__pyx_t_9);
+          __Pyx_XGIVEREF(__pyx_t_10);
+          __Pyx_XGIVEREF(__pyx_t_11);
+          __Pyx_ExceptionReset(__pyx_t_9, __pyx_t_10, __pyx_t_11);
+          __pyx_L172_try_end:;
         }
       }
       /*finally:*/ {
         /*normal exit:*/{
-          if (__pyx_t_23) {
-            __pyx_t_26 = __Pyx_PyObject_Call(__pyx_t_23, __pyx_mstate_global->__pyx_tuple[0], NULL);
-            __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
-            if (unlikely(!__pyx_t_26)) __PYX_ERR(0, 197, __pyx_L1_error)
-            __Pyx_GOTREF(__pyx_t_26);
-            __Pyx_DECREF(__pyx_t_26); __pyx_t_26 = 0;
+          if (__pyx_t_8) {
+            __pyx_t_11 = __Pyx_PyObject_Call(__pyx_t_8, __pyx_mstate_global->__pyx_tuple[0], NULL);
+            __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+            if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 208, __pyx_L1_error)
+            __Pyx_GOTREF(__pyx_t_11);
+            __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
           }
-          goto __pyx_L164;
+          goto __pyx_L166;
         }
-        __pyx_L164:;
+        __pyx_L166:;
       }
-      goto __pyx_L174;
-      __pyx_L161_error:;
-      __Pyx_DECREF(__pyx_t_23); __pyx_t_23 = 0;
+      goto __pyx_L176;
+      __pyx_L163_error:;
+      __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
       goto __pyx_L1_error;
-      __pyx_L174:;
+      __pyx_L176:;
     }
 
-    /* "workbench/ui/single.pyx":196
+    /* "workbench/ui/single.pyx":207
  *         with diagnostics_tab:
  *             show_trade_diagnostics(active)
  *     if comparison_tab.open:             # <<<<<<<<<<<<<<
@@ -11646,12 +11939,12 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
 */
   }
 
-  /* "workbench/ui/single.pyx":119
+  /* "workbench/ui/single.pyx":124
  * 
  * 
  * def single_workbench() -> None:             # <<<<<<<<<<<<<<
  *     st.caption("Daily strategy research, backtesting, and trade analysis")
- *     dataset, bars, settings = dataset_controls()
+ *     workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])
 */
 
   /* function exit code */
@@ -11663,32 +11956,33 @@ static PyObject *__pyx_pf_9workbench_2ui_6single_6single_workbench(CYTHON_UNUSED
   __Pyx_XDECREF(__pyx_t_3);
   __Pyx_XDECREF(__pyx_t_4);
   __Pyx_XDECREF(__pyx_t_6);
-  __Pyx_XDECREF(__pyx_t_9);
-  __Pyx_XDECREF(__pyx_t_10);
-  __Pyx_XDECREF(__pyx_t_11);
   __Pyx_XDECREF(__pyx_t_12);
   __Pyx_XDECREF(__pyx_t_13);
-  __Pyx_XDECREF(__pyx_t_14);
-  __Pyx_XDECREF(__pyx_t_15);
-  __Pyx_XDECREF(__pyx_t_16);
   __Pyx_XDECREF(__pyx_t_17);
   __Pyx_XDECREF(__pyx_t_18);
   __Pyx_XDECREF(__pyx_t_19);
+  __Pyx_XDECREF(__pyx_t_20);
   __Pyx_XDECREF(__pyx_t_21);
   __Pyx_XDECREF(__pyx_t_22);
+  __Pyx_XDECREF(__pyx_t_23);
+  __Pyx_XDECREF(__pyx_t_24);
+  __Pyx_XDECREF(__pyx_t_25);
+  __Pyx_XDECREF(__pyx_t_27);
+  __Pyx_XDECREF(__pyx_t_28);
   __Pyx_AddTraceback("workbench.ui.single.single_workbench", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
+  __Pyx_XDECREF(__pyx_v_workflow);
   __Pyx_XDECREF(__pyx_v_dataset);
   __Pyx_XDECREF(__pyx_v_bars);
   __Pyx_XDECREF(__pyx_v_settings);
-  __Pyx_XDECREF(__pyx_v_saved_runs);
-  __Pyx_XDECREF(__pyx_v_demo);
   __Pyx_XDECREF(__pyx_v_name);
   __Pyx_XDECREF(__pyx_v_code_column);
   __Pyx_XDECREF(__pyx_v_params_column);
   __Pyx_XDECREF(__pyx_v_code);
   __Pyx_XDECREF(__pyx_v_params_text);
+  __Pyx_XDECREF(__pyx_v_saved_runs);
+  __Pyx_XDECREF(__pyx_v_demo);
   __Pyx_XDECREF(__pyx_v_button);
   __Pyx_XDECREF(__pyx_v_history);
   __Pyx_XDECREF(__pyx_v__);
@@ -11934,15 +12228,15 @@ static int __Pyx_modinit_type_init_code(__pyx_mstatetype *__pyx_mstate) {
   __Pyx_RefNannySetupContext("__Pyx_modinit_type_init_code", 0);
   /*--- Type init code ---*/
   #if CYTHON_USE_TYPE_SPECS
-  __pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench = (PyTypeObject *) __Pyx_PyType_FromModuleAndSpec(__pyx_m, &__pyx_type_9workbench_2ui_6single___pyx_scope_struct__single_workbench_spec, NULL); if (unlikely(!__pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench)) __PYX_ERR(0, 119, __pyx_L1_error)
-  if (__Pyx_fix_up_extension_type_from_spec(&__pyx_type_9workbench_2ui_6single___pyx_scope_struct__single_workbench_spec, __pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench) < 0) __PYX_ERR(0, 119, __pyx_L1_error)
+  __pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench = (PyTypeObject *) __Pyx_PyType_FromModuleAndSpec(__pyx_m, &__pyx_type_9workbench_2ui_6single___pyx_scope_struct__single_workbench_spec, NULL); if (unlikely(!__pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench)) __PYX_ERR(0, 124, __pyx_L1_error)
+  if (__Pyx_fix_up_extension_type_from_spec(&__pyx_type_9workbench_2ui_6single___pyx_scope_struct__single_workbench_spec, __pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench) < 0) __PYX_ERR(0, 124, __pyx_L1_error)
   #else
   __pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench = &__pyx_type_9workbench_2ui_6single___pyx_scope_struct__single_workbench;
   #endif
   #if !CYTHON_COMPILING_IN_LIMITED_API
   #endif
   #if !CYTHON_USE_TYPE_SPECS
-  if (__Pyx_PyType_Ready(__pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench) < 0) __PYX_ERR(0, 119, __pyx_L1_error)
+  if (__Pyx_PyType_Ready(__pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench) < 0) __PYX_ERR(0, 124, __pyx_L1_error)
   #endif
   #if !CYTHON_COMPILING_IN_LIMITED_API
   if ((CYTHON_USE_TYPE_SLOTS && CYTHON_USE_PYTYPE_LOOKUP) && likely(!__pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench->tp_dictoffset && __pyx_mstate->__pyx_ptype_9workbench_2ui_6single___pyx_scope_struct__single_workbench->tp_getattro == PyObject_GenericGetAttr)) {
@@ -12540,7 +12834,7 @@ __Pyx_RefNannySetupContext("PyInit_single", 0);
  * from workbench.ui.charts import equity_chart, risk_chart
  * from workbench.ui.comparisons import compare_runs             # <<<<<<<<<<<<<<
  * from workbench.ui.shared import PLOT_CONFIG, example_data, format_metric, imported_data, metric_table
- * from workbench.ui.trades import show_trade_diagnostics, trade_inspector
+ * from workbench.ui.walk_forward import walk_forward_view
 */
   __pyx_t_2 = __Pyx_PyList_Pack(1, __pyx_mstate_global->__pyx_n_u_compare_runs); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 19, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -12557,8 +12851,8 @@ __Pyx_RefNannySetupContext("PyInit_single", 0);
  * from workbench.ui.charts import equity_chart, risk_chart
  * from workbench.ui.comparisons import compare_runs
  * from workbench.ui.shared import PLOT_CONFIG, example_data, format_metric, imported_data, metric_table             # <<<<<<<<<<<<<<
+ * from workbench.ui.walk_forward import walk_forward_view
  * from workbench.ui.trades import show_trade_diagnostics, trade_inspector
- * 
 */
   __pyx_t_3 = __Pyx_PyList_Pack(5, __pyx_mstate_global->__pyx_n_u_PLOT_CONFIG, __pyx_mstate_global->__pyx_n_u_example_data, __pyx_mstate_global->__pyx_n_u_format_metric, __pyx_mstate_global->__pyx_n_u_imported_data, __pyx_mstate_global->__pyx_n_u_metric_table); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 20, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
@@ -12590,120 +12884,143 @@ __Pyx_RefNannySetupContext("PyInit_single", 0);
   /* "workbench/ui/single.pyx":21
  * from workbench.ui.comparisons import compare_runs
  * from workbench.ui.shared import PLOT_CONFIG, example_data, format_metric, imported_data, metric_table
+ * from workbench.ui.walk_forward import walk_forward_view             # <<<<<<<<<<<<<<
+ * from workbench.ui.trades import show_trade_diagnostics, trade_inspector
+ * 
+*/
+  __pyx_t_2 = __Pyx_PyList_Pack(1, __pyx_mstate_global->__pyx_n_u_walk_forward_view); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 21, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_3 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_workbench_ui_walk_forward, __pyx_t_2, 0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 21, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  __pyx_t_2 = __Pyx_ImportFrom(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_walk_forward_view); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 21, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_walk_forward_view, __pyx_t_2) < 0) __PYX_ERR(0, 21, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+
+  /* "workbench/ui/single.pyx":22
+ * from workbench.ui.shared import PLOT_CONFIG, example_data, format_metric, imported_data, metric_table
+ * from workbench.ui.walk_forward import walk_forward_view
  * from workbench.ui.trades import show_trade_diagnostics, trade_inspector             # <<<<<<<<<<<<<<
  * 
  * 
 */
-  __pyx_t_2 = __Pyx_PyList_Pack(2, __pyx_mstate_global->__pyx_n_u_show_trade_diagnostics, __pyx_mstate_global->__pyx_n_u_trade_inspector); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 21, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_3 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_workbench_ui_trades, __pyx_t_2, 0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 21, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyList_Pack(2, __pyx_mstate_global->__pyx_n_u_show_trade_diagnostics, __pyx_mstate_global->__pyx_n_u_trade_inspector); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 22, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_ImportFrom(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_show_trade_diagnostics); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 21, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_workbench_ui_trades, __pyx_t_3, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 22, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_show_trade_diagnostics, __pyx_t_2) < 0) __PYX_ERR(0, 21, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_ImportFrom(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_trade_inspector); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 21, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_trade_inspector, __pyx_t_2) < 0) __PYX_ERR(0, 21, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __pyx_t_3 = __Pyx_ImportFrom(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_show_trade_diagnostics); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 22, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_show_trade_diagnostics, __pyx_t_3) < 0) __PYX_ERR(0, 22, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __pyx_t_3 = __Pyx_ImportFrom(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_trade_inspector); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 22, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_trade_inspector, __pyx_t_3) < 0) __PYX_ERR(0, 22, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":24
+  /* "workbench/ui/single.pyx":25
  * 
  * 
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,             # <<<<<<<<<<<<<<
  *              params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:
  *     with warnings.catch_warnings(record=True) as caught:
 */
-  __pyx_t_3 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 24, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_2 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 25, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
 
-  /* "workbench/ui/single.pyx":25
+  /* "workbench/ui/single.pyx":26
  * 
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,
  *              params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:             # <<<<<<<<<<<<<<
  *     with warnings.catch_warnings(record=True) as caught:
  *         run = execute(name, dataset, bars, code, params, settings, selection=selection)
 */
-  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_selection, Py_None) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_selection, Py_None) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
 
-  /* "workbench/ui/single.pyx":24
+  /* "workbench/ui/single.pyx":25
  * 
  * 
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,             # <<<<<<<<<<<<<<
  *              params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:
  *     with warnings.catch_warnings(record=True) as caught:
 */
-  __pyx_t_2 = __Pyx_PyDict_NewPresized(8); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 24, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_name, __pyx_mstate_global->__pyx_n_u_str) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_dataset, __pyx_mstate_global->__pyx_n_u_Dataset) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_bars, __pyx_mstate_global->__pyx_kp_u_pd_DataFrame) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_code, __pyx_mstate_global->__pyx_n_u_str) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_params, __pyx_mstate_global->__pyx_n_u_dict) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_settings, __pyx_mstate_global->__pyx_n_u_Settings) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_selection, __pyx_mstate_global->__pyx_kp_u_dict_None) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_return, __pyx_mstate_global->__pyx_n_u_Experiment) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_1make_run, 0, __pyx_mstate_global->__pyx_n_u_make_run, NULL, __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 24, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyDict_NewPresized(8); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 25, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_name, __pyx_mstate_global->__pyx_n_u_str) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dataset, __pyx_mstate_global->__pyx_n_u_Dataset) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_bars, __pyx_mstate_global->__pyx_kp_u_pd_DataFrame) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_code, __pyx_mstate_global->__pyx_n_u_str) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_params, __pyx_mstate_global->__pyx_n_u_dict) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_settings, __pyx_mstate_global->__pyx_n_u_Settings) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_selection, __pyx_mstate_global->__pyx_kp_u_dict_None) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_return, __pyx_mstate_global->__pyx_n_u_Experiment) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_1make_run, 0, __pyx_mstate_global->__pyx_n_u_make_run, NULL, __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 25, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __Pyx_CyFunction_SetDefaultsKwDict(__pyx_t_4, __pyx_t_3);
-  __Pyx_CyFunction_SetAnnotationsDict(__pyx_t_4, __pyx_t_2);
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __Pyx_CyFunction_SetDefaultsKwDict(__pyx_t_4, __pyx_t_2);
+  __Pyx_CyFunction_SetAnnotationsDict(__pyx_t_4, __pyx_t_3);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_make_run, __pyx_t_4) < 0) __PYX_ERR(0, 24, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_make_run, __pyx_t_4) < 0) __PYX_ERR(0, 25, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "workbench/ui/single.pyx":35
+  /* "workbench/ui/single.pyx":36
  * 
  * 
- * def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:             # <<<<<<<<<<<<<<
+ * def dataset_controls(*, walk_forward=False) -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:             # <<<<<<<<<<<<<<
  *     with st.sidebar:
  *         st.header("Backtest setup")
 */
-  __pyx_t_4 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 35, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 36, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  if (PyDict_SetItem(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_return, __pyx_mstate_global->__pyx_kp_u_tuple_Dataset_None_pd_DataFrame) < 0) __PYX_ERR(0, 35, __pyx_L1_error)
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_3dataset_controls, 0, __pyx_mstate_global->__pyx_n_u_dataset_controls, NULL, __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 35, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_walk_forward, ((PyObject*)Py_False)) < 0) __PYX_ERR(0, 36, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 36, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_return, __pyx_mstate_global->__pyx_kp_u_tuple_Dataset_None_pd_DataFrame) < 0) __PYX_ERR(0, 36, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_3dataset_controls, 0, __pyx_mstate_global->__pyx_n_u_dataset_controls, NULL, __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 36, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __Pyx_CyFunction_SetAnnotationsDict(__pyx_t_2, __pyx_t_4);
+  __Pyx_CyFunction_SetDefaultsKwDict(__pyx_t_2, __pyx_t_4);
+  __Pyx_CyFunction_SetAnnotationsDict(__pyx_t_2, __pyx_t_3);
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dataset_controls, __pyx_t_2) < 0) __PYX_ERR(0, 35, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dataset_controls, __pyx_t_2) < 0) __PYX_ERR(0, 36, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "workbench/ui/single.pyx":89
+  /* "workbench/ui/single.pyx":94
  * 
  * 
  * def overview(run: Experiment) -> None:             # <<<<<<<<<<<<<<
  *     result, settings = run.result, run.settings
  *     full = performance(result, settings)
 */
-  __pyx_t_2 = __Pyx_PyDict_NewPresized(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 89, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyDict_NewPresized(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 94, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_run, __pyx_mstate_global->__pyx_n_u_Experiment) < 0) __PYX_ERR(0, 89, __pyx_L1_error)
-  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_return, __pyx_mstate_global->__pyx_n_u_None) < 0) __PYX_ERR(0, 89, __pyx_L1_error)
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_5overview, 0, __pyx_mstate_global->__pyx_n_u_overview, NULL, __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 89, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __Pyx_CyFunction_SetAnnotationsDict(__pyx_t_4, __pyx_t_2);
+  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_run, __pyx_mstate_global->__pyx_n_u_Experiment) < 0) __PYX_ERR(0, 94, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_return, __pyx_mstate_global->__pyx_n_u_None) < 0) __PYX_ERR(0, 94, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_5overview, 0, __pyx_mstate_global->__pyx_n_u_overview, NULL, __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 94, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_CyFunction_SetAnnotationsDict(__pyx_t_3, __pyx_t_2);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_overview, __pyx_t_4) < 0) __PYX_ERR(0, 89, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_overview, __pyx_t_3) < 0) __PYX_ERR(0, 94, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
 
-  /* "workbench/ui/single.pyx":119
+  /* "workbench/ui/single.pyx":124
  * 
  * 
  * def single_workbench() -> None:             # <<<<<<<<<<<<<<
  *     st.caption("Daily strategy research, backtesting, and trade analysis")
- *     dataset, bars, settings = dataset_controls()
+ *     workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])
 */
-  __pyx_t_4 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 119, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  if (PyDict_SetItem(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_return, __pyx_mstate_global->__pyx_n_u_None) < 0) __PYX_ERR(0, 119, __pyx_L1_error)
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_7single_workbench, 0, __pyx_mstate_global->__pyx_n_u_single_workbench, NULL, __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 119, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyDict_NewPresized(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 124, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_return, __pyx_mstate_global->__pyx_n_u_None) < 0) __PYX_ERR(0, 124, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_9workbench_2ui_6single_7single_workbench, 0, __pyx_mstate_global->__pyx_n_u_single_workbench, NULL, __pyx_mstate_global->__pyx_n_u_workbench_ui_single, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 124, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __Pyx_CyFunction_SetAnnotationsDict(__pyx_t_2, __pyx_t_4);
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_single_workbench, __pyx_t_2) < 0) __PYX_ERR(0, 119, __pyx_L1_error)
+  __Pyx_CyFunction_SetAnnotationsDict(__pyx_t_2, __pyx_t_3);
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_single_workbench, __pyx_t_2) < 0) __PYX_ERR(0, 124, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "workbench/ui/single.pyx":1
@@ -12778,6 +13095,7 @@ static const char * const __pyx_string_tab_encodings[] = { 0 };
 static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_, sizeof(__pyx_k_), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_ */
   {__pyx_k_2, sizeof(__pyx_k_2), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_2 */
+  {__pyx_k_Backtest, sizeof(__pyx_k_Backtest), 0, 1, 1}, /* PyObject cname: __pyx_n_u_Backtest */
   {__pyx_k_Backtest_failed, sizeof(__pyx_k_Backtest_failed), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Backtest_failed */
   {__pyx_k_Backtest_setup, sizeof(__pyx_k_Backtest_setup), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Backtest_setup */
   {__pyx_k_Benchmark_return, sizeof(__pyx_k_Benchmark_return), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Benchmark_return */
@@ -12800,6 +13118,7 @@ static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_ENGINE_VERSION, sizeof(__pyx_k_ENGINE_VERSION), 0, 1, 1}, /* PyObject cname: __pyx_n_u_ENGINE_VERSION */
   {__pyx_k_Equity_vs_benchmark, sizeof(__pyx_k_Equity_vs_benchmark), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Equity_vs_benchmark */
   {__pyx_k_Error_details, sizeof(__pyx_k_Error_details), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Error_details */
+  {__pyx_k_Evaluation, sizeof(__pyx_k_Evaluation), 0, 1, 1}, /* PyObject cname: __pyx_n_u_Evaluation */
   {__pyx_k_Execution_delay_sessions, sizeof(__pyx_k_Execution_delay_sessions), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Execution_delay_sessions */
   {__pyx_k_Experiment, sizeof(__pyx_k_Experiment), 0, 1, 1}, /* PyObject cname: __pyx_n_u_Experiment */
   {__pyx_k_Experiment_history, sizeof(__pyx_k_Experiment_history), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Experiment_history */
@@ -12856,6 +13175,7 @@ static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_UnicodeError, sizeof(__pyx_k_UnicodeError), 0, 1, 1}, /* PyObject cname: __pyx_n_u_UnicodeError */
   {__pyx_k_Untitled_strategy, sizeof(__pyx_k_Untitled_strategy), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Untitled_strategy */
   {__pyx_k_ValueError, sizeof(__pyx_k_ValueError), 0, 1, 1}, /* PyObject cname: __pyx_n_u_ValueError */
+  {__pyx_k_Walk_forward, sizeof(__pyx_k_Walk_forward), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Walk_forward */
   {__pyx_k_Y_m_d, sizeof(__pyx_k_Y_m_d), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_Y_m_d */
   {__pyx_k__2, sizeof(__pyx_k__2), 0, 1, 0}, /* PyObject cname: __pyx_kp_u__2 */
   {__pyx_k__3, sizeof(__pyx_k__3), 0, 1, 0}, /* PyObject cname: __pyx_kp_u__3 */
@@ -12897,6 +13217,7 @@ static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_current, sizeof(__pyx_k_current), 0, 1, 1}, /* PyObject cname: __pyx_n_u_current */
   {__pyx_k_d, sizeof(__pyx_k_d), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_d */
   {__pyx_k_d_b_Y, sizeof(__pyx_k_d_b_Y), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_d_b_Y */
+  {__pyx_k_daily_bars_in_the_selected_rang, sizeof(__pyx_k_daily_bars_in_the_selected_rang), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_daily_bars_in_the_selected_rang */
   {__pyx_k_data_hash, sizeof(__pyx_k_data_hash), 0, 1, 1}, /* PyObject cname: __pyx_n_u_data_hash */
   {__pyx_k_dataframe, sizeof(__pyx_k_dataframe), 0, 1, 1}, /* PyObject cname: __pyx_n_u_dataframe */
   {__pyx_k_dataset, sizeof(__pyx_k_dataset), 0, 1, 1}, /* PyObject cname: __pyx_n_u_dataset */
@@ -13006,6 +13327,7 @@ static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_preview, sizeof(__pyx_k_preview), 0, 1, 1}, /* PyObject cname: __pyx_n_u_preview */
   {__pyx_k_primary, sizeof(__pyx_k_primary), 0, 1, 1}, /* PyObject cname: __pyx_n_u_primary */
   {__pyx_k_qualname, sizeof(__pyx_k_qualname), 0, 1, 1}, /* PyObject cname: __pyx_n_u_qualname */
+  {__pyx_k_radio, sizeof(__pyx_k_radio), 0, 1, 1}, /* PyObject cname: __pyx_n_u_radio */
   {__pyx_k_record, sizeof(__pyx_k_record), 0, 1, 1}, /* PyObject cname: __pyx_n_u_record */
   {__pyx_k_repeated, sizeof(__pyx_k_repeated), 0, 1, 1}, /* PyObject cname: __pyx_n_u_repeated */
   {__pyx_k_rerun, sizeof(__pyx_k_rerun), 0, 1, 1}, /* PyObject cname: __pyx_n_u_rerun */
@@ -13072,6 +13394,8 @@ static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_vertical_alignment, sizeof(__pyx_k_vertical_alignment), 0, 1, 1}, /* PyObject cname: __pyx_n_u_vertical_alignment */
   {__pyx_k_volume_percent, sizeof(__pyx_k_volume_percent), 0, 1, 1}, /* PyObject cname: __pyx_n_u_volume_percent */
   {__pyx_k_volume_share, sizeof(__pyx_k_volume_share), 0, 1, 1}, /* PyObject cname: __pyx_n_u_volume_share */
+  {__pyx_k_walk_forward, sizeof(__pyx_k_walk_forward), 0, 1, 1}, /* PyObject cname: __pyx_n_u_walk_forward */
+  {__pyx_k_walk_forward_view, sizeof(__pyx_k_walk_forward_view), 0, 1, 1}, /* PyObject cname: __pyx_n_u_walk_forward_view */
   {__pyx_k_warning, sizeof(__pyx_k_warning), 0, 1, 1}, /* PyObject cname: __pyx_n_u_warning */
   {__pyx_k_warnings, sizeof(__pyx_k_warnings), 0, 1, 1}, /* PyObject cname: __pyx_n_u_warnings */
   {__pyx_k_weekday_gaps, sizeof(__pyx_k_weekday_gaps), 0, 1, 1}, /* PyObject cname: __pyx_n_u_weekday_gaps */
@@ -13089,6 +13413,8 @@ static const __Pyx_StringTabEntry __pyx_string_tab[] = {
   {__pyx_k_workbench_ui_single, sizeof(__pyx_k_workbench_ui_single), 0, 1, 1}, /* PyObject cname: __pyx_n_u_workbench_ui_single */
   {__pyx_k_workbench_ui_single_pyx, sizeof(__pyx_k_workbench_ui_single_pyx), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_workbench_ui_single_pyx */
   {__pyx_k_workbench_ui_trades, sizeof(__pyx_k_workbench_ui_trades), 0, 1, 1}, /* PyObject cname: __pyx_n_u_workbench_ui_trades */
+  {__pyx_k_workbench_ui_walk_forward, sizeof(__pyx_k_workbench_ui_walk_forward), 0, 1, 1}, /* PyObject cname: __pyx_n_u_workbench_ui_walk_forward */
+  {__pyx_k_workflow, sizeof(__pyx_k_workflow), 0, 1, 1}, /* PyObject cname: __pyx_n_u_workflow */
   {__pyx_k_zip, sizeof(__pyx_k_zip), 0, 1, 1}, /* PyObject cname: __pyx_n_u_zip */
   {__pyx_k_zip_2, sizeof(__pyx_k_zip_2), 0, 1, 0}, /* PyObject cname: __pyx_kp_u_zip_2 */
   {0, 0, 0, 0, 0}
@@ -13100,10 +13426,10 @@ static int __Pyx_InitStrings(__Pyx_StringTabEntry const *t, PyObject **target, c
 
 static int __Pyx_InitCachedBuiltins(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
-  __pyx_builtin_ValueError = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_ValueError); if (!__pyx_builtin_ValueError) __PYX_ERR(0, 41, __pyx_L1_error)
-  __pyx_builtin_UnicodeError = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_UnicodeError); if (!__pyx_builtin_UnicodeError) __PYX_ERR(0, 41, __pyx_L1_error)
-  __pyx_builtin_zip = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_zip); if (!__pyx_builtin_zip) __PYX_ERR(0, 93, __pyx_L1_error)
-  __pyx_builtin_SystemExit = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_SystemExit); if (!__pyx_builtin_SystemExit) __PYX_ERR(0, 152, __pyx_L1_error)
+  __pyx_builtin_ValueError = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_ValueError); if (!__pyx_builtin_ValueError) __PYX_ERR(0, 42, __pyx_L1_error)
+  __pyx_builtin_UnicodeError = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_UnicodeError); if (!__pyx_builtin_UnicodeError) __PYX_ERR(0, 42, __pyx_L1_error)
+  __pyx_builtin_zip = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_zip); if (!__pyx_builtin_zip) __PYX_ERR(0, 98, __pyx_L1_error)
+  __pyx_builtin_SystemExit = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_SystemExit); if (!__pyx_builtin_SystemExit) __PYX_ERR(0, 163, __pyx_L1_error)
   return 0;
   __pyx_L1_error:;
   return -1;
@@ -13115,58 +13441,58 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   __Pyx_RefNannySetupContext("__Pyx_InitCachedConstants", 0);
 
-  /* "workbench/ui/single.pyx":26
+  /* "workbench/ui/single.pyx":27
  * def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,
  *              params: dict, settings: Settings, *, selection: dict | None = None) -> Experiment:
  *     with warnings.catch_warnings(record=True) as caught:             # <<<<<<<<<<<<<<
  *         run = execute(name, dataset, bars, code, params, settings, selection=selection)
  *     if caught:
 */
-  __pyx_mstate_global->__pyx_tuple[0] = PyTuple_Pack(3, Py_None, Py_None, Py_None); if (unlikely(!__pyx_mstate_global->__pyx_tuple[0])) __PYX_ERR(0, 26, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_tuple[0] = PyTuple_Pack(3, Py_None, Py_None, Py_None); if (unlikely(!__pyx_mstate_global->__pyx_tuple[0])) __PYX_ERR(0, 27, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[0]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[0]);
 
-  /* "workbench/ui/single.pyx":30
+  /* "workbench/ui/single.pyx":31
  *     if caught:
  *         with st.expander("Strategy warnings"):
  *             for warning in caught[:10]:             # <<<<<<<<<<<<<<
  *                 st.text(str(warning.message))
  *     return run
 */
-  __pyx_mstate_global->__pyx_slice[0] = PySlice_New(Py_None, __pyx_mstate_global->__pyx_int_10, Py_None); if (unlikely(!__pyx_mstate_global->__pyx_slice[0])) __PYX_ERR(0, 30, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_slice[0] = PySlice_New(Py_None, __pyx_mstate_global->__pyx_int_10, Py_None); if (unlikely(!__pyx_mstate_global->__pyx_slice[0])) __PYX_ERR(0, 31, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_slice[0]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_slice[0]);
 
-  /* "workbench/ui/single.pyx":83
+  /* "workbench/ui/single.pyx":88
  *         with st.expander("Data preview"):
  *             if len(gaps):
  *                 example = ", ".join(gaps[:5].strftime("%Y-%m-%d"))             # <<<<<<<<<<<<<<
  *                 st.caption(f"{len(gaps):,} weekdays without bars, including possible holidays. Examples: {example}.")
  *             st.dataframe(bars.tail(10), hide_index=True)
 */
-  __pyx_mstate_global->__pyx_slice[1] = PySlice_New(Py_None, __pyx_mstate_global->__pyx_int_5, Py_None); if (unlikely(!__pyx_mstate_global->__pyx_slice[1])) __PYX_ERR(0, 83, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_slice[1] = PySlice_New(Py_None, __pyx_mstate_global->__pyx_int_5, Py_None); if (unlikely(!__pyx_mstate_global->__pyx_slice[1])) __PYX_ERR(0, 88, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_slice[1]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_slice[1]);
 
-  /* "workbench/ui/single.pyx":134
+  /* "workbench/ui/single.pyx":131
  *     with st.expander("Strategy editor"):
  *         st.caption("Local Python  on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
  *         name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)             # <<<<<<<<<<<<<<
  *         code_column, params_column = st.columns([2, 1])
  *         code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
 */
-  __pyx_mstate_global->__pyx_tuple[1] = PyTuple_Pack(2, __pyx_mstate_global->__pyx_kp_u_Experiment_name, __pyx_mstate_global->__pyx_kp_u_Moving_average_crossover); if (unlikely(!__pyx_mstate_global->__pyx_tuple[1])) __PYX_ERR(0, 134, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_tuple[1] = PyTuple_Pack(2, __pyx_mstate_global->__pyx_kp_u_Experiment_name, __pyx_mstate_global->__pyx_kp_u_Moving_average_crossover); if (unlikely(!__pyx_mstate_global->__pyx_tuple[1])) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[1]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[1]);
 
-  /* "workbench/ui/single.pyx":170
+  /* "workbench/ui/single.pyx":181
  *     if run_id:
  *         download, rerun, _ = st.columns([1, 1, 3])
  *         download.download_button("Export experiment", lambda: export(active), file_name=f"backtest-{active.id[:8]}.zip",             # <<<<<<<<<<<<<<
  *                                  mime="application/zip", on_click="ignore")
  *         if rerun.button("Rerun snapshot", help=f"Run the saved code and bars with engine {ENGINE_VERSION}."):
 */
-  __pyx_mstate_global->__pyx_slice[2] = PySlice_New(Py_None, __pyx_mstate_global->__pyx_int_8, Py_None); if (unlikely(!__pyx_mstate_global->__pyx_slice[2])) __PYX_ERR(0, 170, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_slice[2] = PySlice_New(Py_None, __pyx_mstate_global->__pyx_int_8, Py_None); if (unlikely(!__pyx_mstate_global->__pyx_slice[2])) __PYX_ERR(0, 181, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_slice[2]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_slice[2]);
   __Pyx_RefNannyFinishContext();
@@ -13187,6 +13513,7 @@ static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   __pyx_mstate->__pyx_float_1_65 = PyFloat_FromDouble(1.65); if (unlikely(!__pyx_mstate->__pyx_float_1_65)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_mstate->__pyx_float_100_0 = PyFloat_FromDouble(100.0); if (unlikely(!__pyx_mstate->__pyx_float_100_0)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_mstate->__pyx_float_1000_0 = PyFloat_FromDouble(1000.0); if (unlikely(!__pyx_mstate->__pyx_float_1000_0)) __PYX_ERR(0, 1, __pyx_L1_error)
+  __pyx_mstate->__pyx_int_0 = PyLong_FromLong(0); if (unlikely(!__pyx_mstate->__pyx_int_0)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_mstate->__pyx_int_1 = PyLong_FromLong(1); if (unlikely(!__pyx_mstate->__pyx_int_1)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_mstate->__pyx_int_2 = PyLong_FromLong(2); if (unlikely(!__pyx_mstate->__pyx_int_2)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_mstate->__pyx_int_3 = PyLong_FromLong(3); if (unlikely(!__pyx_mstate->__pyx_int_3)) __PYX_ERR(0, 1, __pyx_L1_error)
@@ -13202,15 +13529,16 @@ static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   return -1;
 }
 /* #### Code section: init_codeobjects ### */
-typedef struct {
-    unsigned int argcount : 3;
-    unsigned int num_posonly_args : 1;
-    unsigned int num_kwonly_args : 1;
-    unsigned int nlocals : 5;
-    unsigned int flags : 10;
-    unsigned int first_line : 8;
-    unsigned int line_table_length : 15;
-} __Pyx_PyCode_New_function_description;
+\
+        typedef struct {
+            unsigned int argcount : 3;
+            unsigned int num_posonly_args : 1;
+            unsigned int num_kwonly_args : 1;
+            unsigned int nlocals : 5;
+            unsigned int flags : 10;
+            unsigned int first_line : 8;
+            unsigned int line_table_length : 15;
+        } __Pyx_PyCode_New_function_description;
 /* NewCodeObj.proto */
 static PyObject* __Pyx_PyCode_New(
         const __Pyx_PyCode_New_function_description descr,
@@ -13226,29 +13554,29 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
   PyObject* tuple_dedup_map = PyDict_New();
   if (unlikely(!tuple_dedup_map)) return -1;
   {
-    const __Pyx_PyCode_New_function_description descr = {0, 0, 0, 0, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 170, 8};
+    const __Pyx_PyCode_New_function_description descr = {0, 0, 0, 0, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 181, 8};
     PyObject* const varnames[] = {0};
     __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_workbench_ui_single_pyx, __pyx_mstate->__pyx_n_u_lambda, __pyx_k_hfAQ, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {6, 0, 1, 10, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 24, 106};
+    const __Pyx_PyCode_New_function_description descr = {6, 0, 1, 10, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 25, 106};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_name, __pyx_mstate->__pyx_n_u_dataset, __pyx_mstate->__pyx_n_u_bars, __pyx_mstate->__pyx_n_u_code, __pyx_mstate->__pyx_n_u_params, __pyx_mstate->__pyx_n_u_settings, __pyx_mstate->__pyx_n_u_selection, __pyx_mstate->__pyx_n_u_caught, __pyx_mstate->__pyx_n_u_run, __pyx_mstate->__pyx_n_u_warning};
     __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_workbench_ui_single_pyx, __pyx_mstate->__pyx_n_u_make_run, __pyx_k_0DA_TTU_gQfIV6_Q_q_y_6_1_q_1G1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {0, 0, 0, 24, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 35, 779};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_upload, __pyx_mstate->__pyx_n_u_dataset, __pyx_mstate->__pyx_n_u_error, __pyx_mstate->__pyx_n_u_symbol, __pyx_mstate->__pyx_n_u_available, __pyx_mstate->__pyx_n_u_first, __pyx_mstate->__pyx_n_u_last, __pyx_mstate->__pyx_n_u_selected_dates, __pyx_mstate->__pyx_n_u_start, __pyx_mstate->__pyx_n_u_end, __pyx_mstate->__pyx_n_u_bars, __pyx_mstate->__pyx_n_u_holdout, __pyx_mstate->__pyx_n_u_holdout_bars, __pyx_mstate->__pyx_n_u_holdout_start, __pyx_mstate->__pyx_n_u_capital, __pyx_mstate->__pyx_n_u_fee_column, __pyx_mstate->__pyx_n_u_slip_column, __pyx_mstate->__pyx_n_u_fee, __pyx_mstate->__pyx_n_u_slippage, __pyx_mstate->__pyx_n_u_volume_percent, __pyx_mstate->__pyx_n_u_delay, __pyx_mstate->__pyx_n_u_volume_share, __pyx_mstate->__pyx_n_u_gaps, __pyx_mstate->__pyx_n_u_example};
-    __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_workbench_ui_single_pyx, __pyx_mstate->__pyx_n_u_dataset_controls, __pyx_k_1_Qhe1_l_s_M_PYY_ccd_Q_fAR_a_6, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
+    const __Pyx_PyCode_New_function_description descr = {0, 0, 1, 25, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 36, 811};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_walk_forward, __pyx_mstate->__pyx_n_u_upload, __pyx_mstate->__pyx_n_u_dataset, __pyx_mstate->__pyx_n_u_error, __pyx_mstate->__pyx_n_u_symbol, __pyx_mstate->__pyx_n_u_available, __pyx_mstate->__pyx_n_u_first, __pyx_mstate->__pyx_n_u_last, __pyx_mstate->__pyx_n_u_selected_dates, __pyx_mstate->__pyx_n_u_start, __pyx_mstate->__pyx_n_u_end, __pyx_mstate->__pyx_n_u_bars, __pyx_mstate->__pyx_n_u_holdout_bars, __pyx_mstate->__pyx_n_u_holdout, __pyx_mstate->__pyx_n_u_holdout_start, __pyx_mstate->__pyx_n_u_capital, __pyx_mstate->__pyx_n_u_fee_column, __pyx_mstate->__pyx_n_u_slip_column, __pyx_mstate->__pyx_n_u_fee, __pyx_mstate->__pyx_n_u_slippage, __pyx_mstate->__pyx_n_u_volume_percent, __pyx_mstate->__pyx_n_u_delay, __pyx_mstate->__pyx_n_u_volume_share, __pyx_mstate->__pyx_n_u_gaps, __pyx_mstate->__pyx_n_u_example};
+    __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_workbench_ui_single_pyx, __pyx_mstate->__pyx_n_u_dataset_controls, __pyx_k_q_1_Qhe1_l_s_M_PYY_ccd_Q_fAR_a, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 9, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 89, 353};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 9, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 94, 353};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_run, __pyx_mstate->__pyx_n_u_result, __pyx_mstate->__pyx_n_u_settings, __pyx_mstate->__pyx_n_u_full, __pyx_mstate->__pyx_n_u_names, __pyx_mstate->__pyx_n_u_column, __pyx_mstate->__pyx_n_u_name, __pyx_mstate->__pyx_n_u_chart_col, __pyx_mstate->__pyx_n_u_risk_col};
     __pyx_mstate_global->__pyx_codeobj_tab[3] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_workbench_ui_single_pyx, __pyx_mstate->__pyx_n_u_overview, __pyx_k_Ks_3a_axq_A_OO_a_1Bhas_9A_gQfM, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[3])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {0, 0, 0, 29, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 119, 938};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_dataset, __pyx_mstate->__pyx_n_u_bars, __pyx_mstate->__pyx_n_u_settings, __pyx_mstate->__pyx_n_u_saved_runs, __pyx_mstate->__pyx_n_u_demo, __pyx_mstate->__pyx_n_u_name, __pyx_mstate->__pyx_n_u_code_column, __pyx_mstate->__pyx_n_u_params_column, __pyx_mstate->__pyx_n_u_code, __pyx_mstate->__pyx_n_u_params_text, __pyx_mstate->__pyx_n_u_button, __pyx_mstate->__pyx_n_u_history, __pyx_mstate->__pyx_n_u__9, __pyx_mstate->__pyx_n_u_params, __pyx_mstate->__pyx_n_u_current, __pyx_mstate->__pyx_n_u_error, __pyx_mstate->__pyx_n_u_options, __pyx_mstate->__pyx_n_u_run_id, __pyx_mstate->__pyx_n_u_active, __pyx_mstate->__pyx_n_u_date_start, __pyx_mstate->__pyx_n_u_date_end, __pyx_mstate->__pyx_n_u_download, __pyx_mstate->__pyx_n_u_rerun, __pyx_mstate->__pyx_n_u_snapshot, __pyx_mstate->__pyx_n_u_repeated, __pyx_mstate->__pyx_n_u_summary_tab, __pyx_mstate->__pyx_n_u_trades_tab, __pyx_mstate->__pyx_n_u_diagnostics_tab, __pyx_mstate->__pyx_n_u_comparison_tab};
-    __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_workbench_ui_single_pyx, __pyx_mstate->__pyx_n_u_single_workbench, __pyx_k_haq_V_a_z_1_81_d_q_A_7q_as_4wb0, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
+    const __Pyx_PyCode_New_function_description descr = {0, 0, 0, 30, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 124, 1003};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_workflow, __pyx_mstate->__pyx_n_u_dataset, __pyx_mstate->__pyx_n_u_bars, __pyx_mstate->__pyx_n_u_settings, __pyx_mstate->__pyx_n_u_name, __pyx_mstate->__pyx_n_u_code_column, __pyx_mstate->__pyx_n_u_params_column, __pyx_mstate->__pyx_n_u_code, __pyx_mstate->__pyx_n_u_params_text, __pyx_mstate->__pyx_n_u_saved_runs, __pyx_mstate->__pyx_n_u_demo, __pyx_mstate->__pyx_n_u_button, __pyx_mstate->__pyx_n_u_history, __pyx_mstate->__pyx_n_u__9, __pyx_mstate->__pyx_n_u_params, __pyx_mstate->__pyx_n_u_current, __pyx_mstate->__pyx_n_u_error, __pyx_mstate->__pyx_n_u_options, __pyx_mstate->__pyx_n_u_run_id, __pyx_mstate->__pyx_n_u_active, __pyx_mstate->__pyx_n_u_date_start, __pyx_mstate->__pyx_n_u_date_end, __pyx_mstate->__pyx_n_u_download, __pyx_mstate->__pyx_n_u_rerun, __pyx_mstate->__pyx_n_u_snapshot, __pyx_mstate->__pyx_n_u_repeated, __pyx_mstate->__pyx_n_u_summary_tab, __pyx_mstate->__pyx_n_u_trades_tab, __pyx_mstate->__pyx_n_u_diagnostics_tab, __pyx_mstate->__pyx_n_u_comparison_tab};
+    __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_workbench_ui_single_pyx, __pyx_mstate->__pyx_n_u_single_workbench, __pyx_k_haq_r_q_a_1_V_a_IS_9AQ_1_r_A_00, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
   }
   Py_DECREF(tuple_dedup_map);
   return 0;
@@ -15314,6 +15642,98 @@ static int __Pyx_IternextUnpackEndCheck(PyObject *retval, Py_ssize_t expected) {
     return __Pyx_IterFinish();
 }
 
+/* PyObjectFormat */
+#if CYTHON_USE_UNICODE_WRITER
+static PyObject* __Pyx_PyObject_Format(PyObject* obj, PyObject* format_spec) {
+    int ret;
+    _PyUnicodeWriter writer;
+    if (likely(PyFloat_CheckExact(obj))) {
+        _PyUnicodeWriter_Init(&writer);
+        ret = _PyFloat_FormatAdvancedWriter(
+            &writer,
+            obj,
+            format_spec, 0, PyUnicode_GET_LENGTH(format_spec));
+    } else if (likely(PyLong_CheckExact(obj))) {
+        _PyUnicodeWriter_Init(&writer);
+        ret = _PyLong_FormatAdvancedWriter(
+            &writer,
+            obj,
+            format_spec, 0, PyUnicode_GET_LENGTH(format_spec));
+    } else {
+        return PyObject_Format(obj, format_spec);
+    }
+    if (unlikely(ret == -1)) {
+        _PyUnicodeWriter_Dealloc(&writer);
+        return NULL;
+    }
+    return _PyUnicodeWriter_Finish(&writer);
+}
+#endif
+
+/* UnicodeConcatInPlace */
+# if CYTHON_COMPILING_IN_CPYTHON
+static int
+__Pyx_unicode_modifiable(PyObject *unicode)
+{
+    if (Py_REFCNT(unicode) != 1)
+        return 0;
+    if (!PyUnicode_CheckExact(unicode))
+        return 0;
+    if (PyUnicode_CHECK_INTERNED(unicode))
+        return 0;
+    return 1;
+}
+static CYTHON_INLINE PyObject *__Pyx_PyUnicode_ConcatInPlaceImpl(PyObject **p_left, PyObject *right
+        #if CYTHON_REFNANNY
+        , void* __pyx_refnanny
+        #endif
+    ) {
+    PyObject *left = *p_left;
+    Py_ssize_t left_len, right_len, new_len;
+    if (unlikely(__Pyx_PyUnicode_READY(left) == -1))
+        return NULL;
+    if (unlikely(__Pyx_PyUnicode_READY(right) == -1))
+        return NULL;
+    left_len = PyUnicode_GET_LENGTH(left);
+    if (left_len == 0) {
+        Py_INCREF(right);
+        return right;
+    }
+    right_len = PyUnicode_GET_LENGTH(right);
+    if (right_len == 0) {
+        Py_INCREF(left);
+        return left;
+    }
+    if (unlikely(left_len > PY_SSIZE_T_MAX - right_len)) {
+        PyErr_SetString(PyExc_OverflowError,
+                        "strings are too large to concat");
+        return NULL;
+    }
+    new_len = left_len + right_len;
+    if (__Pyx_unicode_modifiable(left)
+            && PyUnicode_CheckExact(right)
+            && PyUnicode_KIND(right) <= PyUnicode_KIND(left)
+            && !(PyUnicode_IS_ASCII(left) && !PyUnicode_IS_ASCII(right))) {
+        int ret;
+        __Pyx_GIVEREF(*p_left);
+        ret = PyUnicode_Resize(p_left, new_len);
+        __Pyx_GOTREF(*p_left);
+        if (unlikely(ret != 0))
+            return NULL;
+        #if PY_VERSION_HEX >= 0x030d0000
+        if (unlikely(PyUnicode_CopyCharacters(*p_left, left_len, right, 0, right_len) < 0)) return NULL;
+        #else
+        _PyUnicode_FastCopyCharacters(*p_left, left_len, right, 0, right_len);
+        #endif
+        __Pyx_INCREF(*p_left);
+        __Pyx_GIVEREF(*p_left);
+        return *p_left;
+    } else {
+        return __Pyx_PyUnicode_Concat(left, right);
+    }
+  }
+#endif
+
 /* PyLongBinop */
 #if !CYTHON_COMPILING_IN_PYPY
 static PyObject* __Pyx_Fallback___Pyx_PyLong_TrueDivideObjC(PyObject *op1, PyObject *op2, int inplace) {
@@ -15402,34 +15822,6 @@ static CYTHON_INLINE PyObject* __Pyx_PyLong_TrueDivideObjC(PyObject *op1, PyObje
         return __Pyx_Float___Pyx_PyLong_TrueDivideObjC(op1, intval, zerodivision_check);
     }
     return __Pyx_Fallback___Pyx_PyLong_TrueDivideObjC(op1, op2, inplace);
-}
-#endif
-
-/* PyObjectFormat */
-#if CYTHON_USE_UNICODE_WRITER
-static PyObject* __Pyx_PyObject_Format(PyObject* obj, PyObject* format_spec) {
-    int ret;
-    _PyUnicodeWriter writer;
-    if (likely(PyFloat_CheckExact(obj))) {
-        _PyUnicodeWriter_Init(&writer);
-        ret = _PyFloat_FormatAdvancedWriter(
-            &writer,
-            obj,
-            format_spec, 0, PyUnicode_GET_LENGTH(format_spec));
-    } else if (likely(PyLong_CheckExact(obj))) {
-        _PyUnicodeWriter_Init(&writer);
-        ret = _PyLong_FormatAdvancedWriter(
-            &writer,
-            obj,
-            format_spec, 0, PyUnicode_GET_LENGTH(format_spec));
-    } else {
-        return PyObject_Format(obj, format_spec);
-    }
-    if (unlikely(ret == -1)) {
-        _PyUnicodeWriter_Dealloc(&writer);
-        return NULL;
-    }
-    return _PyUnicodeWriter_Finish(&writer);
 }
 #endif
 

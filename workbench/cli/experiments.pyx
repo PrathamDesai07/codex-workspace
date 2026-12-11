@@ -20,6 +20,7 @@ from workbench.research import registry
 from workbench.research.comparison import ComparisonSettings, compare, export_comparison
 from workbench.research.scenarios import export_scenarios, run_scenarios
 from workbench.research.study import bars_fingerprint, evaluate_selection, metric_values, select_parameters
+from workbench.research.walk_forward import WalkForwardPlan, export_walk_forward, run_walk_forward
 from workbench.storage import export
 from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
 
@@ -99,6 +100,20 @@ def select_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def walk_forward_command(args: argparse.Namespace) -> int:
+    _, bars = bars_for(args.csv, args.symbol, args.start, args.end)
+    code, params = strategy_for(args)
+    settings = Settings(args.capital, args.fee_bps, args.slippage_bps, 0, args.max_volume_share,
+                        args.execution_delay_sessions)
+    plan = WalkForwardPlan(args.train_sessions, args.validation_sessions, args.test_sessions,
+                           args.mode, args.gap_sessions)
+    report = run_walk_forward(args.name, bars, code, params, read_object(args.grid), settings, plan)
+    write_output(args.out, export_walk_forward(report))
+    summary = {key: report.manifest[key] for key in ("fold_count", "test_sessions", "first_test", "last_test", "summary")}
+    print(json.dumps({"bundle": str(args.out), **summary}, indent=2, allow_nan=False))
+    return 0
+
+
 def evaluate_command(args: argparse.Namespace) -> int:
     selection = read_object(args.selection)
     market = selection["dataset"]
@@ -175,6 +190,16 @@ def register(commands) -> None:
     select_parser.add_argument("--validation-end", type=iso_date, required=True, help="Last validation session, inclusive.")
     select_parser.add_argument("--registry", type=Path, help="Record trials in an existing study database.")
     select_parser.set_defaults(handler=select_command)
+
+    walk = commands.add_parser("walk-forward", help="Select on past validation windows and test successive periods.")
+    add_run_arguments(walk)
+    walk.add_argument("--grid", type=Path, required=True, help="JSON object mapping parameters to arrays.")
+    walk.add_argument("--train-sessions", type=int, required=True, help="Initial training history in daily bars.")
+    walk.add_argument("--validation-sessions", type=int, required=True, help="Sessions used to rank candidates.")
+    walk.add_argument("--test-sessions", type=int, required=True, help="Sessions between successive selections.")
+    walk.add_argument("--mode", choices=("rolling", "expanding"), default="rolling")
+    walk.add_argument("--gap-sessions", type=int, default=0, help="Sessions between validation and test.")
+    walk.set_defaults(handler=walk_forward_command)
 
     evaluate_parser = commands.add_parser("evaluate", help="Evaluate a saved selection on the test window.")
     evaluate_parser.add_argument("selection", type=Path)

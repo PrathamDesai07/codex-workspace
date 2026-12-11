@@ -34,18 +34,12 @@ def selection_fingerprint(selection: dict) -> str:
     return sha256(contents.encode("utf-8")).hexdigest()
 
 
-def select_parameters(name: str, bars: pd.DataFrame, code: str, params: dict, grid: dict,
-                      settings: Settings, train_end: str, validation_end: str, *, record_trial=None) -> dict:
-    dates = bars["date"]
-    train_stop = int(dates.searchsorted(pd.Timestamp(train_end), side="right"))
-    validation_stop = int(dates.searchsorted(pd.Timestamp(validation_end), side="right"))
-    if not 0 < train_stop < validation_stop < len(bars):
-        raise ValueError("The boundaries must leave at least one bar in each of train, validation, and test.")
+def score_grid(development_bars, train_stop, code, params, grid, settings, *, record_trial=None):
+    """Rank candidates using only the validation suffix of the supplied history."""
     if not grid or any(not isinstance(values, list) or not values for values in grid.values()):
         raise ValueError("Give each parameter in the grid a nonempty array of candidate values.")
 
-    development_bars = bars.iloc[:validation_stop]
-    validation_settings = replace(settings, holdout_bars=validation_stop - train_stop)
+    validation_settings = replace(settings, holdout_bars=len(development_bars) - train_stop)
     trials = []
     for values in product(*grid.values()):
         candidate = {**params, **dict(zip(grid, values))}
@@ -66,6 +60,18 @@ def select_parameters(name: str, bars: pd.DataFrame, code: str, params: dict, gr
     if not completed:
         raise ValueError(f"No grid candidate completed. First error: {trials[0]['error']}")
     winner = max(completed, key=lambda i: trials[i]["validation"][OBJECTIVE])
+    return trials, winner
+
+
+def select_parameters(name: str, bars: pd.DataFrame, code: str, params: dict, grid: dict,
+                      settings: Settings, train_end: str, validation_end: str, *, record_trial=None) -> dict:
+    dates = bars["date"]
+    train_stop = int(dates.searchsorted(pd.Timestamp(train_end), side="right"))
+    validation_stop = int(dates.searchsorted(pd.Timestamp(validation_end), side="right"))
+    if not 0 < train_stop < validation_stop < len(bars):
+        raise ValueError("The boundaries must leave at least one bar in each of train, validation, and test.")
+    trials, winner = score_grid(bars.iloc[:validation_stop], train_stop, code, params, grid, settings,
+                                record_trial=record_trial)
     selection = {
         "version": SELECTION_VERSION,
         "name": name,

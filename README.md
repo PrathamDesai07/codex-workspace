@@ -48,6 +48,7 @@ python -m pip install -e .
 | Import daily bars, write a strategy, or inspect trades | [Single-instrument backtests](docs/single-instrument.md) |
 | Simulate several instruments against one cash balance | [Multi-instrument portfolios](docs/portfolios.md) |
 | Compare a signal and sizing rule with executable benchmarks | [Compare against baselines](docs/baselines.md) |
+| Run rolling or expanding walk-forward tests from the CLI or dashboard | [Walk-forward testing](docs/experiments.md#walk-forward-testing) |
 | Replay an experiment, select on validation, or stress execution assumptions | [Experiment workflows](docs/experiments.md) |
 | Debug a portfolio, examine forecasts, reconcile paper fills, or register a study | [Portfolio research tools](docs/portfolio-research.md) |
 | Change one decision and measure its effect on the book | [Decision replay](docs/portfolio-research.md#replay-one-decision) |

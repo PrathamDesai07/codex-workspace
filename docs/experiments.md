@@ -31,6 +31,22 @@ The boundary dates are inclusive. Selection gives strategy callbacks only the tr
 
 Keep the selection file as the record of the chosen strategy before opening test results. Use fresh test data for a new selection after inspecting a final test.
 
+## Walk-forward testing
+
+In the dashboard, open **Single instrument → Evaluation → Walk-forward**. Use the sidebar to choose a symbol, date range and execution settings. The strategy editor supplies the callback and base parameters. The CLI accepts the same data, strategy, grid and execution settings.
+
+```sh
+python -m workbench walk-forward --grid examples/selection-grid.json --train-sessions 252 --validation-sessions 63 --test-sessions 63 --out walk-forward.zip
+```
+
+This example warms up each candidate on 252 daily sessions, ranks it on the next 63 by net return after costs, and uses the winner for the following 63 test sessions. Ties go to the first successful candidate in grid order. With the default rolling window, all three windows advance by 63 sessions. With `--mode expanding`, the training start stays fixed. A shorter final test window uses every remaining session. The session counts use the selected symbol's observed bars.
+
+Set `--gap-sessions N` to leave N sessions between validation and test. Candidate ranking ends before the gap. As those bars become available, the chosen strategy can use them for signals. Earlier test sessions can enter later validation windows. To reserve a prospective holdout, end the selected data range before that holdout.
+
+The test account starts in cash. Each winner can submit its first target at the close immediately before its test window, using only history through that close. A one-session delay executes at the next open. At a fold boundary, cash, holdings, cost basis and outstanding orders carry forward. Fees, slippage and signal-day volume limits apply throughout. Candidate warm-up portfolios never fund the test account. Aggregate return and drawdown are calculated from this single account. The benchmark is frictionless buy-and-hold measured from the close before the first test session.
+
+The ZIP includes the selected bars, fold dates, winning parameters, validation and test returns, the daily out-of-sample equity curve, decision targets and execution ledgers. The JSON manifest records the strategy source, grid, settings, data fingerprint, software versions and every candidate's validation metrics or error. In `signals.csv`, each decision date is the close before the session assigned to its fold. In `equity.csv`, each date is the test session's closing mark.
+
 ## Compare a candidate with a baseline
 
 In Streamlit, save both runs and open **Compare runs**. The CLI can compare two experiment ZIPs, including exports from Streamlit.
