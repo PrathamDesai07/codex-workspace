@@ -18,6 +18,7 @@ from workbench.strategy import STARTER_CODE, STARTER_PARAMETERS
 from workbench.ui.charts import equity_chart, risk_chart
 from workbench.ui.comparisons import compare_runs
 from workbench.ui.shared import PLOT_CONFIG, example_data, format_metric, imported_data, metric_table
+from workbench.ui.walk_forward import walk_forward_view
 from workbench.ui.trades import show_trade_diagnostics, trade_inspector
 
 
@@ -32,7 +33,7 @@ def make_run(name: str, dataset: Dataset, bars: pd.DataFrame, code: str,
     return run
 
 
-def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:
+def dataset_controls(*, walk_forward=False) -> tuple[Dataset | None, pd.DataFrame | None, Settings | None]:
     with st.sidebar:
         st.header("Backtest setup")
         upload = st.file_uploader("Daily bars", type=["csv"], help="CSV with date, symbol, open, high, low, close, volume.")
@@ -62,10 +63,14 @@ def dataset_controls() -> tuple[Dataset | None, pd.DataFrame | None, Settings | 
             st.error("Select a date range with 2 to 10,000 daily bars.")
             return dataset, None, None
 
-        holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
-        holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
-        holdout_start = bars["date"].iloc[-holdout_bars].date()
-        st.caption(f"{len(bars):,} bars · Holdout starts {holdout_start:%d %b %Y}")
+        holdout_bars = 0
+        if walk_forward:
+            st.caption(f"{len(bars):,} daily bars in the selected range")
+        else:
+            holdout = st.slider("Holdout share", 10, 50, DEFAULT_HOLDOUT_SHARE, step=5, format="%d%%")
+            holdout_bars = min(len(bars) - 1, max(1, math.ceil(len(bars) * holdout / 100)))
+            holdout_start = bars["date"].iloc[-holdout_bars].date()
+            st.caption(f"{len(bars):,} bars · Holdout starts {holdout_start:%d %b %Y}")
         capital = st.number_input("Starting capital", min_value=1.0, value=DEFAULT_CAPITAL, step=1_000.0)
         fee_column, slip_column = st.columns(2)
         fee = fee_column.number_input("Fee (bps)", min_value=0.0, max_value=1_000.0, value=DEFAULT_FEE_BPS)
@@ -118,7 +123,21 @@ def overview(run: Experiment) -> None:
 
 def single_workbench() -> None:
     st.caption("Daily strategy research, backtesting, and trade analysis")
-    dataset, bars, settings = dataset_controls()
+    workflow = st.sidebar.radio("Evaluation", ["Backtest", "Walk-forward"])
+    dataset, bars, settings = dataset_controls(walk_forward=workflow == "Walk-forward")
+
+    with st.expander("Strategy editor"):
+        st.caption("Local Python · on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
+        name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
+        code_column, params_column = st.columns([2, 1])
+        code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
+        params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
+        params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
+
+    if workflow == "Walk-forward":
+        if settings is not None:
+            walk_forward_view(dataset, bars, settings, name, code, params_text)
+        return
 
     saved_runs = list_runs()
     if "preview" not in st.session_state:
@@ -128,14 +147,6 @@ def single_workbench() -> None:
             Settings(DEFAULT_CAPITAL, DEFAULT_FEE_BPS, DEFAULT_SLIPPAGE_BPS,
                      math.ceil(len(demo.bars) * DEFAULT_HOLDOUT_SHARE / 100)),
         )
-
-    with st.expander("Strategy editor"):
-        st.caption("Local Python · on_bar(history, params) returns a target from 0 to 1 and a dict of chart series.")
-        name = st.text_input("Experiment name", "Moving-average crossover", max_chars=100)
-        code_column, params_column = st.columns([2, 1])
-        code = code_column.text_area("Python strategy", STARTER_CODE, height=300)
-        params_text = params_column.text_area("Parameters (JSON)", json.dumps(STARTER_PARAMETERS, indent=2), height=210)
-        params_column.caption("Signals are evaluated at the close. Target changes execute at the configured session's open.")
 
     button, history, _ = st.columns([1, 2, 1], vertical_alignment="bottom")
     if button.button("Run & save backtest", type="primary", disabled=settings is None, width="stretch"):
